@@ -1,0 +1,222 @@
+package br.gov.ba.alba.service;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import br.gov.ba.alba.dto.DadosServidorDTO;
+import br.gov.ba.alba.dto.ServidorDTO;
+import br.gov.ba.alba.form.AutenticacaoForm;
+import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
+import br.gov.ba.alba.service.exception.MetodoInvalidoException;
+import br.gov.ba.alba.service.exception.UrlInvalidaException;
+
+@Service
+public class ReadRHService  extends RestService<DadosServidorDTO>
+                            implements ControlRead, CollectionRead<ServidorDTO>  {
+	
+
+	
+	private final int PAGINA_INCIAL = 0;
+	private Logger log = LoggerFactory.getLogger(getClass());
+	private String usuario;
+	private String senha;	
+	private String url;	
+	private String metodo;		
+	private Integer paginaInicial;
+	private int pagina; 
+	private Integer totalPaginas;
+	private boolean retornoConfigurarLeitura;
+	private boolean retornoContinuarLeitura;	
+	
+	
+	
+	@Override
+	public boolean configurarLeitura(String usuario, String senha, String url, String metodo, String... parmetros) {		
+		
+		if ( usuario.isEmpty() || senha.isEmpty() ) {
+			retornoConfigurarLeitura = false;
+			throw new AutenticacaoInvalidaException("Usuario/Senha da autenticação inválido");		
+		}
+			
+		if (url.isEmpty()) {
+			retornoConfigurarLeitura = false;
+			throw new UrlInvalidaException("URL inválida");
+		}		
+			
+		if (!metodo.contentEquals("POST")) {
+			retornoConfigurarLeitura = false;
+			throw new MetodoInvalidoException("Método inválido");
+		}
+		
+		this.usuario = usuario;
+		this.senha   = senha;
+		this.url = url;
+		this.metodo = metodo;
+		this.paginaInicial = PAGINA_INCIAL;
+
+		calculoTotalPaginas();
+		
+		this.pagina = 1;
+		retornoConfigurarLeitura = true;		
+		
+		return retornoConfigurarLeitura;		
+		
+	}
+	
+
+	@Override
+	public void obterPaginaInicial(int pagina) {	
+	    	this.paginaInicial = pagina;   
+	}
+	
+
+	@Override
+	public boolean continuarLeitura(int pagina)  {	
+		this.retornoContinuarLeitura = obterPaginaCorrente() <= getTotalPaginas();
+		return this.retornoContinuarLeitura; 
+	
+	}
+
+
+	@Override
+	public int obterTotalPaginas() {		
+		return getTotalPaginas();
+	}
+	
+	private void calculoTotalPaginas() {
+		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
+		autenticacaoForm.setEmail(getUsuario());
+		autenticacaoForm.setPassword(getSenha());		
+		
+		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
+		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
+		setTotalPaginas(totalPaginas);
+	}
+	
+
+	@Override
+	public void refreshConfig() {
+		boolean configurarLeitura = this.configurarLeitura(this.usuario, this.senha, this.url, this.metodo, null);
+		if(!configurarLeitura) {
+			throw new MetodoInvalidoException("Não foi possível reset nas configurações");
+		}
+	}	
+	
+	
+	@Override
+	public int obterPaginaCorrente() {
+		return getPagina();
+	}
+
+	@Override
+	public int obterProximaPagina() {
+		this.pagina++;
+		return this.pagina;
+	}
+	
+	@Override
+	public 	List<ServidorDTO> readCollection(int pagina) {		
+		
+		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
+		
+		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
+		autenticacaoForm.setEmail(getUsuario());
+		autenticacaoForm.setPassword(getSenha());	
+		
+		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+pagina, autenticacaoForm, DadosServidorDTO.class);
+	
+		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());		
+
+		return listaServidorDTO;
+	}	
+	
+
+	public Logger getLog() {
+		return log;
+	}
+
+	public void setLog(Logger log) {
+		this.log = log;
+	}
+
+	public String getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(String usuario) {
+		this.usuario = usuario;
+	}
+
+	public String getSenha() {
+		return senha;
+	}
+
+	public void setSenha(String senha) {
+		this.senha = senha;
+	}
+
+	public String getUrl() {
+		return url;
+	}
+
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	public String getMetodo() {
+		return metodo;
+	}
+
+	public void setMetodo(String metodo) {
+		this.metodo = metodo;
+	}
+
+	public Integer getPaginaInicial() {
+		return paginaInicial;
+	}
+
+	public void setPaginaInicial(Integer paginaInicial) {
+		this.paginaInicial = paginaInicial;
+	}
+
+	public Integer getTotalPaginas() {
+		return totalPaginas;
+	}
+
+	public void setTotalPaginas(Integer totalPaginas) {
+		this.totalPaginas = totalPaginas;
+	}
+
+
+	public boolean isRetornoConfigurarLeitura() {
+		return retornoConfigurarLeitura;
+	}
+
+	public void setRetornoConfigurarLeitura(boolean retornoConfigurarLeitura) {
+		this.retornoConfigurarLeitura = retornoConfigurarLeitura;
+	}
+
+	public boolean isRetornoContinuarLeitura() {
+		return retornoContinuarLeitura;
+	}
+
+	public void setRetornoContinuarLeitura(boolean retornoContinuarLeitura) {
+		this.retornoContinuarLeitura = retornoContinuarLeitura;
+	}
+
+	public int getPagina() {
+		return pagina;
+	}
+
+	public void setPagina(int pagina) {
+		this.pagina = pagina;
+	}
+	
+	
+
+}
