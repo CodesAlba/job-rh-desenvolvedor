@@ -23,6 +23,13 @@
     </properties>
 
     <dependencies>
+    
+       <dependency>
+			<groupId>br.gov.ba.al</groupId>
+			<artifactId>alba-model</artifactId>
+			<version>3.2.8.RELEASE</version>	   
+<!-- 			<scope>compile</scope>        -->
+        </dependency>
         
         <!-- https://mvnrepository.com/artifact/org.springframework.batch/spring-batch-core -->
 		<dependency>

@@ -13,8 +13,6 @@ import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import br.gov.ba.alba.config.BatchConfiguration;
-
 
 
 
@@ -32,25 +30,12 @@ public class Application {
 	      
 //	 @Autowired
 //	 Job job;	
-	 
-    public static void main(String args[]) { 
-        SpringApplication.run(BatchConfiguration.class, args); 
+
+    public static void main(String[] args) throws Exception {
+		APPLICATION_CONTEXT = SpringApplication.run(Application.class, args);
     }
 
-//    public static void main(String[] args) throws Exception {
-//		APPLICATION_CONTEXT = SpringApplication.run(Application.class, args);
-//    }
-    
-//    @Scheduled(cron = "0 0/30 * * * *")
-//    public void perform() throws Exception
-//    {
-//        JobParameters params = new JobParametersBuilder()
-//                .addString("JobID", String.valueOf(System.currentTimeMillis()))
-//                .toJobParameters();
-//        jobLauncher.run(job, params);
-//    }    
-    
-//    @Bean
+    //    @Bean
 //    public JobLauncher jobLauncher(final JobRepository jobRepository, final TaskExecutor taskExecutor) {
 //
 //        final SimpleJobLauncher jobLauncher = new SimpleJobLauncher();

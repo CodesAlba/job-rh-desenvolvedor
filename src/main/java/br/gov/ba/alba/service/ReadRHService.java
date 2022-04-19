@@ -20,7 +20,6 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
                             implements ControlRead, CollectionRead<ServidorDTO>  {
 	
 
-	
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(getClass());
 	private String usuario;
