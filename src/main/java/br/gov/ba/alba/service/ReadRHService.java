@@ -8,7 +8,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import br.gov.ba.alba.dto.DadosLotacaoDTO;
 import br.gov.ba.alba.dto.DadosServidorDTO;
+import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
@@ -17,14 +19,15 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
 @Service
 public class ReadRHService  extends RestService<DadosServidorDTO>
-                            implements ControlRead, CollectionRead<ServidorDTO>  {
+                            implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
 	
 
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(getClass());
 	private String usuario;
 	private String senha;	
-	private String url;	
+	private String url;		
+	private String urlLotacao;	
 	private String metodo;		
 	private Integer paginaInicial;
 	private int pagina; 
@@ -35,7 +38,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	
 	@Override
-	public boolean configurarLeitura(String usuario, String senha, String url, String metodo, String... parmetros) {		
+	public boolean configurarLeitura(String usuario, String senha, String url, String urlLotacao, String metodo, String... parmetros) {		
 		
 		if ( usuario.isEmpty() || senha.isEmpty() ) {
 			retornoConfigurarLeitura = false;
@@ -55,6 +58,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		this.usuario = usuario;
 		this.senha   = senha;
 		this.url = url;
+		this.urlLotacao = urlLotacao;
 		this.metodo = metodo;
 		this.paginaInicial = PAGINA_INCIAL;
 
@@ -133,6 +137,24 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 
 		return listaServidorDTO;
 	}	
+	
+	
+	@Override
+	public 	List<LotacaoDTO> readCollectionLotacao(int pagina) {		
+		
+		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();
+		
+		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
+		autenticacaoForm.setEmail(getUsuario());
+		autenticacaoForm.setPassword(getSenha());	
+		
+		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(getUrlLotacao()+pagina, autenticacaoForm, DadosServidorDTO.class);
+	
+		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
+
+		return listaLotacaoDTO;
+	}	
+	
 	
 
 	public Logger getLog() {
@@ -215,7 +237,14 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	public void setPagina(int pagina) {
 		this.pagina = pagina;
 	}
-	
+
+	public String getUrlLotacao() {
+		return urlLotacao;
+	}
+
+	public void setUrlLotacao(String urlLotacao) {
+		this.urlLotacao = urlLotacao;
+	}
 	
 
 }

@@ -1,21 +1,19 @@
 package br.gov.ba.alba.processor;
 
-import java.time.LocalDate;
 import java.util.Optional;
 
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 
 public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
 	
-	final Integer INDICADOR_ATUALIZACAO_INSERT = 1;
-	final Integer INDICADOR_ATUALIZACAO_UPDATE = 2;
+	final int INDICADOR_ATUALIZACAO_INSERT = 1;
+	final int INDICADOR_ATUALIZACAO_UPDATE = 2;
 	
 	@Autowired
 	private ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository;	
@@ -30,8 +28,7 @@ public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, 
     			    	
     	if ( !servidor.isPresent() ) {	
     		System.out.println("INCLUIDO====>"+servidorDTO.getMatricula());	
-    		servidorSincronizacaoRh = setarDadosServidor(servidorDTO);  
-    		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO_INSERT);
+    		servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
     	}
     	
     	if ( servidor.isPresent() ) {	
@@ -45,7 +42,6 @@ public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, 
   			     (!servidorDTO.getVacinado().equals(servidor.get().getVacinado())	)   ) { 
 		    		System.out.println("ALTERADO====>"+servidorDTO.getMatricula());	
 		        	servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-		        	servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO_UPDATE);
 	    	}	    		
        }    
        return servidorSincronizacaoRh;
@@ -65,8 +61,8 @@ public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, 
 		servidorSincronizacaoRh.setEmail(servidorDTO.getEmail());
 		servidorSincronizacaoRh.setRefeitorio(servidorDTO.getRefeitorio());
 		servidorSincronizacaoRh.setVacinado(servidorDTO.getVacinado());
+		servidorSincronizacaoRh.setCodigo(servidorDTO.getMatricula());	
 		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO_INSERT);
-		servidorSincronizacaoRh.setCodigo(servidorDTO.getMatricula());		
 		return servidorSincronizacaoRh;
 		
 	}
