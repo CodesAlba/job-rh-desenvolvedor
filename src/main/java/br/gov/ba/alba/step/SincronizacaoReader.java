@@ -1,0 +1,60 @@
+package br.gov.ba.alba.step;
+
+import java.util.List;
+
+import javax.sql.DataSource;
+
+import org.springframework.batch.core.configuration.annotation.StepScope;
+import org.springframework.batch.item.database.JdbcCursorItemReader;
+import org.springframework.batch.item.support.ListItemReader;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
+
+import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.alba.Mapper.ServidorSincronizacaoRhMapper;
+import br.gov.ba.alba.dto.LotacaoDTO;
+import br.gov.ba.alba.dto.ServidorDTO;
+import br.gov.ba.alba.service.ReadRHService;
+
+@Component
+public class SincronizacaoReader {
+	
+	
+	@Qualifier("servidorItemReader")
+	@Bean(destroyMethod = "")
+	@StepScope
+	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) {
+		List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());
+		System.out.println("==PAGINA Itemread ==>"+readRHService.getPagina());	
+		return new ListItemReader<>(listaServidorDTO);
+	}
+	
+	
+	@Qualifier("lotacaoDTOItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService) {
+		List<LotacaoDTO> listaLotacaoDTO = readRHService.readCollectionLotacao(readRHService.obterPaginaCorrente());
+		return new ListItemReader<>(listaLotacaoDTO);
+	}	
+
+	
+	@Qualifier("sincronizacaoItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<ServidorSincronizacaoRh> readerCursor( DataSource dataSource) {
+		
+    	JdbcCursorItemReader<ServidorSincronizacaoRh> cursorItemReader = new JdbcCursorItemReader<ServidorSincronizacaoRh>();
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
+    	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
+	    		+ "  srh_lotacao_id,srh_refeitorio,srh_status												\r\n"
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina					\r\n"
+	    		+ "  FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]										\r\n"
+	    		+ "  WHERE srh_indicador_atualizacao in (1,2)     "  );	 
+        return cursorItemReader;
+    } 
+	
+
+}

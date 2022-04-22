@@ -123,16 +123,12 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	}
 	
 	@Override
-	public 	List<ServidorDTO> readCollection(int pagina) {		
-		
-		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
-		
+	public 	List<ServidorDTO> readCollection(int pagina) {
+		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();		
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());	
-		
-		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+pagina, autenticacaoForm, DadosServidorDTO.class);
-	
+		autenticacaoForm.setPassword(getSenha());		
+		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+pagina, autenticacaoForm, DadosServidorDTO.class);	
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());		
 
 		return listaServidorDTO;
@@ -140,16 +136,12 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	
 	@Override
-	public 	List<LotacaoDTO> readCollectionLotacao(int pagina) {		
-		
-		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();
-		
+	public 	List<LotacaoDTO> readCollectionLotacao(int pagina) {	
+		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();		
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());	
-		
-		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(getUrlLotacao()+pagina, autenticacaoForm, DadosServidorDTO.class);
-	
+		autenticacaoForm.setPassword(getSenha());		
+		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
 		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
 
 		return listaLotacaoDTO;

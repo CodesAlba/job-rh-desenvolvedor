@@ -62,7 +62,7 @@ public class DataSourceConfiguration {
 	public JpaVendorAdapter jpaVendorAdapter() {
 		HibernateJpaVendorAdapter adapter = new HibernateJpaVendorAdapter();
 		adapter.setDatabase(Database.SQL_SERVER);
-		adapter.setShowSql(false);
+		adapter.setShowSql(true);
 		adapter.setDatabasePlatform("org.hibernate.dialect.SQLServer2012Dialect");
 		return adapter;		
 	}
