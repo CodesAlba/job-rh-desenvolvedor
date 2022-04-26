@@ -25,8 +25,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		System.out.println("====USUARIO ALBANET====>"+servidorSincronizacaoRh.getCodigo());
 		
   		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
-  		userAlbanet.setLotacao(listaDTOLotacao.get(0));
-
+ 		userAlbanet.setLotacao(listaDTOLotacao.get(0));
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
 		userAlbanet.setNome(servidorSincronizacaoRh.getNome());

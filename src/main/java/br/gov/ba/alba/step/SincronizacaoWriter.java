@@ -55,7 +55,7 @@ public class SincronizacaoWriter {
 	              .build();
 	}
 	
-	@Qualifier("acessoGrupoUsuarioItemWriter")
+	@Qualifier("grupoAcessoUsuarioItemWriter")
 	@Bean
 	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario() {
 	      return new JpaItemWriterBuilder<Usuario>()

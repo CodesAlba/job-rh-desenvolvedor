@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
@@ -26,12 +27,12 @@ public  class FactoryStep  {
 	
 	
     @Bean
-    public Step servidorRhStep(@Qualifier("servidorItemReader")                 ItemReader<? extends ServidorDTO>   				reader,
+    public Step servicoRhStep(@Qualifier("servidorItemReader")                 ItemReader<? extends ServidorDTO>   				reader,
     		                   @Qualifier("atualizarServidorRhProcessor")       ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> atualizarServidorRhProcessor,
     		                   @Qualifier("servidorSincronizacaoRhItemWriter")  ItemWriter<ServidorSincronizacaoRh> 				servidorSincronizacaoRhItemWriter ) {
     	
             return stepBuilderFactory
-            	.get("servidorRhStep")
+            	.get("servicoRhStep")
                 .<ServidorDTO, ServidorSincronizacaoRh>chunk(10)
                 .reader(reader)
                 .processor(atualizarServidorRhProcessor)
@@ -102,5 +103,25 @@ public  class FactoryStep  {
 				.skip(Exception.class)
                 .build();
     }
+    
+    @Bean
+    public Step acessoUsuarioStep(@Qualifier("sincronizacaoItemReader")  			ItemReader<? extends ServidorSincronizacaoRh>   	sincronizacaoItemReader,
+    		                      @Qualifier("grupoAcessoUsuarioProcessor")         ItemProcessor<ServidorSincronizacaoRh, Usuario>    	grupoAcessoUsuarioProcessor,
+    		                      @Qualifier("grupoAcessoUsuarioItemWriter")    	ItemWriter<Usuario>								   	grupoAcessoUsuarioItemWriter ) {
+    	
+            return stepBuilderFactory
+            	.get("acessoUsuarioStep")
+                .<ServidorSincronizacaoRh, Usuario>chunk(1)
+                .reader(sincronizacaoItemReader)
+                .processor(grupoAcessoUsuarioProcessor)
+                .writer(grupoAcessoUsuarioItemWriter)
+				.faultTolerant()
+				.retryLimit(3)
+				.retry(DeadlockLoserDataAccessException.class)
+				.skipLimit(1000)
+				.skip(Exception.class)
+                .build();
+    }
+    
 
 }

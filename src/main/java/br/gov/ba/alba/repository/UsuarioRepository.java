@@ -6,8 +6,9 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.alba.repository.usuario.UsuarioRepositoryQuery;
 
-public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
+public interface UsuarioRepository extends JpaRepository<Usuario, Long> , UsuarioRepositoryQuery {
 
 	public Optional<Usuario> findByLogin(String login);
 	

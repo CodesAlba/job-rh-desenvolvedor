@@ -1,9 +1,13 @@
 package br.gov.ba.alba.processor;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import br.gov.ba.al.albamodel.Usuario;
+import br.gov.ba.al.albamodel.acessoalba.Grupo;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.alba.repository.GrupoRepository;
 import br.gov.ba.alba.repository.UsuarioRepository;
@@ -21,9 +25,14 @@ public class GrupoAcessoUsuarioProcessor implements ItemProcessor<ServidorSincro
 	 @Override
 	 public Usuario process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
 		 
-
-		 
-		 return null;
+		Optional<Usuario> usuarioIntranet = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
+			
+		if (usuarioIntranet.isPresent()) {				
+			System.out.println("=====USUARIO====>"+servidorSincronizacaoRh.getCodigo());
+			List<Grupo> listaGrupos = grupoRepository.buscarGrupoPorNome();
+			usuarioIntranet.get().setGrupos(listaGrupos);			
+		}		 
+		return usuarioIntranet.get();
 		 
 	 }
 

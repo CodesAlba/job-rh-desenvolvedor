@@ -83,24 +83,28 @@ public class BatchConfiguration {
 	@Qualifier("sincronizacaoRhJob")
     @Bean
     public Job job1(InicializacaoFinalizacaoListener listener,
-    		        @Qualifier("servidorRhStep") 		Step servidorRhStep,
+    		        @Qualifier("servicoRhStep") 		Step servicoRhStep,
     		        @Qualifier("lotacaoStep")    		Step lotacaoStep,
     		        @Qualifier("usuarioAlbanetStep")    Step usuarioAlbanetStep,
     		        @Qualifier("fotoUsuarioStep")       Step fotoUsuarioStep,
+    		        @Qualifier("acessoUsuarioStep")     Step acessoUsuarioStep,  
+//    		        @Qualifier("catracaStep")           Step catracaStep, 
+//    		        @Qualifier("paperlessStep")         Step paperlessStep, 
     		        @Qualifier("readRHService") 		ReadRHService readRHService  ) {
 		
         return jobBuilderFactory.get("job1")
         	.incrementer(new RunIdIncrementer())
             .listener(listener)
-            .start(servidorRhStep)
+            .start(acessoUsuarioStep)
             
-//            .start(servidorRhStep)
+//            .start(servicoRhStep)
 //            .next(decider(readRHService))
 //                  .on("COMPLETED").end()
-//                  .on("CONTINUE").to(servidorRhStep)
+//                  .on("CONTINUE").to(servicoRhStep)
 //            .next(lotacaoStep)
 //            .next(usuarioAlbanetStep)
 //            .next(fotoUsuarioStep)
+//            .next(acessoUsuarioStep)
 //            .end()
             
             .build();
