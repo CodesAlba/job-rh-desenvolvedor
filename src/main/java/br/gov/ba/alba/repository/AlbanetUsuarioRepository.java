@@ -13,8 +13,7 @@ public interface AlbanetUsuarioRepository extends JpaRepository<UsuarioAlbanet, 
 
 	public Optional<UsuarioAlbanet> findByEmail(String email);
 
-	public List<Usuario> findByCodigoIn(Long[] codigos);
-	
+	public List<Usuario> findByCodigoIn(Long[] codigos);	
 	public UsuarioAlbanet findByCodigo(Long codigo);
 	
 	public List<UsuarioAlbanet> findByLotacaoCodigo(String codigoLotacao);

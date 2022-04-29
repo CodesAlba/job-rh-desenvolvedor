@@ -14,13 +14,14 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.al.catraca.CredencialPessoa;
+
 
 @Component
 public class SincronizacaoWriter {
 	
 	@Autowired
 	EntityManagerFactory entityManagerFactory;
-	
 	
 	
 	@Qualifier("servidorSincronizacaoRhItemWriter")
@@ -62,5 +63,6 @@ public class SincronizacaoWriter {
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
 	}
+
 
 }

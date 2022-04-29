@@ -1,5 +1,9 @@
 package br.gov.ba.alba.step;
 
+import java.util.List;
+
+import javax.persistence.EntityManagerFactory;
+
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.item.ItemProcessor;
@@ -16,20 +20,26 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.al.catraca.CredencialPessoa;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 
 @Component
-public  class FactoryStep  {	
+public  class AlbanetFactoryStep  {	
 	 
     @Autowired
-    StepBuilderFactory stepBuilderFactory;      
+    StepBuilderFactory stepBuilderFactory;     
+    
+	@Autowired
+	EntityManagerFactory catracaEntityManagerFactory;
+
 	
 	
     @Bean
-    public Step servicoRhStep(@Qualifier("servidorItemReader")                 ItemReader<? extends ServidorDTO>   				reader,
-    		                   @Qualifier("atualizarServidorRhProcessor")       ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> atualizarServidorRhProcessor,
-    		                   @Qualifier("servidorSincronizacaoRhItemWriter")  ItemWriter<ServidorSincronizacaoRh> 				servidorSincronizacaoRhItemWriter ) {
+	public Step servicoRhStep(
+			@Qualifier("servidorItemReader") ItemReader<? extends ServidorDTO> reader,
+			@Qualifier("atualizarServidorRhProcessor") ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> atualizarServidorRhProcessor,
+			@Qualifier("servidorSincronizacaoRhItemWriter") ItemWriter<ServidorSincronizacaoRh>				servidorSincronizacaoRhItemWriter ) {
     	
             return stepBuilderFactory
             	.get("servicoRhStep")
@@ -46,9 +56,10 @@ public  class FactoryStep  {
     
 
     @Bean
-    public Step lotacaoStep(@Qualifier("lotacaoDTOItemReader")  ItemReader<? extends LotacaoDTO>   		lotacaoDTOItemReader,
-    		                @Qualifier("lotacaoProcessor")      ItemProcessor<LotacaoDTO, Lotacao> 		lotacaoProcessor,
-    		                @Qualifier("lotacaoItemWriter")     ItemWriter<Lotacao>						writer ) {
+	public Step lotacaoStep(
+			@Qualifier("lotacaoDTOItemReader") ItemReader<? extends LotacaoDTO> lotacaoDTOItemReader,
+			@Qualifier("lotacaoProcessor") ItemProcessor<LotacaoDTO, Lotacao> lotacaoProcessor,
+			@Qualifier("lotacaoItemWriter") ItemWriter<Lotacao> writer) {
     	
             return stepBuilderFactory
             	.get("lotacaoStep")
@@ -66,9 +77,10 @@ public  class FactoryStep  {
     
     
     @Bean
-    public Step usuarioAlbanetStep(@Qualifier("sincronizacaoItemReader")  ItemReader<? extends ServidorSincronizacaoRh>   			sincronizacaoItemReader,
-    		                	   @Qualifier("albanetProcessor")         ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> 	albanetProcessor,
-    		                       @Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet>								usuarioAlbanetItemWriter ) {
+	public Step usuarioAlbanetStep(
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("albanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> albanetProcessor,
+			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet>					usuarioAlbanetItemWriter ) {
     	
             return stepBuilderFactory
             	.get("usuarioAlbanetStep")
@@ -86,9 +98,10 @@ public  class FactoryStep  {
 
     
     @Bean
-    public Step fotoUsuarioStep(@Qualifier("sincronizacaoItemReader")  ItemReader<? extends ServidorSincronizacaoRh>   sincronizacaoItemReader,
-    		                    @Qualifier("fotoProcessor")            ItemProcessor<ServidorSincronizacaoRh, Foto>    fotoProcessor,
-    		                    @Qualifier("fotoUsuarioItemWriter")    ItemWriter<Foto>								   fotoUsuarioItemWriter ) {
+    public Step fotoUsuarioStep(
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("fotoProcessor") ItemProcessor<ServidorSincronizacaoRh, Foto> fotoProcessor,
+			@Qualifier("fotoUsuarioItemWriter") ItemWriter<Foto> fotoUsuarioItemWriter) {
     	
             return stepBuilderFactory
             	.get("fotoUsuarioStep")
@@ -105,9 +118,10 @@ public  class FactoryStep  {
     }
     
     @Bean
-    public Step acessoUsuarioStep(@Qualifier("sincronizacaoItemReader")  			ItemReader<? extends ServidorSincronizacaoRh>   	sincronizacaoItemReader,
-    		                      @Qualifier("grupoAcessoUsuarioProcessor")         ItemProcessor<ServidorSincronizacaoRh, Usuario>    	grupoAcessoUsuarioProcessor,
-    		                      @Qualifier("grupoAcessoUsuarioItemWriter")    	ItemWriter<Usuario>								   	grupoAcessoUsuarioItemWriter ) {
+	public Step acessoUsuarioStep(
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("grupoAcessoUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, Usuario> grupoAcessoUsuarioProcessor,
+			@Qualifier("grupoAcessoUsuarioItemWriter") ItemWriter<Usuario>	grupoAcessoUsuarioItemWriter ) {
     	
             return stepBuilderFactory
             	.get("acessoUsuarioStep")
@@ -123,5 +137,6 @@ public  class FactoryStep  {
                 .build();
     }
     
+
 
 }

@@ -22,6 +22,7 @@ import org.springframework.context.annotation.Configuration;
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.processor.AtualizarServidorRhProcessor;
+import br.gov.ba.alba.processor.CatracaProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
@@ -38,12 +39,10 @@ public class BatchConfiguration {
     JobBuilderFactory jobBuilderFactory;
  
     @Autowired
-    StepBuilderFactory stepBuilderFactory;  
-    
+    StepBuilderFactory stepBuilderFactory;
 	
 	@Autowired
 	EntityManagerFactory entityManagerFactory;
-
 	
 	
 	@Qualifier("atualizarServidorRhProcessor")
@@ -76,6 +75,12 @@ public class BatchConfiguration {
 	    return new GrupoAcessoUsuarioProcessor(); 
 	}
 	
+	@Qualifier("catracaProcessor")
+	@Bean
+	public CatracaProcessor catracaProcessor() {		
+	    return new CatracaProcessor(); 
+	}
+	
 	
 	
     
@@ -88,14 +93,13 @@ public class BatchConfiguration {
     		        @Qualifier("usuarioAlbanetStep")    Step usuarioAlbanetStep,
     		        @Qualifier("fotoUsuarioStep")       Step fotoUsuarioStep,
     		        @Qualifier("acessoUsuarioStep")     Step acessoUsuarioStep,  
-//    		        @Qualifier("catracaStep")           Step catracaStep, 
+    		        @Qualifier("catracaStep")           Step catracaStep, 
 //    		        @Qualifier("paperlessStep")         Step paperlessStep, 
-    		        @Qualifier("readRHService") 		ReadRHService readRHService  ) {
-		
+    		        @Qualifier("readRHService") 		ReadRHService readRHService   ) {		
         return jobBuilderFactory.get("job1")
         	.incrementer(new RunIdIncrementer())
             .listener(listener)
-            .start(acessoUsuarioStep)
+            .start(catracaStep)
             
 //            .start(servicoRhStep)
 //            .next(decider(readRHService))
@@ -105,6 +109,7 @@ public class BatchConfiguration {
 //            .next(usuarioAlbanetStep)
 //            .next(fotoUsuarioStep)
 //            .next(acessoUsuarioStep)
+//            .next(catracaStep)
 //            .end()
             
             .build();

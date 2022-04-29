@@ -4,11 +4,14 @@ import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 
 public class AlbanetUsuarioRepositoryImpl implements AlbanetUsuarioRepositoryQueries{
 	
 	@PersistenceContext
+	@Qualifier("entityManagerFactory") 
 	private EntityManager manager;
 
 

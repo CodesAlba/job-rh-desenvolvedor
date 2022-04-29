@@ -1,6 +1,5 @@
 package br.gov.ba.alba.config;
 
-import java.util.Properties;
 
 import javax.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
@@ -16,7 +15,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.orm.hibernate5.LocalSessionFactoryBuilder;
 import org.springframework.orm.jpa.JpaVendorAdapter;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.Database;
@@ -35,7 +33,7 @@ public class DataSourceConfiguration {
 	@Autowired
 	private Environment environment;	
 	
-
+	@Primary
 	@Bean(name = "dataSource")
 	public DataSource dataSource() {
 		BasicDataSource dataSource = new BasicDataSource();
@@ -45,7 +43,6 @@ public class DataSourceConfiguration {
 		dataSource.setPassword(environment.getProperty("database.password"));
 		return dataSource;
 	}
-	
 	
 	@Primary
 	@Bean(name = "entityManagerFactory")
@@ -58,7 +55,6 @@ public class DataSourceConfiguration {
 				      .build();
 	}
 	
-	
 	@Bean
 	public JpaVendorAdapter jpaVendorAdapter() {
 		HibernateJpaVendorAdapter adapter = new HibernateJpaVendorAdapter();
@@ -68,7 +64,6 @@ public class DataSourceConfiguration {
 		return adapter;		
 	}
 	
-
 	@Bean
 	public SessionFactory sessionFactory(EntityManagerFactory entityManagerFactory){
 		return entityManagerFactory.unwrap(SessionFactory.class);
