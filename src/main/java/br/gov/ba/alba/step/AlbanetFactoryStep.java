@@ -1,8 +1,5 @@
 package br.gov.ba.alba.step;
 
-import java.util.List;
-
-import javax.persistence.EntityManagerFactory;
 
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
@@ -20,7 +17,6 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.al.catraca.CredencialPessoa;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 
@@ -30,9 +26,6 @@ public  class AlbanetFactoryStep  {
     @Autowired
     StepBuilderFactory stepBuilderFactory;     
     
-	@Autowired
-	EntityManagerFactory catracaEntityManagerFactory;
-
 	
 	
     @Bean

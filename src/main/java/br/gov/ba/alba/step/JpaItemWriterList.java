@@ -7,7 +7,6 @@ import javax.transaction.Transactional;
 
 import org.springframework.batch.item.ItemWriter;
 import org.springframework.batch.item.database.JpaItemWriter;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -16,7 +15,7 @@ import br.gov.ba.al.catraca.CredencialPessoa;
 @Component
 public class JpaItemWriterList implements ItemWriter<List<CredencialPessoa>> {
 	
-	@Autowired
+//	@Autowired
 	@Qualifier("catracaEntityManagerFactory") 
 	private EntityManager manager;
 	

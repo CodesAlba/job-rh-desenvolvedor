@@ -11,7 +11,9 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.alba.Mapper.LotacaoMapper;
 import br.gov.ba.alba.Mapper.ServidorSincronizacaoRhMapper;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
@@ -55,6 +57,22 @@ public class SincronizacaoReader {
 	    		+ "  WHERE srh_indicador_atualizacao in (1,2)     "  );	 
         return cursorItemReader;
     } 
+	
+	
+	@Qualifier("lotacaoItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<Lotacao> readerCursorLotacao( DataSource dataSource) {
+		
+    	JdbcCursorItemReader<Lotacao> cursorItemReader = new JdbcCursorItemReader<Lotacao>();
+    	
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new LotacaoMapper());
+    	cursorItemReader.setSql(" SELECT   Lot_codigo, lot_codigo_BKP, lot_gabinete, lot_codigo_rh,     \r\n  "
+    			               + " lot_setor, lot_sigla, lot_ativo, lot_nome		"
+    			               + " FROM [producao].[dbo].[AUT_LOTACAO] "  );
+        return cursorItemReader;
+    }
 	
 
 }

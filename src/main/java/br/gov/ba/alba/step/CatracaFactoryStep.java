@@ -12,17 +12,10 @@ import org.springframework.batch.item.ItemWriter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
-import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
-import br.gov.ba.al.albamodel.Usuario;
-import br.gov.ba.al.albamodel.producao.Foto;
-import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.al.catraca.CredencialPessoa;
-import br.gov.ba.alba.dto.LotacaoDTO;
-import br.gov.ba.alba.dto.ServidorDTO;
 
 @Component
 public  class CatracaFactoryStep  {	
@@ -36,7 +29,7 @@ public  class CatracaFactoryStep  {
 	public Step catracaStep(
 			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("catracaProcessor") ItemProcessor<ServidorSincronizacaoRh, List<CredencialPessoa>> catracaProcessor,
-			@Qualifier("catracaItemWriter") ItemWriter<List<CredencialPessoa>>  catracaItemWriter  )  {   	
+			@Qualifier("catracaItemWriter") ItemWriter<List<CredencialPessoa>>  catracaItemWriter )  {   	
             return stepBuilderFactory
             	.get("catracaStep")
             	.<ServidorSincronizacaoRh, List<CredencialPessoa>>chunk(1)
