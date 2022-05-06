@@ -1,8 +1,6 @@
 package br.gov.ba.alba.config;
 
 
-import javax.persistence.EntityManagerFactory;
-
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.Step;
@@ -22,12 +20,14 @@ import org.springframework.context.annotation.Configuration;
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.processor.AtualizarServidorRhProcessor;
-import br.gov.ba.alba.processor.CatracaProcessor;
+import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
+import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
 import br.gov.ba.alba.processor.PaperlessDepartamentoProcessor;
-import br.gov.ba.alba.processor.PaperlessProcessor;
+import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
+import br.gov.ba.alba.processor.PaperlessUsuarioProcessor;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 import br.gov.ba.alba.service.ReadRHService;
 
@@ -36,16 +36,13 @@ import br.gov.ba.alba.service.ReadRHService;
 @EnableBatchProcessing 
 @EnableAutoConfiguration 
 public class BatchConfiguration {
- 
+	
     @Autowired
     JobBuilderFactory jobBuilderFactory;
  
     @Autowired
-    StepBuilderFactory stepBuilderFactory;
-	
+    StepBuilderFactory stepBuilderFactory;    
 
-	
-	
 	@Qualifier("atualizarServidorRhProcessor")
 	@Bean
 	public AtualizarServidorRhProcessor atualizarServidorRhProcessor(@Qualifier("servidorSincronizacaoRhRepository") ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository) {
@@ -76,42 +73,56 @@ public class BatchConfiguration {
 	    return new GrupoAcessoUsuarioProcessor(); 
 	}
 	
-	@Qualifier("catracaProcessor")
+	@Qualifier("catracaCredencialPessoaProcessor")
 	@Bean
-	public CatracaProcessor catracaProcessor() {		
-	    return new CatracaProcessor(); 
+	public CatracaCredencialPessoaProcessor catracaCredencialPessoaProcessor() {		
+	    return new CatracaCredencialPessoaProcessor(); 
 	}
 	
-	@Qualifier("paperlessProcessor")
+	@Qualifier("catracaPessoaProcessor")
 	@Bean
-	public PaperlessProcessor paperlessProcessor() {		
-	    return new PaperlessProcessor(); 
-	}	
-	
+	public CatracaAtualizarPessoaProcessor catracaPessoaProcessor() {		
+	    return new CatracaAtualizarPessoaProcessor(); 
+	}
 	
 	@Qualifier("paperlessDepartamentoProcessor")
 	@Bean
 	public PaperlessDepartamentoProcessor paperlessDepartamentoProcessor() {		
 	    return new PaperlessDepartamentoProcessor(); 
-	}	
+	}
+	
+	@Qualifier("paperlessUsuarioProcessor")
+	@Bean
+	public PaperlessUsuarioProcessor paperlessUsuarioProcessor() {		
+	    return new PaperlessUsuarioProcessor(); 
+	}
+	
+	@Qualifier("paperlessUsuarioPerfilProcessor")
+	@Bean
+	public PaperlessUsuarioPerfilProcessor paperlessUsuarioPerfilProcessor() {		
+	    return new PaperlessUsuarioPerfilProcessor(); 
+	}
 	
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
     @Bean
 	public Job job1(InicializacaoFinalizacaoListener listener, 
-			@Qualifier("servicoRhStep") Step servicoRhStep,
-			@Qualifier("lotacaoStep") Step lotacaoStep, 
-			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,
-			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 
-			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,
-			@Qualifier("catracaStep") Step catracaStep,
-			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,
+			@Qualifier("servicoRhStep") Step servicoRhStep,				// Leitura: JSON serviço servidor RH;  Grava: tabela ServidorServiceRH 
+			@Qualifier("lotacaoStep") Step lotacaoStep, 				// Leitura: JSON serviço lotacao RH;  Grava: tabela aut_lotacao 
+			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
+			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 		// Leitura: ServidorServiceRH;  Grava: tabela aut_foto
+			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,		// Leitura: ServidorServiceRH;  Grava: tabela grupo de acesso do controle de acesso
+			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,		// Leitura: ServidorServiceRH;  Grava: atualiza PessoaCatraca (nome do usuario e situação catraca)
+			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep,	// Leitura: ServidorServiceRH;  Grava: tabela CredencialPessoa 
+			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		// Leitura: aut_lotacao;  Grava: Departamento Paperless
+			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
+			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava:  PerfilUsuario Paperless (não testado)
 			@Qualifier("readRHService") ReadRHService readRHService) {	
         return jobBuilderFactory.get("job1")
         	.incrementer(new RunIdIncrementer())
             .listener(listener)
-            .start(paperlessDepartamentoStep)
+            .start(paperlessUsuarioStep)
             
 //            .start(servicoRhStep)
 //            .next(decider(readRHService))
@@ -121,9 +132,11 @@ public class BatchConfiguration {
 //            .next(usuarioAlbanetStep)
 //            .next(fotoUsuarioStep)
 //            .next(acessoUsuarioStep)
-//            .next(catracaStep)
+//            .next(catracaPessoaStep)
+//            .next(catracaCredencialPessoaStep)
 //            .next(paperlessDepartamentoStep)
-//            .next(paperlessStep)
+//            .next(paperlessUsuarioStep)            
+//            .next(paperlessUsuarioPerfilStep)
 //            .end()
             
             .build();

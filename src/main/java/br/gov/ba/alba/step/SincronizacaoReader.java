@@ -2,6 +2,7 @@ package br.gov.ba.alba.step;
 
 import java.util.List;
 
+import javax.persistence.EntityManagerFactory;
 import javax.sql.DataSource;
 
 import org.springframework.batch.core.configuration.annotation.StepScope;
@@ -36,7 +37,7 @@ public class SincronizacaoReader {
 	@Qualifier("lotacaoDTOItemReader")
     @Bean(destroyMethod="")
     @StepScope
-	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService) {
+	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService)  {
 		List<LotacaoDTO> listaLotacaoDTO = readRHService.readCollectionLotacao(readRHService.obterPaginaCorrente());
 		return new ListItemReader<>(listaLotacaoDTO);
 	}	
@@ -45,8 +46,8 @@ public class SincronizacaoReader {
 	@Qualifier("sincronizacaoItemReader")
     @Bean(destroyMethod="")
     @StepScope
-    public JdbcCursorItemReader<ServidorSincronizacaoRh> readerCursor( DataSource dataSource) {
-		
+    public JdbcCursorItemReader<ServidorSincronizacaoRh> readerCursor( DataSource dataSource, 
+    		@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)  {		
     	JdbcCursorItemReader<ServidorSincronizacaoRh> cursorItemReader = new JdbcCursorItemReader<ServidorSincronizacaoRh>();
     	cursorItemReader.setDataSource(dataSource);
     	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
@@ -54,7 +55,7 @@ public class SincronizacaoReader {
 	    		+ "  srh_lotacao_id,srh_refeitorio,srh_status												\r\n"
 	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina					\r\n"
 	    		+ "  FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]										\r\n"
-	    		+ "  WHERE srh_indicador_atualizacao in (1,2)     "  );	 
+	    		+ "  WHERE srh_indicador_atualizacao = 1     "  );	 
         return cursorItemReader;
     } 
 	
@@ -62,10 +63,9 @@ public class SincronizacaoReader {
 	@Qualifier("lotacaoItemReader")
     @Bean(destroyMethod="")
     @StepScope
-    public JdbcCursorItemReader<Lotacao> readerCursorLotacao( DataSource dataSource) {
-		
-    	JdbcCursorItemReader<Lotacao> cursorItemReader = new JdbcCursorItemReader<Lotacao>();
-    	
+    public JdbcCursorItemReader<Lotacao> readerCursorLotacao( DataSource dataSource, 
+    						@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)   {		
+    	JdbcCursorItemReader<Lotacao> cursorItemReader = new JdbcCursorItemReader<Lotacao>();    	
     	cursorItemReader.setDataSource(dataSource);
     	cursorItemReader.setRowMapper(new LotacaoMapper());
     	cursorItemReader.setSql(" SELECT   Lot_codigo, lot_codigo_BKP, lot_gabinete, lot_codigo_rh,     \r\n  "

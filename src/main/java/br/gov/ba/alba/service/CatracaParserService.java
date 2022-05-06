@@ -25,8 +25,6 @@ public class CatracaParserService {
 		
 		List<CredencialPessoa> listaCredencialPessoa = new ArrayList<CredencialPessoa>();
 		
-		System.out.println("PARSER====>");
-		
 		if (catracaDTO.getCredencialPessoaNova() != null) {	
 			listaCredencialPessoa.add(catracaDTO.getCredencialPessoaNova());
 		}		

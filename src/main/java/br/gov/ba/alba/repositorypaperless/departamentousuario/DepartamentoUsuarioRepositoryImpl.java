@@ -14,17 +14,14 @@ import br.gov.ba.al.paperless.DepartamentoUsuario;
 
 public class DepartamentoUsuarioRepositoryImpl implements DepartamentoUsuarioRepositoryQueries {
 	
-	@PersistenceContext
 	@Autowired	
 	@Qualifier("paperlessEntityManagerFactory") 
 	private EntityManager manager;
 	
 	
 	@Override
-	public DepartamentoUsuario buscarDepartamentoPorCodigo(String codigo) {		
-		
-		manager.getTransaction().begin(); 
-	
+	public DepartamentoUsuario buscarDepartamentoPorCodigo(String codigo) {				
+
 		StringBuilder sql = new StringBuilder();
 		
 			sql.append(" select d from {DepartamentoUsuario} d ")
@@ -48,9 +45,7 @@ public class DepartamentoUsuarioRepositoryImpl implements DepartamentoUsuarioRep
 	
 	@Override
 	public DepartamentoUsuario buscarDepartamentoPorNome(String nome) {
-		
-		manager.getTransaction().begin(); 
-	
+
 		StringBuilder sql = new StringBuilder();
 		
 		sql.append(" select d from {DepartamentoUsuario} d ")

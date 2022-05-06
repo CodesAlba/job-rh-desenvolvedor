@@ -24,7 +24,7 @@ public class ServidorSincronizacaoRhMapper implements RowMapper<ServidorSincroni
 		   servidor.setRefeitorio(rs.getString("srh_refeitorio"));
 		   servidor.setStatus(rs.getString("srh_status"));
 		   servidor.setUnidade(rs.getString("srh_unidade"));
-		   servidor.setUnidade_id(rs.getLong("srh_lotacao_id"));
+		   servidor.setUnidade_id(rs.getLong("srh_unidade_id"));
 		   return servidor;
 	   }
 }

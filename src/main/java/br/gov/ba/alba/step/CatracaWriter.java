@@ -9,81 +9,40 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+
 import br.gov.ba.al.catraca.CredencialPessoa;
+import br.gov.ba.al.catraca.PessoaCatraca;
+import br.gov.ba.alba.service.CatracaPessoaWriteService;
+import br.gov.ba.alba.service.CatracaCredencialPessoaWriterService;
 
 @Component
 public class CatracaWriter   {
 	
 	@Autowired
-	@Qualifier("catracaEntityManagerFactory") 
 	EntityManagerFactory catracaEntityManagerFactory;
 	
+	@Autowired
+	CatracaPessoaWriteService catracaPessoaWriteService;
+	
+	@Autowired
+	CatracaCredencialPessoaWriterService catracaCredencialPessoaWriterService;
+	
+	
+	@Qualifier("catracaPessoaItemWriter")
+	@Bean
+	public ItemWriter<PessoaCatraca> catracaPessoaItemWriter(@Qualifier(value = "catracaEntityManagerFactory") EntityManagerFactory catracaEntityManagerFactory) {
+		return new CatracaPessoaWriteService();
+	}
+
 	@Qualifier("catracaItemWriter")
 	@Bean
-	public ItemWriter<List<CredencialPessoa>> catracaItemWriter() {
-	      return new JpaItemWriterList();
+	public ItemWriter<List<CredencialPessoa>> catracaItemWriter(@Qualifier(value = "catracaEntityManagerFactory") EntityManagerFactory catracaEntityManagerFactory) {
+	      return new CatracaCredencialPessoaWriterService();
 	}
 	
 	
-//	@Bean
-//	public ItemWriter<List<CredencialPessoa>> catracaItemWriter()   throws Exception {
-//		
-//	  JpaItemWriter<CredencialPessoa> itemWriter = new JpaItemWriter<>(); 
-//	  
-////	  JpaItemWriter<CredencialPessoa> itemWriter = new JpaItemWriterBuilder<CredencialPessoa>()
-////			  .entityManagerFactory(catracaEntityManagerFactory)
-////		      .build();
-//	  
-//	  itemWriter.setEntityManagerFactory(catracaEntityManagerFactory);	  
-//	  itemWriter.setUsePersist(true);
-//	  itemWriter.afterPropertiesSet();	
-//	  
-//	  List<CredencialPessoa> itens = new ArrayList<CredencialPessoa>();
-//	  itemWriter.write(itens);	
-//		  
-//	  return null;
-//	}
 	
-}	
-
-
-	
-
-
-
-//@Qualifier("catracaItemWriter")
-//@Bean
-//public ItemWriter<List<CredencialPessoa>> catracaItemWriter() {
-//      return new JpaItemWriterList();
-//}
-//
-//	
-//	@Qualifier("catracaItemWriter")
-//	@Bean
-//	public void write(List<PessoaCatraca> catracaItemWriter) {	
-//		
-//		 JpaItemWriter<PessoaCatraca> writer = new JpaItemWriter<>();	
-//			
-//		 writer.write(catracaItemWriter);
-//		 
-//	
-//	}
-	
-	
-//	@Qualifier("usuarioAlbanetItemWriter")
-//	@Bean
-//	public ItemWriter<UsuarioAlbanet> writerJpaUsuario() {
-//	      return new JpaItemWriterBuilder<UsuarioAlbanet>()
-//	              .entityManagerFactory(entityManagerFactory)
-//	              .build();
-//	}
-	
-//	public ItemWriter<List<CredencialPessoa>> writerJpaCatraca() {
-//	      return new JpaItemWriterBuilder<List<CredencialPessoa>>()
-//	              .entityManagerFactory(catracaEntityManagerFactory)
-//	              .build();
-//	}
-	
+}
 	    
 
 

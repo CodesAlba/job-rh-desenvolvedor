@@ -59,8 +59,8 @@ public class PaperlessDataSourceConfiguration {
 	}
 
 	@Bean(name = "paperlessTransactionManager")
-	public PlatformTransactionManager paperlessTransactionManager(@Qualifier("paperlessEntityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new JpaTransactionManager(entityManagerFactory);
+	public PlatformTransactionManager paperlessTransactionManager(@Qualifier("paperlessEntityManagerFactory") EntityManagerFactory paperlessEntityManagerFactory) {
+		return new JpaTransactionManager(paperlessEntityManagerFactory);
 	}
 	
 //	 @Bean

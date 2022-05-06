@@ -26,7 +26,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("servidorSincronizacaoRhItemWriter")
 	@Bean
-	public ItemWriter<ServidorSincronizacaoRh> servidorSincronizacaoRhItemWriter() {
+	public ItemWriter<ServidorSincronizacaoRh> servidorSincronizacaoRhItemWriter(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 	      return new JpaItemWriterBuilder<ServidorSincronizacaoRh>()
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
@@ -34,7 +34,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("lotacaoItemWriter")
 	@Bean
-	public ItemWriter<Lotacao> writerJpaLotacao() {
+	public ItemWriter<Lotacao> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 	      return new JpaItemWriterBuilder<Lotacao>()
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
@@ -42,7 +42,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("usuarioAlbanetItemWriter")
 	@Bean
-	public ItemWriter<UsuarioAlbanet> writerJpaUsuario() {
+	public ItemWriter<UsuarioAlbanet> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 	      return new JpaItemWriterBuilder<UsuarioAlbanet>()
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
@@ -50,7 +50,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("fotoUsuarioItemWriter")
 	@Bean
-	public ItemWriter<Foto> writerJpaFoto() {
+	public ItemWriter<Foto> writerJpaFoto(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 	      return new JpaItemWriterBuilder<Foto>()
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
@@ -58,7 +58,7 @@ public class SincronizacaoWriter {
 	
 	@Qualifier("grupoAcessoUsuarioItemWriter")
 	@Bean
-	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario() {
+	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 	      return new JpaItemWriterBuilder<Usuario>()
 	              .entityManagerFactory(entityManagerFactory)
 	              .build();
