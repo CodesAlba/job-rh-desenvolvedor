@@ -1,1 +1,0 @@
-package br.gov.ba.alba.service.exception;

@@ -1,5 +1,6 @@
 package br.gov.ba.alba.step;
 
+import java.net.SocketException;
 import java.util.List;
 
 import javax.persistence.EntityManagerFactory;
@@ -11,6 +12,7 @@ import org.springframework.batch.item.support.ListItemReader;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpServerErrorException;
 
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
@@ -20,20 +22,21 @@ import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.service.ReadRHService;
 
+
 @Component
-public class SincronizacaoReader {
-	
+public class SincronizacaoReader {	
 	
 	@Qualifier("servidorItemReader")
 	@Bean(destroyMethod = "")
 	@StepScope
-	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) {
-		List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());
-		System.out.println("==PAGINA Itemread ==>"+readRHService.getPagina());	
-		return new ListItemReader<>(listaServidorDTO);
+	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) throws HttpServerErrorException, SocketException {
+			List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());
+			System.out.println("==PAGINA ===========>  "+readRHService.getPagina());	
+			return new ListItemReader<>(listaServidorDTO);	
 	}
 	
 	
+
 	@Qualifier("lotacaoDTOItemReader")
     @Bean(destroyMethod="")
     @StepScope

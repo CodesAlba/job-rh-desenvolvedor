@@ -11,15 +11,17 @@ import org.springframework.batch.core.configuration.annotation.StepBuilderFactor
 import org.springframework.batch.core.job.flow.FlowExecutionStatus;
 import org.springframework.batch.core.job.flow.JobExecutionDecider;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.core.launch.support.SimpleJobLauncher;
+import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.task.SyncTaskExecutor;
 
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.processor.AlbanetProcessor;
-import br.gov.ba.alba.processor.AtualizarServidorRhProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
@@ -28,25 +30,40 @@ import br.gov.ba.alba.processor.LotacaoProcessor;
 import br.gov.ba.alba.processor.PaperlessDepartamentoProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioProcessor;
+import br.gov.ba.alba.processor.ServidorRhProcessor;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 import br.gov.ba.alba.service.ReadRHService;
 
 
 @Configuration 
 @EnableBatchProcessing 
-@EnableAutoConfiguration 
-public class BatchConfiguration {
+@EnableAutoConfiguration
+public class BatchConfiguration {	
 	
     @Autowired
     JobBuilderFactory jobBuilderFactory;
  
     @Autowired
     StepBuilderFactory stepBuilderFactory;    
+    
+    @Autowired
+    public JobRepository jobRepository;
 
-	@Qualifier("atualizarServidorRhProcessor")
+    @Bean
+    public SimpleJobLauncher simpleJobLauncher() throws Exception {
+        SimpleJobLauncher simpleJobLauncher = new SimpleJobLauncher();
+        simpleJobLauncher.setJobRepository(jobRepository);
+        simpleJobLauncher.setTaskExecutor(new SyncTaskExecutor());
+        simpleJobLauncher.afterPropertiesSet();
+        return simpleJobLauncher;
+    }
+    
+    
+
+	@Qualifier("servidorRhProcessor")
 	@Bean
-	public AtualizarServidorRhProcessor atualizarServidorRhProcessor(@Qualifier("servidorSincronizacaoRhRepository") ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository) {
-		return new AtualizarServidorRhProcessor(); 
+	public ServidorRhProcessor atualizarServidorRhProcessor(@Qualifier("servidorSincronizacaoRhRepository") ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository) {
+		return new ServidorRhProcessor(); 
 	}
 	
 	@Qualifier("lotacaoProcessor")
@@ -117,28 +134,26 @@ public class BatchConfiguration {
 			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep,	// Leitura: ServidorServiceRH;  Grava: tabela CredencialPessoa 
 			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		// Leitura: aut_lotacao;  Grava: Departamento Paperless
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
-			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava:  PerfilUsuario Paperless (não testado)
-			@Qualifier("readRHService") ReadRHService readRHService) {	
+			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)
+			@Qualifier("readRHService") ReadRHService readRHService ) {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job1")
         	.incrementer(new RunIdIncrementer())
-            .listener(listener)
-            .start(paperlessUsuarioStep)
+            .listener(listener) 
+            .start(lotacaoStep)   
             
-//            .start(servicoRhStep)
-//            .next(decider(readRHService))
-//                  .on("COMPLETED").end()
-//                  .on("CONTINUE").to(servicoRhStep)
-//            .next(lotacaoStep)
-//            .next(usuarioAlbanetStep)
-//            .next(fotoUsuarioStep)
-//            .next(acessoUsuarioStep)
-//            .next(catracaPessoaStep)
-//            .next(catracaCredencialPessoaStep)
-//            .next(paperlessDepartamentoStep)
-//            .next(paperlessUsuarioStep)            
-//            .next(paperlessUsuarioPerfilStep)
-//            .end()
+//            .start(servicoRhStep)            
+//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
+//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
             
+            .next(usuarioAlbanetStep)
+            .next(fotoUsuarioStep)
+            .next(acessoUsuarioStep)
+            .next(catracaPessoaStep)
+            .next(catracaCredencialPessoaStep)
+            .next(paperlessDepartamentoStep)
+            .next(paperlessUsuarioStep)            
+            .next(paperlessUsuarioPerfilStep)  
+//            .end()  
             .build();
     }
  
@@ -161,7 +176,6 @@ public class BatchConfiguration {
         }
       };
     }
-
         
 
     // end::jobstep[]

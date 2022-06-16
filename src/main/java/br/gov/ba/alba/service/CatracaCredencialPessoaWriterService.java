@@ -51,6 +51,7 @@ public class CatracaCredencialPessoaWriterService implements ItemWriter<List<Cre
 			 writer.setUsePersist(true);
 			 writer.afterPropertiesSet();
 			 
+			 if (!o.isEmpty()) {			 
 					pc = o.get(0).getPessoaCatraca();
 					cr = o.get(0).getCredencial();
 					pessoaCatracaRepository.saveAndFlush(pc);
@@ -58,15 +59,14 @@ public class CatracaCredencialPessoaWriterService implements ItemWriter<List<Cre
 					o.get(0).getId().setCodigoCedencial(cr.getCodigo());
 					o.get(0).getId().setCodigoPessoa(pc.getCodigo());
 					credencialPessoaRepository.saveAndFlush(o.get(0));
-				
+
 					cr = o.get(1).getCredencial();
 					credencialRepository.saveAndFlush(cr);
 					o.get(1).getId().setCodigoPessoa(pc.getCodigo());
 					o.get(1).getId().setCodigoCedencial(cr.getCodigo());
 					credencialPessoaRepository.saveAndFlush(o.get(1));
-					
-					System.out.println("===CREDENCIAL_PESSOA_INCLUIDA====>"+ cr.getCodigo()+" = "+pc.getCodigo());
-			 
+					System.out.println("-- CREDENCIAL_PESSOA_INCLUIDA -->"+ cr.getCodigo()+" = "+pc.getCodigo());
+			 }
 //		     writer.write(o);			 
 		 }
 		

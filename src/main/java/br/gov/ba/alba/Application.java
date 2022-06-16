@@ -8,6 +8,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.task.SimpleAsyncTaskExecutor;
 import org.springframework.core.task.TaskExecutor;
+import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestTemplate;
 
@@ -18,9 +19,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 @SpringBootApplication
-//@ComponentScan(basePackageClasses = {ReadRHService.class, BatchConfiguration.class, JobCompletionNotificationListener.class})
 @EnableScheduling
-//@EnableBatchProcessing
+@EnableRetry
 public class Application {
 	
 	private static ApplicationContext APPLICATION_CONTEXT;

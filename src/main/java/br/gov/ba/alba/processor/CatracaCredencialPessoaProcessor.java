@@ -40,27 +40,25 @@ public class CatracaCredencialPessoaProcessor implements ItemProcessor<ServidorS
 		
 		CatracaDTO catracaDTO = new CatracaDTO();
 		
-		System.out.println("===INICIO PROCESSOR===========================================>"+servidorSincronizacaoRh.getCodigo());
-		
 		PessoaCatraca pessoaCatraca = pessoaCatracaRepository.buscarPessoaCatracaPorMatriculaRh(matriculaComUnidade, Long.valueOf(matriculaSemUnidade)); 
 	
 		if (pessoaCatraca == null) {
 			pessoaCatraca = catracaService.setarPessoaCatracaCompleta(matriculaComUnidade, servidorSincronizacaoRh);
-			System.out.println("== NOVA PessoaCatraca==>"+pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" COM UNIDADE = "+matriculaComUnidade);		
+			System.out.println("-- INCLUIR PessoaCatraca -->"+pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" COM UNIDADE = "+matriculaComUnidade);		
 			catracaDTO.setPessoaCatraca(pessoaCatraca);
-		
-			Credencial credencial = obterCredencial(matriculaComUnidade);
-			if (credencial == null) {
-				credencial = catracaService.setarCredencialCrachaVelho(matriculaComUnidade, pessoaCatraca , servidorSincronizacaoRh);
-				catracaDTO.setCredencialVelha(credencial);
-				catracaDTO.setCredencialPessoaVelha(catracaService.setarCredencialPessoaCrachaVelho(credencial, pessoaCatraca, servidorSincronizacaoRh));
-			}	
-		
-			credencial = obterCredencial(Long.getLong(matriculaSemUnidade));
+	
+			Credencial credencial = obterCredencial(Long.getLong(matriculaSemUnidade));
 			if (credencial == null) {
 				credencial = catracaService.setarCredencialCrachaNovoQrCode(matriculaSemUnidade, pessoaCatraca , servidorSincronizacaoRh);
 				catracaDTO.setCredencialNova(credencial);
 				catracaDTO.setCredencialPessoaNova(catracaService.setarCredencialPessoaCrachaNovoQrCode(credencial, pessoaCatraca, servidorSincronizacaoRh));
+			}
+			
+			 credencial = obterCredencial(matriculaComUnidade);
+			if (credencial == null) {
+				credencial = catracaService.setarCredencialCrachaVelho(matriculaComUnidade, pessoaCatraca , servidorSincronizacaoRh);
+				catracaDTO.setCredencialVelha(credencial);
+				catracaDTO.setCredencialPessoaVelha(catracaService.setarCredencialPessoaCrachaVelho(credencial, pessoaCatraca, servidorSincronizacaoRh));
 			}
 			
 			listaCredencialPessoa = catracaParserService.gerarListaCredencialPessoa(catracaDTO);

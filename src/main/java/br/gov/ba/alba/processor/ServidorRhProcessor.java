@@ -10,10 +10,9 @@ import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 
-public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
+public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
 	
-	final int INDICADOR_ATUALIZACAO_INSERT = 1;
-	final int INDICADOR_ATUALIZACAO_UPDATE = 2;
+	final int INDICADOR_ATUALIZACAO = 1;
 	
 	@Autowired
 	private ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository;	
@@ -26,30 +25,32 @@ public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, 
     	
     	Optional<ServidorSincronizacaoRh> servidor = servidorSincronizacaoRhRepository.findByCodigo(servidorDTO.getMatricula());   		
     			    	
-    	if ( !servidor.isPresent() ) {	
-    		System.out.println("INCLUIDO====>"+servidorDTO.getMatricula());	
-    		servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-    	}
-    	
-    	if ( servidor.isPresent() ) {	
-    		if ( (!(servidorDTO.getCpf()   == null)  &&  !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.get().getCpf().trim()) )   ||
-    		     (!(servidorDTO.getEmail() == null)  &&  !servidorDTO.getEmail().trim().equals(servidor.get().getEmail().trim())       )   ||
-		         (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.get().getNome().trim())      								   )   ||
-		         (!servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.get().getStatus().trim())  								   )   ||
-  			     (!servidorDTO.getUnidade_id().equals(servidor.get().getUnidade_id())                  								   )   ||
-  			     (!servidorDTO.getRefeitorio().trim().equals(servidor.get().getRefeitorio().trim())    								   )   ||
-  			     (!servidorDTO.getLotacao_id().equals(servidor.get().getLotacao_id())   	   	       								   )   ||
-  			     (!servidorDTO.getVacinado().equals(servidor.get().getVacinado())	)   ) { 
-		    		System.out.println("ALTERADO====>"+servidorDTO.getMatricula());	
-		        	servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-	    	}	    		
-       }    
+		if (!servidor.isPresent()) {
+			System.out.println("-- INCLUSÃO SERVIDOR -->" + servidorDTO.getMatricula());
+			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+		}
+
+		if (servidor.isPresent()) {
+			if ((!(servidorDTO.getCpf() == null) && !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.get().getCpf().trim()))
+					|| (!(servidorDTO.getEmail() == null) && !servidorDTO.getEmail().trim().equals(servidor.get().getEmail().trim()))
+					|| (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.get().getNome().trim()))
+					|| (!servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.get().getStatus().trim()))
+					|| (!servidorDTO.getUnidade_id().equals(servidor.get().getUnidade_id()))
+					|| (!servidorDTO.getRefeitorio().trim().equals(servidor.get().getRefeitorio().trim()))
+					|| ( servidorDTO.getLotacao_id() != null && servidor.get().getLotacao_id() != null &&
+						!servidorDTO.getLotacao_id().equals(servidor.get().getLotacao_id()))
+					|| (!servidorDTO.getVacinado().equals(servidor.get().getVacinado()))) {
+				System.out.println("-- ALTERAÇÃO SERVIDOR -->" + servidorDTO.getMatricula());
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}
+		}   
        return servidorSincronizacaoRh;
     } 
   	    
     
 	public ServidorSincronizacaoRh setarDadosServidor(ServidorDTO servidorDTO) {
 		ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
+		servidorSincronizacaoRh.setCodigo(servidorDTO.getMatricula());
 		servidorSincronizacaoRh.setNome(servidorDTO.getNome());
 		servidorSincronizacaoRh.setFoto(servidorDTO.getFoto());
 		servidorSincronizacaoRh.setUnidade(servidorDTO.getUnidade());
@@ -61,13 +62,8 @@ public class AtualizarServidorRhProcessor implements ItemProcessor<ServidorDTO, 
 		servidorSincronizacaoRh.setEmail(servidorDTO.getEmail());
 		servidorSincronizacaoRh.setRefeitorio(servidorDTO.getRefeitorio());
 		servidorSincronizacaoRh.setVacinado(servidorDTO.getVacinado());
-		servidorSincronizacaoRh.setCodigo(servidorDTO.getMatricula());	
-		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO_INSERT);
-		return servidorSincronizacaoRh;
-		
-	}
-    
-    
-    
+		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO);
+		return servidorSincronizacaoRh;		
+	}    
 	    
 }

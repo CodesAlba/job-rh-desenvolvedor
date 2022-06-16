@@ -20,11 +20,9 @@ public class LotacaoProcessor implements ItemProcessor<LotacaoDTO, Lotacao> {
 	     	    	
     	Lotacao lotacao = new Lotacao();    	
   		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(lotacaoDTO.getId());
-
-  		System.out.println("=====>LOTACAO===>"+lotacaoDTO.getId()+" = "+lotacaoDTO.getNome());
   		
   		if(listaDTOLotacao.isEmpty()) {	
-	  		System.out.println("=====>incluida===>");
+  	  		System.out.println("-- LOTACAO -->"+lotacaoDTO.getId()+" = "+lotacaoDTO.getNome());
   			lotacao.setNome(lotacaoDTO.getNome());
   			lotacao.setLotacaoCodigoRH(lotacaoDTO.getId());
   			lotacao.setCodigo(lotacaoDTO.getId().toString());

@@ -38,15 +38,39 @@ public class PessoaCatracaRepositoryImpl implements PessoaCatracaRepositoryQuery
 		try {		
 		      StringBuilder sB = new StringBuilder();
 		      
-		      sB.append(" select pessoa from {PessoaCatraca}  pessoa ")      
-                .append("  where pessoa.matricula = :matriculaComUnidade ")
-		        .append("     or pessoa.matricula = :matriculaSemUnidade ");
+		      sB.append(" select pessoa from {PessoaCatraca}  pessoa    where pessoa.matricula = :matriculaComUnidade ");
                        
 		      String queryFinal = sB.toString().replace("{PessoaCatraca}", PessoaCatraca.class.getSimpleName());
 
 		      PessoaCatraca pessoaCatraca = manager
 			 		.createQuery(queryFinal.toString(), PessoaCatraca.class)
 			 		.setParameter("matriculaComUnidade", matriculaComUnidade)
+			 		.getSingleResult();
+		      
+		      if (pessoaCatraca == null) {
+		    	  pessoaCatraca = buscarPessoaCatracaPorMatriculaSemUnidadeRh(matriculaSemUnidade);
+		      }
+		      
+			return pessoaCatraca;
+			
+		} catch (NoResultException e) {
+			return null;
+		}	
+	
+	}
+	
+	
+	public PessoaCatraca buscarPessoaCatracaPorMatriculaSemUnidadeRh(Long matriculaSemUnidade ) {	
+		try {		
+		      StringBuilder sB = new StringBuilder();
+		      
+		      sB.append(" select pessoa from {PessoaCatraca}  pessoa ")      
+		        .append("  where pessoa.matricula = :matriculaSemUnidade ");
+                       
+		      String queryFinal = sB.toString().replace("{PessoaCatraca}", PessoaCatraca.class.getSimpleName());
+
+		      PessoaCatraca pessoaCatraca = manager
+			 		.createQuery(queryFinal.toString(), PessoaCatraca.class)
 			 		.setParameter("matriculaSemUnidade", matriculaSemUnidade)
 			 		.getSingleResult();
 

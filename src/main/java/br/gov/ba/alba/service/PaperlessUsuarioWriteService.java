@@ -31,7 +31,7 @@ public class PaperlessUsuarioWriteService implements ItemWriter<UsuarioProcesso>
 				 JpaItemWriter<UsuarioProcesso> writer =  new JpaItemWriterBuilder<UsuarioProcesso>()
 		              .entityManagerFactory(factory)
 		              .build();			 
-				 writer.write(items);	
+				 writer.write(items);	 
 			 }
 		 }
 	}

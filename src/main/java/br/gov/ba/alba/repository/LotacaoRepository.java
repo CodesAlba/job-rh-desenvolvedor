@@ -11,6 +11,8 @@ public interface LotacaoRepository extends JpaRepository<Lotacao, String>{
 	public List<Lotacao> findLotacaoByNomeIgnoreCase(String nome);
 	
 	public List<Lotacao> findBylotacaoCodigoRH(Long lotacaoCodigoRH);
+	
+	public List<Lotacao> findByCodigo(String codigo);
 		
 	
 	

@@ -1,23 +1,23 @@
 package br.gov.ba.alba.repositorypaperless.usuario;
 
 import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
 import javax.persistence.NoResultException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.transaction.annotation.Transactional;
-
 import br.gov.ba.al.paperless.UsuarioProcesso;
 
 public class UsuarioProcessoRepositoryImpl implements UsuarioProcessoRepositoryQueries {
 	
-	@Autowired
+	
+	@Autowired	
 	@Qualifier("paperlessEntityManagerFactory") 
 	private EntityManager manager;
 	
 	
+	
 	@Override
-	@Transactional(readOnly=true)
 	public UsuarioProcesso buscarUsuarioPaperlessPorCadastro(String matricula) {
 		
 		StringBuilder sql = new StringBuilder();

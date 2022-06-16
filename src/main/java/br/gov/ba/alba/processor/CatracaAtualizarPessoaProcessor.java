@@ -19,7 +19,8 @@ public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSi
 	
 	@Override
 	public PessoaCatraca process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
-		
+	
+		System.out.println("-- PESSOA ------> " + servidorSincronizacaoRh.getCodigo() );
 		Long   matriculaComUnidade = catracaService.montarMatriculaPessoaCatraca(servidorSincronizacaoRh.getCodigo(), servidorSincronizacaoRh.getUnidade_id());			
 		String matriculaSemUnidade = servidorSincronizacaoRh.getCodigo();
 
@@ -27,7 +28,7 @@ public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSi
 				
 		if (pessoaCatraca != null) {
 			pessoaCatraca = catracaService.setarNomeStatusPessoaCatraca(pessoaCatraca, servidorSincronizacaoRh);
-			System.out.println("====PESSOA====>"+pessoaCatraca.getMatricula());
+			System.out.println("-- PESSOA -->"+pessoaCatraca.getMatricula());
 		}	
 	
 		return pessoaCatraca;

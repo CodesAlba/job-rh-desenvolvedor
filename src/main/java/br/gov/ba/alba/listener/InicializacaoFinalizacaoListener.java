@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.alba.form.AutenticacaoForm;
+import br.gov.ba.alba.service.FinalizacaoSincronizacaoRhService;
 import br.gov.ba.alba.service.ReadRHService;
 
 @Component
@@ -20,6 +21,9 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 	
     @Autowired
     private ReadRHService readRHService;  
+    
+    @Autowired
+    private FinalizacaoSincronizacaoRhService finalizacaoSincronizacaoRhService;
 	
 	
     @Override
@@ -35,7 +39,8 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 
 	@Override
 	public void afterJob(JobExecution jobExecution) {
-		if(jobExecution.getStatus() == BatchStatus.COMPLETED) {
+		if(jobExecution.getStatus() == BatchStatus.COMPLETED) {			
+			finalizacaoSincronizacaoRhService.desmarcarIndicadorDeAtualizacao();			
 			log.info("##### JOB Finalizado!"); 
 
 		}else if(jobExecution.getStatus() == BatchStatus.FAILED) {

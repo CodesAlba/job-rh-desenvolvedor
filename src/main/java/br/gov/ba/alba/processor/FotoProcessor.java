@@ -31,13 +31,10 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 		 Foto fotoUsuario = new Foto();
 		 
 		 if (servidorSincronizacaoRh.getFoto() != null) {
-			 
-			System.out.println("====FOTO1====>"+servidorSincronizacaoRh.getCodigo());
 			
 			Optional<Foto> foto = fotoRepository.findByCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));
 			
 			if (!foto.isPresent()) {	
-				System.out.println("====FOTO2====>"+servidorSincronizacaoRh.getCodigo());
 				fotoUsuario.setCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));	
 				
 				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.findByCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));
@@ -56,7 +53,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
-				System.out.println("====FOTO====>"+servidorSincronizacaoRh.getCodigo());
+				System.out.println("-- FOTO -->"+servidorSincronizacaoRh.getCodigo());
 			}
 		 }
 		 

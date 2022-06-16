@@ -33,16 +33,16 @@ public class PaperlessDepartamentoProcessor implements ItemProcessor<Lotacao, De
 			
 		DepartamentoUsuario departamento = departamentoUsuarioRepository.buscarDepartamentoPorCodigo(lotacao.getCodigo());
 			
-		if (departamento == null) {	
-			DepartamentoUsuario departamentoPaperless = departamentoUsuarioRepository.buscarDepartamentoPorNome(lotacao.getCodigo());	
-			if ( departamentoPaperless == null) {
-				System.out.println("====>DETARTAMENTO INCLUSAO ====> "+ lotacao.getNome()+ " = "+ lotacao.getLotacaoCodigoRH());
-					departamentoUsuario.setCodDepartamentoCliente(lotacao.getCodigo());
-					departamentoUsuario.setNomeDepartamento(lotacao.getNome());
-					departamentoUsuario.setSituacaoDepartamento(situacaoDepartamentoAtivo);
-					departamentoUsuario.setCodTipoDepartamento(tipoDepartamentoIntegracao);
-					departamentoUsuario.setRespCriacaoDepartamento("sincronização ALBA");
-					departamentoUsuario.setDataCriacaoDepartamento(LocalDateTime.now());
+		if (departamento == null) {
+			DepartamentoUsuario departamentoPaperless = departamentoUsuarioRepository.buscarDepartamentoPorNome(lotacao.getNome());
+			if (departamentoPaperless == null) {
+				System.out.println("-- DETARTAMENTO INCLUSAO --> " + lotacao.getNome() + " = " + lotacao.getLotacaoCodigoRH());
+				departamentoUsuario.setCodDepartamentoCliente(lotacao.getCodigo());
+				departamentoUsuario.setNomeDepartamento(lotacao.getNome());
+				departamentoUsuario.setSituacaoDepartamento(situacaoDepartamentoAtivo);
+				departamentoUsuario.setCodTipoDepartamento(tipoDepartamentoIntegracao);
+				departamentoUsuario.setRespCriacaoDepartamento("sincronização ALBA");
+				departamentoUsuario.setDataCriacaoDepartamento(LocalDateTime.now());
 			}
 		}
 		return departamentoUsuario;

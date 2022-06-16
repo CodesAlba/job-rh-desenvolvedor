@@ -1,5 +1,6 @@
 package br.gov.ba.alba.step;
 
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
 import org.springframework.batch.core.Step;
@@ -10,6 +11,7 @@ import org.springframework.batch.item.ItemWriter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
@@ -21,37 +23,34 @@ import br.gov.ba.al.catraca.PessoaCatraca;
 public  class CatracaFactoryStep  {	
 	 
     @Autowired
-    StepBuilderFactory stepBuilderFactory;     
-    
-	
+    StepBuilderFactory stepBuilderFactory; 
     
     
     @Bean
 	public Step catracaPessoaStep(
 			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("catracaPessoaProcessor") ItemProcessor<ServidorSincronizacaoRh, PessoaCatraca> catracaPessoaProcessor,
-			@Qualifier("catracaPessoaItemWriter") ItemWriter<PessoaCatraca>  catracaPessoaItemWriter )  {   	
+			@Qualifier("catracaPessoaItemWriter") ItemWriter<PessoaCatraca>  catracaPessoaItemWriter )  {   
             return stepBuilderFactory
             	.get("catracaPessoaStep")
-            	.<ServidorSincronizacaoRh, PessoaCatraca>chunk(40)
+            	.<ServidorSincronizacaoRh, PessoaCatraca>chunk(50)
                 .reader(sincronizacaoItemReader)
                 .processor(catracaPessoaProcessor)
                 .writer(catracaPessoaItemWriter)
-//				.faultTolerant()
-//				.retryLimit(3)
-//				.retry(DeadlockLoserDataAccessException.class)
-//				.skipLimit(1000)
-//				.skip(Exception.class)
+				.faultTolerant()
+				.skipLimit(1000)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
                 .build();
     }
-    
     
 	   
     @Bean
 	public Step catracaCredencialPessoaStep(
 			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("catracaCredencialPessoaProcessor") ItemProcessor<ServidorSincronizacaoRh, List<CredencialPessoa>> catracaCredencialPessoaProcessor,
-			@Qualifier("catracaItemWriter") ItemWriter<List<CredencialPessoa>>  catracaItemWriter )  {   	
+			@Qualifier("catracaItemWriter") ItemWriter<List<CredencialPessoa>>  catracaItemWriter )  { 
             return stepBuilderFactory
             	.get("catracaCredencialPessoaStep")
             	.<ServidorSincronizacaoRh, List<CredencialPessoa>>chunk(1)
@@ -59,12 +58,11 @@ public  class CatracaFactoryStep  {
                 .processor(catracaCredencialPessoaProcessor)
                 .writer(catracaItemWriter)
 				.faultTolerant()
-				.retryLimit(3)
-				.retry(DeadlockLoserDataAccessException.class)
 				.skipLimit(1000)
-				.skip(Exception.class)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
                 .build();
     }
-    
 
 }

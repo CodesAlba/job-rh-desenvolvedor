@@ -1,12 +1,16 @@
 package br.gov.ba.alba.service;
 
+import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.retry.annotation.Recover;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpServerErrorException;
 
 import br.gov.ba.alba.dto.DadosLotacaoDTO;
 import br.gov.ba.alba.dto.DadosServidorDTO;
@@ -123,16 +127,24 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	}
 	
 	@Override
-	public 	List<ServidorDTO> readCollection(int pagina) {
-		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();		
+//  @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 10, backoff = @Backoff(delay = 300))
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 20)
+	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException {
+
+		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());		
-		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+pagina, autenticacaoForm, DadosServidorDTO.class);	
-		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());		
-
+		autenticacaoForm.setPassword(getSenha());
+		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		return listaServidorDTO;
-	}	
+	}
+
+	@Override
+    @Recover
+    public void recover(HttpServerErrorException e) {
+       System.out.println("=====RECOVER==========");
+    }
 	
 	
 	@Override
