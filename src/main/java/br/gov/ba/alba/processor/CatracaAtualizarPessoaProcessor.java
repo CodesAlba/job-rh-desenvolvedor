@@ -20,7 +20,6 @@ public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSi
 	@Override
 	public PessoaCatraca process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
 	
-		System.out.println("-- PESSOA ------> " + servidorSincronizacaoRh.getCodigo() );
 		Long   matriculaComUnidade = catracaService.montarMatriculaPessoaCatraca(servidorSincronizacaoRh.getCodigo(), servidorSincronizacaoRh.getUnidade_id());			
 		String matriculaSemUnidade = servidorSincronizacaoRh.getCodigo();
 

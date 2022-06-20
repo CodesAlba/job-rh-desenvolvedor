@@ -1,11 +1,11 @@
 package br.gov.ba.alba.step;
 
 
+import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
-import org.springframework.batch.core.step.skip.SkipPolicy;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.batch.item.ItemReader;
 import org.springframework.batch.item.ItemWriter;
@@ -21,7 +21,6 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.config.quantvalley.batch.FileVerificationSkipper;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 
@@ -31,12 +30,7 @@ public  class AlbanetFactoryStep  {
     @Autowired
     StepBuilderFactory stepBuilderFactory;   
     
-    @Bean
-    public SkipPolicy fileVerificationSkipper() {
-        return new FileVerificationSkipper();
-    }
-    
-	
+   
 	
     @Bean
 	public Step servicoRhStep(
@@ -45,13 +39,16 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("servidorSincronizacaoRhItemWriter") ItemWriter<ServidorSincronizacaoRh>	servidorSincronizacaoRhItemWriter ) {   	
             return stepBuilderFactory
             	.get("servicoRhStep")
-                .<ServidorDTO, ServidorSincronizacaoRh>chunk(50)                
+                .<ServidorDTO, ServidorSincronizacaoRh>chunk(1)                
                 .reader(reader)
                 .processor(servidorRhProcessor)                
                 .writer(servidorSincronizacaoRhItemWriter) 
                 .faultTolerant()
-				.skip(Exception.class)
-				.skipLimit(5000)
+                .skipLimit(50000)
+                .skip(SQLException.class)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
                 .build();
     }    
 

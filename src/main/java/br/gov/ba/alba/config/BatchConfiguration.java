@@ -139,11 +139,10 @@ public class BatchConfiguration {
         return jobBuilderFactory.get("job1")
         	.incrementer(new RunIdIncrementer())
             .listener(listener) 
-            .start(lotacaoStep)   
-            
-//            .start(servicoRhStep)            
-//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
-//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
+                   
+            .start(servicoRhStep)            
+            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
             
             .next(usuarioAlbanetStep)
             .next(fotoUsuarioStep)
@@ -153,7 +152,7 @@ public class BatchConfiguration {
             .next(paperlessDepartamentoStep)
             .next(paperlessUsuarioStep)            
             .next(paperlessUsuarioPerfilStep)  
-//            .end()  
+            .end()  
             .build();
     }
  

@@ -37,7 +37,9 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 			if (!foto.isPresent()) {	
 				fotoUsuario.setCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));	
 				
-				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.findByCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));
+				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+				
+				fotoUsuario.setCodigo(usuarioAlbanet.getCodigo());
 				fotoUsuario.setUsuarioAlbanet(usuarioAlbanet);
 			
 				String fotoBase64 = servidorSincronizacaoRh.getFoto();

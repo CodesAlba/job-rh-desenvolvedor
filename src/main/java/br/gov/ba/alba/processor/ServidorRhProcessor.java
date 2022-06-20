@@ -30,20 +30,41 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
 
-		if (servidor.isPresent()) {
-			if ((!(servidorDTO.getCpf() == null) && !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.get().getCpf().trim()))
-					|| (!(servidorDTO.getEmail() == null) && !servidorDTO.getEmail().trim().equals(servidor.get().getEmail().trim()))
-					|| (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.get().getNome().trim()))
-					|| (!servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.get().getStatus().trim()))
-					|| (!servidorDTO.getUnidade_id().equals(servidor.get().getUnidade_id()))
-					|| (!servidorDTO.getRefeitorio().trim().equals(servidor.get().getRefeitorio().trim()))
-					|| ( servidorDTO.getLotacao_id() != null && servidor.get().getLotacao_id() != null &&
-						!servidorDTO.getLotacao_id().equals(servidor.get().getLotacao_id()))
-					|| (!servidorDTO.getVacinado().equals(servidor.get().getVacinado()))) {
-				System.out.println("-- ALTERAÇÃO SERVIDOR -->" + servidorDTO.getMatricula());
+		if (servidor.isPresent()) {		
+			if  (!(servidorDTO.getEmail() == null) ) {		
+				if   (servidor.get().getEmail() == null ) {
+					servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+				}else
+					if (!servidorDTO.getEmail().trim().equals(servidor.get().getEmail().trim()) && 
+						!(servidor.get().toString().contains("@alba.ba.gov.br"))                && 							                                                                   
+						!(servidor.get().toString().contains("@ALBA.BA.GOV.BR")) ) {	
+						servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+
+					}
+			}
+	  		if (!(servidorDTO.getNome() == null)  && !servidorDTO.getNome().trim().equalsIgnoreCase(servidor.get().getNome().trim()) ) {
 				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 			}
-		}   
+			if (!(servidorDTO.getCpf() == null )  &&  !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.get().getCpf().trim()) )  {
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}	
+	  		if (!(servidorDTO.getStatus() == null)	  &&   !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.get().getStatus().trim()) ) {
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}	  		
+	  		if (!(servidorDTO.getUnidade_id() == null)	  &&   !servidorDTO.getUnidade_id().equals(servidor.get().getUnidade_id())	 ) {	  		
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}			
+	  		if (!(servidorDTO.getLotacao_id() == null)  &&   !servidorDTO.getLotacao_id().equals(servidor.get().getLotacao_id()) ) { 
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}			
+			if (!servidorDTO.getRefeitorio().trim().equals(servidor.get().getRefeitorio().trim())) {
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}				
+			if (!servidorDTO.getVacinado().equals(servidor.get().getVacinado())) {
+				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			}			
+		}
+		
        return servidorSincronizacaoRh;
     } 
   	    
