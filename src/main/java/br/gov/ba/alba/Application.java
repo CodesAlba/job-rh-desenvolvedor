@@ -2,6 +2,11 @@ package br.gov.ba.alba;
 
 import java.text.SimpleDateFormat;
 
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.support.SimpleJobLauncher;
+import org.springframework.batch.core.repository.JobRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
@@ -23,30 +28,17 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @EnableRetry
 public class Application {
 	
-	private static ApplicationContext APPLICATION_CONTEXT;
+  private static ApplicationContext APPLICATION_CONTEXT;
+	
+  @Autowired
+  public JobRepository jobRepository;
+  
 
-//	@Autowired
-//	 JobLauncher jobLauncher;
-	      
-//	 @Autowired
-//	 Job job;	
 
-    public static void main(String[] args) throws Exception {
+  public static void main(String[] args) throws Exception {
 		APPLICATION_CONTEXT = SpringApplication.run(Application.class, args);
-    }
-
-    //    @Bean
-//    public JobLauncher jobLauncher(final JobRepository jobRepository, final TaskExecutor taskExecutor) {
-//
-//        final SimpleJobLauncher jobLauncher = new SimpleJobLauncher();
-//        jobLauncher.setJobRepository(jobRepository);
-//        jobLauncher.setTaskExecutor(taskExecutor);
-//        
-//        return jobLauncher;
-//    }
-    
-    
-    
+  }
+  
 	public static <T> T getBean(Class<T> requiredType) {
 		return APPLICATION_CONTEXT.getBean(requiredType);
 	}
@@ -65,18 +57,16 @@ public class Application {
     public SimpleDateFormat getDateFormat() {
     	return new SimpleDateFormat();
     } 
-	
 
-
-    @Bean
-    public TaskExecutor taskExecutor() {
-
-        SimpleAsyncTaskExecutor taskExecutor = new SimpleAsyncTaskExecutor();
-        taskExecutor.setDaemon(true);
-        taskExecutor.setThreadPriority(Thread.MIN_PRIORITY);
-       
-        return taskExecutor;
-    }
+//    @Bean
+//    public TaskExecutor taskExecutor() {
+//
+//        SimpleAsyncTaskExecutor taskExecutor = new SimpleAsyncTaskExecutor();
+//        taskExecutor.setDaemon(true);
+//        taskExecutor.setThreadPriority(Thread.MIN_PRIORITY);
+//       
+//        return taskExecutor;
+//    }
 
 
     

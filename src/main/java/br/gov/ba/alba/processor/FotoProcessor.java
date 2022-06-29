@@ -31,11 +31,14 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 		 Foto fotoUsuario = new Foto();
 		 
 		 if (servidorSincronizacaoRh.getFoto() != null) {
+			 
+			Long id = Long.parseLong(servidorSincronizacaoRh.getCodigo());
 			
-			Optional<Foto> foto = fotoRepository.findByCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));
+			Optional<Foto> foto = fotoRepository.findById(id);
 			
-			if (!foto.isPresent()) {	
-				fotoUsuario.setCodigo(Long.getLong(servidorSincronizacaoRh.getCodigo()));	
+			if (!foto.isPresent()) {
+				
+				fotoUsuario.setCodigo(Long.parseLong(servidorSincronizacaoRh.getCodigo()));	
 				
 				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 				

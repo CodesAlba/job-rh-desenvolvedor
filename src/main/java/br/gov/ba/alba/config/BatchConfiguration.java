@@ -1,6 +1,8 @@
 package br.gov.ba.alba.config;
 
 
+import javax.annotation.Resource;
+
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.Step;
@@ -10,6 +12,7 @@ import org.springframework.batch.core.configuration.annotation.JobBuilderFactory
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.core.job.flow.FlowExecutionStatus;
 import org.springframework.batch.core.job.flow.JobExecutionDecider;
+import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
 import org.springframework.batch.core.launch.support.SimpleJobLauncher;
 import org.springframework.batch.core.repository.JobRepository;
@@ -18,7 +21,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.task.SyncTaskExecutor;
+import org.springframework.context.annotation.DependsOn;
 
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.processor.AlbanetProcessor;
@@ -43,21 +46,20 @@ public class BatchConfiguration {
     @Autowired
     JobBuilderFactory jobBuilderFactory;
  
-    @Autowired
+//  @Autowired
+    @Resource
     StepBuilderFactory stepBuilderFactory;    
     
-    @Autowired
-    public JobRepository jobRepository;
-
-    @Bean
-    public SimpleJobLauncher simpleJobLauncher() throws Exception {
-        SimpleJobLauncher simpleJobLauncher = new SimpleJobLauncher();
-        simpleJobLauncher.setJobRepository(jobRepository);
-        simpleJobLauncher.setTaskExecutor(new SyncTaskExecutor());
-        simpleJobLauncher.afterPropertiesSet();
-        return simpleJobLauncher;
-    }
+    @Autowired    
+    JobRepository jobRepository;
     
+    
+//    @Bean
+//    public JobLauncher jobLauncher(final JobRepository jobRepository) {
+//        final SimpleJobLauncher jobLauncher = new SimpleJobLauncher();
+//        jobLauncher.setJobRepository(jobRepository);
+//        return jobLauncher;
+//    }
     
 
 	@Qualifier("servidorRhProcessor")
@@ -118,13 +120,13 @@ public class BatchConfiguration {
 	@Bean
 	public PaperlessUsuarioPerfilProcessor paperlessUsuarioPerfilProcessor() {		
 	    return new PaperlessUsuarioPerfilProcessor(); 
-	}
-	
+	}	
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
     @Bean
-	public Job job1(InicializacaoFinalizacaoListener listener, 
+//  @DependsOn("jobBuilderFactory")
+	public Job job(InicializacaoFinalizacaoListener listener, 
 			@Qualifier("servicoRhStep") Step servicoRhStep,				// Leitura: JSON serviço servidor RH;  Grava: tabela ServidorServiceRH 
 			@Qualifier("lotacaoStep") Step lotacaoStep, 				// Leitura: JSON serviço lotacao RH;  Grava: tabela aut_lotacao 
 			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
@@ -135,15 +137,13 @@ public class BatchConfiguration {
 			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		// Leitura: aut_lotacao;  Grava: Departamento Paperless
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)
-			@Qualifier("readRHService") ReadRHService readRHService ) {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
-        return jobBuilderFactory.get("job1")
-        	.incrementer(new RunIdIncrementer())
-            .listener(listener) 
-                   
+			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
+        return jobBuilderFactory.get("job")
+           	.incrementer(new RunIdIncrementer())
+            .listener(listener)                   
             .start(servicoRhStep)            
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
-            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-            
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             
             .next(usuarioAlbanetStep)
             .next(fotoUsuarioStep)
             .next(acessoUsuarioStep)
@@ -153,6 +153,7 @@ public class BatchConfiguration {
             .next(paperlessUsuarioStep)            
             .next(paperlessUsuarioPerfilStep)  
             .end()  
+    		.preventRestart()
             .build();
     }
  

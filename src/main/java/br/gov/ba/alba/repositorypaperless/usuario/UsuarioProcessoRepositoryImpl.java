@@ -17,25 +17,27 @@ public class UsuarioProcessoRepositoryImpl implements UsuarioProcessoRepositoryQ
 	
 	
 	
+	
+	
 	@Override
-	public UsuarioProcesso buscarUsuarioPaperlessPorCadastro(String matricula) {
-		
-		StringBuilder sql = new StringBuilder();
-		
-		sql.append(" select usuario from {UsuarioProcesso} usuario ")
-		   .append("  where usuario.loginUsuario = :matricula");
+	public UsuarioProcesso buscarUsuarioPaperlessPorCadastro(String matricula) {		
+	
+			StringBuilder sql = new StringBuilder();
 
-		String queryFinal = sql.toString().replace("{UsuarioProcesso}", UsuarioProcesso.class.getSimpleName());
-		
-		try {			
-			UsuarioProcesso usuario = manager.createQuery(queryFinal.toString(), UsuarioProcesso.class)
+			sql.append("select  u  from {UsuarioProcesso} u  where  u.loginUsuario = :matricula");
+
+			String queryFinal = sql.toString().replace("{UsuarioProcesso}", UsuarioProcesso.class.getSimpleName());
+			
+			try {
+				UsuarioProcesso usuario = manager.createQuery(queryFinal.toString(), UsuarioProcesso.class)
 					.setParameter("matricula", matricula)
 					.getSingleResult();			
-			return usuario;
-		}
-		catch (NoResultException nre) {
-			return null;
-		}			
+				return usuario; 
+			}
+			catch (NoResultException nre) {
+				return null;
+			}	
+		
 	}
 	
 	

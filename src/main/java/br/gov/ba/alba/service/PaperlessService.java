@@ -71,12 +71,13 @@ public class PaperlessService {
 		
 		if (servidorSincronizacaoRh.getStatus().equals("A") ) {
 			usuarioProcesso = setarUsuarioPaperless(servidorSincronizacaoRh);
-			perfilUsuario = setarPerfilUsuarioPaperless(usuarioProcesso);
-			listaPerfilUsuarios.add(perfilUsuario);
-			System.out.println("-- INCLUIR -->"+usuarioProcesso.getLoginUsuario()+" == "+usuarioProcesso.getNomeUsuario()+" == "+usuarioProcesso.getSituacaoUsuario());
-			System.out.println("-- PERFIL  -->"+perfilUsuario.getId().getPerfil().getDescricao());
-		}	
-		
+			if (usuarioProcesso  != null) {
+				perfilUsuario = setarPerfilUsuarioPaperless(usuarioProcesso);
+				listaPerfilUsuarios.add(perfilUsuario);
+				System.out.println("-- INCLUIR -->"+usuarioProcesso.getLoginUsuario());
+				System.out.println("-- PERFIL  -->"+perfilUsuario.getId().getPerfil().getDescricao());
+			}
+		}			
 		return listaPerfilUsuarios;
 	}
 	
@@ -120,12 +121,14 @@ public class PaperlessService {
 		usuarioPaperless.setRespCriacaoUsuario("Job Batch ALBA");
 		
 		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
-		DepartamentoUsuario departamento = departamentoUsuarioRepository.buscarDepartamentoPorCodigo(listaDTOLotacao.get(0).getCodigo());			
-		if (departamento != null) {
-			usuarioPaperless.setCodDepartamento(departamento.getCodDepartamento());		
-		}	
-		
-		return usuarioPaperless;
+		if (!listaDTOLotacao.isEmpty()) {
+			DepartamentoUsuario departamento = departamentoUsuarioRepository.buscarDepartamentoPorCodigo(listaDTOLotacao.get(0).getCodigo());			
+			if (departamento != null) {
+				usuarioPaperless.setCodDepartamento(departamento.getCodDepartamento());
+			}
+			return usuarioPaperless;
+		}		
+		return null;
 	}
 	
 	

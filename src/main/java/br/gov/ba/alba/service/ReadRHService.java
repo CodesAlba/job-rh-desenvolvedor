@@ -137,6 +137,11 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setPassword(getSenha());
 		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
+		
+		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
+			servidorDTO.setPagina(pagina);			
+		}
+	
 		return listaServidorDTO;
 	}
 

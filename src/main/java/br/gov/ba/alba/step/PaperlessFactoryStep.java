@@ -2,6 +2,7 @@ package br.gov.ba.alba.step;
 
 
 
+import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
@@ -44,6 +45,7 @@ public  class PaperlessFactoryStep  {
                 .writer(paperlessDepartamentoItemWriter)
 				.faultTolerant()
 				.skipLimit(1000)
+                .skip(SQLException.class)
 				.skip(DeadlockLoserDataAccessException.class)
 				.skip(SQLIntegrityConstraintViolationException .class)
 				.skip(DataIntegrityViolationException.class)
@@ -64,6 +66,7 @@ public  class PaperlessFactoryStep  {
                 .writer(paperlessUsuarioItemWriter)
 				.faultTolerant()
 				.skipLimit(1000)
+                .skip(SQLException.class)
 				.skip(DeadlockLoserDataAccessException.class)
 				.skip(SQLIntegrityConstraintViolationException .class)
 				.skip(DataIntegrityViolationException.class)

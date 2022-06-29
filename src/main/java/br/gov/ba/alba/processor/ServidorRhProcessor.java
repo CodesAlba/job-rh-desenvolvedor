@@ -30,44 +30,66 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
 
-		if (servidor.isPresent()) {		
-			if  (!(servidorDTO.getEmail() == null) ) {		
-				if   (servidor.get().getEmail() == null ) {
-					servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-				}else
-					if (!servidorDTO.getEmail().trim().equals(servidor.get().getEmail().trim()) && 
-						!(servidor.get().toString().contains("@alba.ba.gov.br"))                && 							                                                                   
-						!(servidor.get().toString().contains("@ALBA.BA.GOV.BR")) ) {	
-						servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-
-					}
-			}
-	  		if (!(servidorDTO.getNome() == null)  && !servidorDTO.getNome().trim().equalsIgnoreCase(servidor.get().getNome().trim()) ) {
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}
-			if (!(servidorDTO.getCpf() == null )  &&  !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.get().getCpf().trim()) )  {
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}	
-	  		if (!(servidorDTO.getStatus() == null)	  &&   !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.get().getStatus().trim()) ) {
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}	  		
-	  		if (!(servidorDTO.getUnidade_id() == null)	  &&   !servidorDTO.getUnidade_id().equals(servidor.get().getUnidade_id())	 ) {	  		
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}			
-	  		if (!(servidorDTO.getLotacao_id() == null)  &&   !servidorDTO.getLotacao_id().equals(servidor.get().getLotacao_id()) ) { 
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}			
-			if (!servidorDTO.getRefeitorio().trim().equals(servidor.get().getRefeitorio().trim())) {
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}				
-			if (!servidorDTO.getVacinado().equals(servidor.get().getVacinado())) {
-				servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
-			}			
-		}
+		if (servidor.isPresent()) {
+			servidorSincronizacaoRh = compararDadosServidor(servidorDTO, servidor.get());
+		}	
 		
        return servidorSincronizacaoRh;
     } 
   	    
+    
+
+	public ServidorSincronizacaoRh  compararDadosServidor(ServidorDTO servidorDTO, ServidorSincronizacaoRh servidor) {
+		
+    	ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
+    	
+    	Boolean atualiza = false;
+		
+		if (!(servidorDTO.getEmail() == null)) {
+			if (servidor.getEmail() == null) {
+				atualiza = true;
+			} else if (!servidorDTO.getEmail().trim().equals(servidor.getEmail().trim())
+					&& !(servidor.toString().contains("@alba.ba.gov.br"))
+					&& !(servidor.toString().contains("@ALBA.BA.GOV.BR"))) {
+				atualiza = true;
+			}
+		}
+		if (!(servidorDTO.getNome() == null)
+				&& !servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
+			atualiza = true;
+		}
+		if (!(servidorDTO.getCpf() == null)
+				&& !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.getCpf().trim())) {
+			atualiza = true;
+		}
+		if (!(servidorDTO.getStatus() == null)
+				&& !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.getStatus().trim())) {
+			atualiza = true;
+		}
+		if (!(servidorDTO.getUnidade_id() == null)
+				&& !servidorDTO.getUnidade_id().equals(servidor.getUnidade_id())) {
+			atualiza = true;
+		}
+		if (!(servidorDTO.getLotacao_id() == null)
+				&& !servidorDTO.getLotacao_id().equals(servidor.getLotacao_id())) {
+			atualiza = true;
+		}
+		if (!servidorDTO.getRefeitorio().trim().equals(servidor.getRefeitorio().trim())) {
+			atualiza = true;
+		}
+		if (!servidorDTO.getVacinado().equals(servidor.getVacinado())) {
+			atualiza = true;
+		}
+		
+		if (atualiza) {
+			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			return servidorSincronizacaoRh;
+		}
+		
+	   return null;
+	}
+		
+	
     
 	public ServidorSincronizacaoRh setarDadosServidor(ServidorDTO servidorDTO) {
 		ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
@@ -84,6 +106,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		servidorSincronizacaoRh.setRefeitorio(servidorDTO.getRefeitorio());
 		servidorSincronizacaoRh.setVacinado(servidorDTO.getVacinado());
 		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO);
+		servidorSincronizacaoRh.setPagina(servidorDTO.getPagina());
 		return servidorSincronizacaoRh;		
 	}    
 	    

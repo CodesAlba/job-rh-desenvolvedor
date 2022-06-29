@@ -29,6 +29,9 @@ public class ServidorDTO implements Serializable {
 	
 	private String vacinado;
 	
+	private Integer pagina;
+	
+	
 	public String getMatricula() {
 		return matricula;
 	}
@@ -125,6 +128,16 @@ public class ServidorDTO implements Serializable {
 
 	public void setVacinado(String vacinado) {
 		this.vacinado = vacinado;
+	}
+	
+	
+
+	public Integer getPagina() {
+		return pagina;
+	}
+
+	public void setPagina(Integer pagina) {
+		this.pagina = pagina;
 	}
 
 	@Override
