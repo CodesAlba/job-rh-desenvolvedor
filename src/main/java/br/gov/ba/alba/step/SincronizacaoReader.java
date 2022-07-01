@@ -33,8 +33,7 @@ public class SincronizacaoReader {
 			List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());
 			System.out.println("==PAGINA ===========>  "+readRHService.getPagina());	
 			return new ListItemReader<>(listaServidorDTO);	
-	}
-	
+	}	
 	
 
 	@Qualifier("lotacaoDTOItemReader")
@@ -58,7 +57,7 @@ public class SincronizacaoReader {
 	    		+ "  srh_lotacao_id,srh_refeitorio,srh_status												\r\n"
 	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina					\r\n"
 	    		+ "  FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]										\r\n"
-	    		+ "  WHERE srh_indicador_atualizacao = 1     "  );	 
+	    		+ "  WHERE srh_indicador_atualizacao = 1        "  );	 
         return cursorItemReader;
     } 
 	

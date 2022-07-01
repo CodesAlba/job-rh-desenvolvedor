@@ -92,6 +92,25 @@ public  class AlbanetFactoryStep  {
     }
     
     @Bean
+	public Step enviarEmailProvisorioStep(
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("emailProvisorioSProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> emailProvisorioSProcessor,
+			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
+            return stepBuilderFactory
+            	.get("enviarEmailProvisorioStep")
+                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(1)
+                .reader(sincronizacaoItemReader)
+                .processor(emailProvisorioSProcessor)
+                .writer(usuarioAlbanetItemWriter)
+				.faultTolerant()
+				.skipLimit(1000)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
+                .build();
+    }
+    
+    @Bean
     public Step fotoUsuarioStep(
 			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("fotoProcessor") ItemProcessor<ServidorSincronizacaoRh, Foto> fotoProcessor,

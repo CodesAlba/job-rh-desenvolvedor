@@ -23,7 +23,7 @@ public class ServidorSincronizacaoRhRepositoryImpl implements ServidorSincroniza
 		try {			
 		      StringBuilder sql = new StringBuilder();	
 		      
-		      sql.append("select servidor from ServidorSincronizacaoRh servidor where servidor.indicadorAtualizacao = 1 ");
+		      sql.append("select servidor from ServidorSincronizacaoRh servidor where servidor.indicadorAtualizacao = 1      ");
 		      
 		      List<ServidorSincronizacaoRh> listaServidores = manager
 		    		  .createQuery(sql.toString(), ServidorSincronizacaoRh.class)

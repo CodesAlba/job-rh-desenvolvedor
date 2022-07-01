@@ -12,14 +12,14 @@ import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
 	
-	final int INDICADOR_ATUALIZACAO = 1;
+	final int identificadorAtualizacao = 1;
 	
 	@Autowired
 	private ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository;	
 
 	
     @Override
-    public ServidorSincronizacaoRh process(final ServidorDTO servidorDTO) throws Exception {   
+    public ServidorSincronizacaoRh process(final ServidorDTO servidorDTO) throws Exception {  
      	    	
     	ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
     	
@@ -82,7 +82,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		}
 		
 		if (atualiza) {
-			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
+			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);	
 			return servidorSincronizacaoRh;
 		}
 		
@@ -105,8 +105,8 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		servidorSincronizacaoRh.setEmail(servidorDTO.getEmail());
 		servidorSincronizacaoRh.setRefeitorio(servidorDTO.getRefeitorio());
 		servidorSincronizacaoRh.setVacinado(servidorDTO.getVacinado());
-		servidorSincronizacaoRh.setIndicadorAtualizacao(INDICADOR_ATUALIZACAO);
 		servidorSincronizacaoRh.setPagina(servidorDTO.getPagina());
+		servidorSincronizacaoRh.setIndicadorAtualizacao(identificadorAtualizacao);
 		return servidorSincronizacaoRh;		
 	}    
 	    
