@@ -14,4 +14,8 @@ public interface ControlRead {
 	
 	public void refreshConfig();
 	
+	public int incrementarContadorPaginas();
+	
+	public int zerarContadorPaginas();
+	
 }

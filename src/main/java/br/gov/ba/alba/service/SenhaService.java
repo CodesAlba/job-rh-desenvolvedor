@@ -12,14 +12,10 @@ import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.config.AlbaPasswordEnconder;
 import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.mail.Mailer;
-import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
-import br.gov.ba.alba.service.exception.DadosNaoConferemException;
+
 
 @Service
 public class SenhaService {
-
-	@Autowired
-	private AlbanetUsuarioRepository usuarioAlbanetRepository;
 
 	@Autowired
 	private AlbaPasswordEnconder passwordEncoder;

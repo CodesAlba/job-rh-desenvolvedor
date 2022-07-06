@@ -36,7 +36,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 			
 			Optional<Foto> foto = fotoRepository.findById(id);
 			
-			if (!foto.isPresent()) {
+//			if (!foto.isPresent()) {
 				
 				fotoUsuario.setCodigo(Long.parseLong(servidorSincronizacaoRh.getCodigo()));	
 				
@@ -59,7 +59,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
 				System.out.println("-- FOTO -->"+servidorSincronizacaoRh.getCodigo());
-			}
+//			}
 		 }
 		 
 		return fotoUsuario;	     	    	

@@ -13,7 +13,6 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -23,7 +22,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
@@ -47,7 +45,7 @@ import br.gov.ba.alba.form.AssinaturaMultiplaForm;
  */
 @SuppressWarnings("unchecked")
 abstract class RestService<T extends Serializable> {
-
+	
 	private static final String DATA = "yyyy-MM-dd";
 
 	private static final String DATAHORA = "yyyy-MM-dd HH:mm:ss";
@@ -65,9 +63,8 @@ abstract class RestService<T extends Serializable> {
 	@Autowired
 	private ObjectMapper objectMapper;
 
-	@Autowired
+	@Autowired(required=true)
 	private RestTemplate restTemplate;
-
 
 	@Autowired
 	private SimpleDateFormat dateFormat;

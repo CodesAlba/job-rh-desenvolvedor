@@ -7,10 +7,15 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.RestTemplate;
 
 import br.gov.ba.alba.dto.DadosLotacaoDTO;
 import br.gov.ba.alba.dto.DadosServidorDTO;
@@ -21,11 +26,14 @@ import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
+
 @Service
+@EnableRetry
 public class ReadRHService  extends RestService<DadosServidorDTO>
                             implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
 	
-
+	@Autowired(required=true)
+	private RestTemplate restTemplate;	
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(getClass());
 	private String usuario;
@@ -34,7 +42,8 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	private String urlLotacao;	
 	private String metodo;		
 	private Integer paginaInicial;
-	private int pagina; 
+	private int pagina; 	
+	private int contadorPaginasDecider;	
 	private Integer totalPaginas;
 	private boolean retornoConfigurarLeitura;
 	private boolean retornoContinuarLeitura;	
@@ -112,8 +121,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		if(!configurarLeitura) {
 			throw new MetodoInvalidoException("Não foi possível reset nas configurações");
 		}
-	}	
-	
+	}		
 	
 	@Override
 	public int obterPaginaCorrente() {
@@ -127,8 +135,21 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	}
 	
 	@Override
-//  @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 10, backoff = @Backoff(delay = 300))
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 20)
+	public int incrementarContadorPaginas() {
+		this.contadorPaginasDecider++;
+		return this.contadorPaginasDecider;
+	}
+	
+	@Override
+	public int zerarContadorPaginas() {
+		contadorPaginasDecider = 0;
+		return this.contadorPaginasDecider;
+	}
+	
+	@Override
+	@Qualifier( value = "restTemplate")
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 40, backoff = @Backoff(delay = 500))
+//  @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 30)
 	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
@@ -136,6 +157,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
 		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		System.out.println("==PAGINA ========================================================>  "+pagina);
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
 		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
@@ -254,6 +276,16 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	public void setUrlLotacao(String urlLotacao) {
 		this.urlLotacao = urlLotacao;
 	}
+
+
+	public int getContadorPaginasDecider() {
+		return contadorPaginasDecider;
+	}
+
+	public void setContadorPaginasDecider(int contadorPaginasDecider) {
+		this.contadorPaginasDecider = contadorPaginasDecider;
+	}
+	
 	
 
 }

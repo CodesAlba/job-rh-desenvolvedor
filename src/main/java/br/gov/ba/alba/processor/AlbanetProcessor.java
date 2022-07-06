@@ -29,18 +29,18 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
 		
+		System.out.println("-- USUARIO ALBANET -->" + servidorSincronizacaoRh.getCodigo());
+		
 		if (userAlbanet == null){
 			UsuarioAlbanet userAlbanetNovo = new UsuarioAlbanet();
 			userAlbanet = userAlbanetNovo;
 		}
 		
-		System.out.println("-- USUARIO ALBANET -->" + servidorSincronizacaoRh.getCodigo());
-
 		List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
 		if (!listaDTOLotacao.isEmpty()) {
 			userAlbanet.setLotacao(listaDTOLotacao.get(0));
 		}else {			
-			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);			
+			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
 			userAlbanet.setLotacao(semLotacao.get());
 		}
 		

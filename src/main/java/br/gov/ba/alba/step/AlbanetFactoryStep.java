@@ -110,6 +110,7 @@ public  class AlbanetFactoryStep  {
                 .build();
     }
     
+    
     @Bean
     public Step fotoUsuarioStep(
 			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,

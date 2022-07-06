@@ -1,7 +1,7 @@
 package br.gov.ba.alba.config;
 
 
-import javax.annotation.Resource;
+import java.text.SimpleDateFormat;
 
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobExecution;
@@ -13,12 +13,12 @@ import org.springframework.batch.core.configuration.annotation.StepBuilderFactor
 import org.springframework.batch.core.job.flow.FlowExecutionStatus;
 import org.springframework.batch.core.job.flow.JobExecutionDecider;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
-import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestTemplate;
 
 import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.processor.AlbanetProcessor;
@@ -42,15 +42,22 @@ import br.gov.ba.alba.service.ReadRHService;
 public class BatchConfiguration {	
 	
     @Autowired
-    JobBuilderFactory jobBuilderFactory;
+    public JobBuilderFactory jobBuilderFactory;
  
-//  @Autowired
-    @Resource
-    StepBuilderFactory stepBuilderFactory;    
+    @Autowired
+    public StepBuilderFactory stepBuilderFactory;  
     
-    @Autowired    
-    JobRepository jobRepository;
     
+	@Bean
+	public RestTemplate restTemplate() {
+		return new RestTemplate();
+   	}	
+	
+	@Bean
+	public SimpleDateFormat getDateFormat() {
+		return new SimpleDateFormat();
+	}
+	
 
 	@Qualifier("servidorRhProcessor")
 	@Bean
@@ -121,7 +128,6 @@ public class BatchConfiguration {
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
     @Bean
-//  @DependsOn("jobBuilderFactory")
 	public Job job(InicializacaoFinalizacaoListener listener, 
 			@Qualifier("servicoRhStep") Step servicoRhStep,				// Leitura: JSON serviço servidor RH;  Grava: tabela ServidorServiceRH 
 			@Qualifier("lotacaoStep") Step lotacaoStep, 				// Leitura: JSON serviço lotacao RH;  Grava: tabela aut_lotacao 
@@ -137,15 +143,12 @@ public class BatchConfiguration {
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
-            .listener(listener)  
-            
-            .start(lotacaoStep) 
-            
-//            .start(servicoRhStep)            
-//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
-//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             
-            .next(usuarioAlbanetStep)
-            .next(enviarEmailProvisorioStep)
+            .listener(listener)             
+            .start(servicoRhStep)            
+            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)  
+            .next(usuarioAlbanetStep)            
+//          .next(enviarEmailProvisorioStep)            
             .next(fotoUsuarioStep)
             .next(acessoUsuarioStep)
             .next(catracaPessoaStep)
@@ -153,8 +156,8 @@ public class BatchConfiguration {
             .next(paperlessDepartamentoStep)
             .next(paperlessUsuarioStep)            
             .next(paperlessUsuarioPerfilStep)  
-//            .end()  
-    		.preventRestart()
+            .end()  
+//    		.preventRestart()
             .build();
     }
  
@@ -162,14 +165,17 @@ public class BatchConfiguration {
     @Bean
     public JobExecutionDecider decider( @Qualifier("readRHService") ReadRHService readRHService) {
       return new JobExecutionDecider() {
-        int count = 0;
+    	  
+        int count = readRHService.zerarContadorPaginas();
         
         @Override
         public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
         	
           readRHService.obterProximaPagina();
+          
+          count = readRHService.incrementarContadorPaginas();
         	
-          if (++count >= readRHService.getTotalPaginas()) {
+          if (count >= readRHService.getTotalPaginas()) {
             return new FlowExecutionStatus("COMPLETED");
           } else {
             return new FlowExecutionStatus("CONTINUE");

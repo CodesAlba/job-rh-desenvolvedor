@@ -30,8 +30,7 @@ public class SincronizacaoReader {
 	@Bean(destroyMethod = "")
 	@StepScope
 	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) throws HttpServerErrorException, SocketException {
-			List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());
-			System.out.println("==PAGINA ===========>  "+readRHService.getPagina());	
+			List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());	
 			return new ListItemReader<>(listaServidorDTO);	
 	}	
 	

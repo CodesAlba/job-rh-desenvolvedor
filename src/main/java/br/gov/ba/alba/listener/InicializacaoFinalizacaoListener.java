@@ -29,7 +29,8 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     @Override
     public void beforeJob(JobExecution jobExecution) {
         if (jobExecution.getStatus() == BatchStatus.STARTED) {      
-            readRHService.configurarLeitura(AutenticacaoForm.USUARIO,AutenticacaoForm.SENHA,"/lista-servidores?page=","/lista-lotacoes","POST","");       	
+            readRHService.configurarLeitura(AutenticacaoForm.USUARIO,AutenticacaoForm.SENHA,"/lista-servidores?page=","/lista-lotacoes","POST","");     
+            int count = readRHService.zerarContadorPaginas();
             log.info("##### JOB SpringBatch Iniciado ... .!!!");
         } else {
             log.error("##### JOB NOT Started... .!!!");
@@ -40,7 +41,8 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 	@Override
 	public void afterJob(JobExecution jobExecution) {
 		if(jobExecution.getStatus() == BatchStatus.COMPLETED) {			
-			finalizacaoSincronizacaoRhService.desmarcarIndicadorDeAtualizacao();			
+			finalizacaoSincronizacaoRhService.desmarcarIndicadorDeAtualizacao();
+		    int count = readRHService.zerarContadorPaginas();
 			log.info("##### JOB Finalizado!"); 
 
 		}else if(jobExecution.getStatus() == BatchStatus.FAILED) {

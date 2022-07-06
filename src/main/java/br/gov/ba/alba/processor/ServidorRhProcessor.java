@@ -80,6 +80,10 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		if (!servidorDTO.getVacinado().equals(servidor.getVacinado())) {
 			atualiza = true;
 		}
+		if (!(servidorDTO.getFoto() == null)
+				&& !servidorDTO.getFoto().equals(servidor.getFoto())) {
+			atualiza = true;
+		}
 		
 		if (atualiza) {
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);	

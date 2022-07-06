@@ -30,7 +30,7 @@ public class UsuarioAlbanetWriterService implements ItemWriter<UsuarioAlbanet> {
 			 if (o.getCodigo() != null ) {
 				 JpaItemWriter<UsuarioAlbanet> writer =  new JpaItemWriterBuilder<UsuarioAlbanet>()
 		              .entityManagerFactory(factory)
-		              .build();			 
+		              .build();	
 				 writer.write(items);	 
 			 }
 		 }
