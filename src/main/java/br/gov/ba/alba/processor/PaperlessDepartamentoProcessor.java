@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 
 import javax.persistence.EntityManagerFactory;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -14,6 +16,8 @@ import br.gov.ba.alba.repositorypaperless.DepartamentoUsuarioRepository;
 
 
 public class PaperlessDepartamentoProcessor implements ItemProcessor<Lotacao, DepartamentoUsuario>{
+	
+	private static final Logger log = LoggerFactory.getLogger(PaperlessDepartamentoProcessor.class);
 	
     @Autowired
     @Qualifier("paperlessEntityManagerFactory")
@@ -36,7 +40,7 @@ public class PaperlessDepartamentoProcessor implements ItemProcessor<Lotacao, De
 		if (departamento == null) {
 			DepartamentoUsuario departamentoPaperless = departamentoUsuarioRepository.buscarDepartamentoPorNome(lotacao.getNome());
 			if (departamentoPaperless == null) {
-				System.out.println("-- DETARTAMENTO INCLUSAO --> " + lotacao.getNome() + " = " + lotacao.getLotacaoCodigoRH());
+		        log.debug("-- PaperlessDepartamentoProcessor -------------------->" + lotacao.getNome() + " = " + lotacao.getLotacaoCodigoRH());
 				departamentoUsuario.setCodDepartamentoCliente(lotacao.getCodigo());
 				departamentoUsuario.setNomeDepartamento(lotacao.getNome());
 				departamentoUsuario.setSituacaoDepartamento(situacaoDepartamentoAtivo);

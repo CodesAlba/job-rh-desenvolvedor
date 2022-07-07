@@ -65,7 +65,6 @@ public class CatracaCredencialPessoaWriterService implements ItemWriter<List<Cre
 					o.get(1).getId().setCodigoPessoa(pc.getCodigo());
 					o.get(1).getId().setCodigoCedencial(cr.getCodigo());
 					credencialPessoaRepository.saveAndFlush(o.get(1));
-					System.out.println("-- CREDENCIAL_PESSOA_INCLUIDA -->"+ cr.getCodigo()+" = "+pc.getCodigo());
 			 }
 //		     writer.write(o);			 
 		 }

@@ -97,12 +97,19 @@ public class PaperlessService {
 	  	
   		List<Lotacao> listaLotacao  = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
   		  		
-		if (!listaLotacao.isEmpty() ) {
-			DepartamentoUsuario departamento = departamentoUsuarioRepository.buscarDepartamentoPorCodigo(listaLotacao.get(0).getCodigo());			
-			if (departamento != null    &&    !usuarioPaperless.getCodDepartamento().equals(departamento.getCodDepartamento())) {
-				usuarioPaperless.setCodDepartamento(departamento.getCodDepartamento());		
-			   }
-		}
+		if   (!listaLotacao.isEmpty() ) {
+			DepartamentoUsuario departamento = departamentoUsuarioRepository.buscarDepartamentoPorCodigo(listaLotacao.get(0).getCodigo());	
+			
+			if  (departamento != null)  {
+				
+				if  (usuarioPaperless.getCodDepartamento() ==  null )   {
+					usuarioPaperless.setCodDepartamento(departamento.getCodDepartamento());	
+				}
+				if   (!usuarioPaperless.getCodDepartamento().equals(departamento.getCodDepartamento()))   {
+			    	usuarioPaperless.setCodDepartamento(departamento.getCodDepartamento());		
+			    }
+			 }
+		}	    
 		return usuarioPaperless;
 	}
 	

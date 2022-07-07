@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -16,6 +18,8 @@ import br.gov.ba.alba.repository.LotacaoRepository;
 
 public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> {
 	
+	private static final Logger log = LoggerFactory.getLogger(AlbanetProcessor.class);
+	
 	@Autowired
 	private AlbanetUsuarioRepository usuarioAlbanetRepository;	
 	
@@ -27,9 +31,9 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 	
 	public UsuarioAlbanet process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
-		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
+        log.debug("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
 		
-		System.out.println("-- USUARIO ALBANET -->" + servidorSincronizacaoRh.getCodigo());
+		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
 		
 		if (userAlbanet == null){
 			UsuarioAlbanet userAlbanetNovo = new UsuarioAlbanet();
@@ -44,13 +48,16 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 			userAlbanet.setLotacao(semLotacao.get());
 		}
 		
+		if (userAlbanet.getDataAdmissao() == null)	{		
+			userAlbanet.setDataAdmissao(LocalDate.now());
+		}
+		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
 		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
 		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
-		userAlbanet.setDataAdmissao(LocalDate.now());
 		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
 		userAlbanet.setSincronizacao(true);
 

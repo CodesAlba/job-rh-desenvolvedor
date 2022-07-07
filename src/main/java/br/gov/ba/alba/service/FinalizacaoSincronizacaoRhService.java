@@ -5,6 +5,8 @@ import java.util.List;
 
 import javax.persistence.EntityManager;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -12,12 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 
 @Service
 public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
+	
+	private static final Logger log = LoggerFactory.getLogger(FinalizacaoSincronizacaoRhService.class);
 	
     @Autowired	
 	@Qualifier("entityManagerFactory")
@@ -43,7 +48,7 @@ public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
 				Boolean atualizacaoOk = verificarSeUsuarioJaFoiAtualizado(servidorSincronizacaoRh);				
 				if (atualizacaoOk) {
 					servidorSincronizacaoRh.setIndicadorAtualizacao(0);
-					System.out.println("-- INDICADORES DESMARCADOS -->"+servidorSincronizacaoRh.getCodigo()+" = "+servidorSincronizacaoRh.getIndicadorAtualizacao());
+			        log.debug("-- FinalizacaoSincronizacaoRhService -------------------->" +servidorSincronizacaoRh.getCodigo()+" = "+servidorSincronizacaoRh.getIndicadorAtualizacao()) ;
 				}
 			}
 			servidorSincronizacaoRhRepository.saveAll(listaServidoresMarcados);

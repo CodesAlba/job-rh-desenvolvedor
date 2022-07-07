@@ -2,6 +2,8 @@ package br.gov.ba.alba.processor;
 
 import javax.servlet.http.HttpServletRequest;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -14,6 +16,8 @@ import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.service.SenhaService;
 
 public class EmailProvisorioProcessor implements ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> {
+	
+	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
 	
 	@Autowired
 	private AlbanetUsuarioRepository usuarioAlbanetRepository;
@@ -38,9 +42,10 @@ public class EmailProvisorioProcessor implements ItemProcessor<ServidorSincroniz
 				 ( (!servidorSincronizacaoRh.getEmail().toString().isEmpty())  &&  (servidorSincronizacaoRh.getEmail() != null) )  ) {
 
 				boolean emailValido = validarEmailMail.isValidEmailAddressRegex(servidorSincronizacaoRh.getEmail());
+				
 				if (emailValido) {
 					
-					System.out.println("EMAIL ENVIADO-------> "+ servidorSincronizacaoRh.getEmail() );
+				 	log.debug("-- EmailProvisorioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo()+ " - "+  servidorSincronizacaoRh.getEmail() );
 					
 					HttpServletRequest request = null;
 					EsqueciSenhaDTO esqueciSenhaDTO = new EsqueciSenhaDTO();

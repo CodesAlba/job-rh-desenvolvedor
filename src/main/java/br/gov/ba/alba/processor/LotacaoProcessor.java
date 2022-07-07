@@ -2,6 +2,8 @@ package br.gov.ba.alba.processor;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -11,6 +13,8 @@ import br.gov.ba.alba.repository.LotacaoRepository;
 
 
 public class LotacaoProcessor implements ItemProcessor<LotacaoDTO, Lotacao> {
+	
+	private static final Logger log = LoggerFactory.getLogger(LotacaoProcessor.class);
 	
 	@Autowired
 	private LotacaoRepository lotacaoRepository;
@@ -22,7 +26,7 @@ public class LotacaoProcessor implements ItemProcessor<LotacaoDTO, Lotacao> {
   		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(lotacaoDTO.getId());
   		
   		if(listaDTOLotacao.isEmpty()) {	
-  	  		System.out.println("-- LOTACAO -->"+lotacaoDTO.getId()+" = "+lotacaoDTO.getNome());
+		 	log.debug("-- LotacaoProcessor -------------------->" +lotacaoDTO.getId()+" = "+lotacaoDTO.getNome());
   			lotacao.setNome(lotacaoDTO.getNome());
   			lotacao.setLotacaoCodigoRH(lotacaoDTO.getId());
   			lotacao.setCodigo(lotacaoDTO.getId().toString());

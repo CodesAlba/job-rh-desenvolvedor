@@ -22,6 +22,7 @@ import br.gov.ba.alba.dto.DadosServidorDTO;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.form.AutenticacaoForm;
+import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
@@ -35,7 +36,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
 	private final int PAGINA_INCIAL = 0;
-	private Logger log = LoggerFactory.getLogger(getClass());
+	private Logger log = LoggerFactory.getLogger(ReadRHService.class);
 	private String usuario;
 	private String senha;	
 	private String url;		
@@ -157,7 +158,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
 		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
-		System.out.println("==PAGINA ========================================================>  "+pagina);
+        log.debug("-- ReadRHService - ControlRead ----------------------- PAGINA ------------------>" + pagina );
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
 		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
@@ -170,7 +171,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	@Override
     @Recover
     public void recover(HttpServerErrorException e) {
-       System.out.println("=====RECOVER==========");
+        log.debug("##### -- ReadRHService --- RECOVER --- #####" );
     }
 	
 	

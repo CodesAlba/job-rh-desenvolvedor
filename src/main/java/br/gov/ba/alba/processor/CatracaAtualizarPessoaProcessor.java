@@ -1,6 +1,8 @@
 package br.gov.ba.alba.processor;
 
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -10,6 +12,8 @@ import br.gov.ba.alba.repositorycatraca.PessoaCatracaRepository;
 import br.gov.ba.alba.service.CatracaService;
 
 public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSincronizacaoRh, PessoaCatraca> {
+	
+	private static final Logger log = LoggerFactory.getLogger(CatracaAtualizarPessoaProcessor.class);
 	
 	@Autowired
 	private PessoaCatracaRepository pessoaCatracaRepository;	
@@ -27,7 +31,7 @@ public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSi
 				
 		if (pessoaCatraca != null) {
 			pessoaCatraca = catracaService.setarNomeStatusPessoaCatraca(pessoaCatraca, servidorSincronizacaoRh);
-			System.out.println("-- PESSOA -->"+pessoaCatraca.getMatricula());
+	        log.debug("-- PessoaCatraca -- ALTERAÇÃO  ------------------>" + pessoaCatraca.getMatricula());
 		}	
 	
 		return pessoaCatraca;

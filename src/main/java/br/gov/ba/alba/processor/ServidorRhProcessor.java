@@ -2,6 +2,8 @@ package br.gov.ba.alba.processor;
 
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -11,6 +13,8 @@ import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 
 public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
+	
+	private static final Logger log = LoggerFactory.getLogger(ServidorRhProcessor.class);
 	
 	final int identificadorAtualizacao = 1;
 	
@@ -26,7 +30,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
     	Optional<ServidorSincronizacaoRh> servidor = servidorSincronizacaoRhRepository.findByCodigo(servidorDTO.getMatricula());   		
     			    	
 		if (!servidor.isPresent()) {
-			System.out.println("-- INCLUSÃO SERVIDOR -->" + servidorDTO.getMatricula());
+	        log.debug("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
 
@@ -86,6 +90,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		}
 		
 		if (atualiza) {
+	        log.debug("-- ServidorRhProcessor ALTERAÇÃO ------------------>" + servidorDTO.getMatricula());
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);	
 			return servidorSincronizacaoRh;
 		}

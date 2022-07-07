@@ -3,6 +3,8 @@ package br.gov.ba.alba.processor;
 
 import javax.persistence.EntityManagerFactory;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -13,6 +15,8 @@ import br.gov.ba.alba.repositorypaperless.UsuarioProcessoRepository;
 import br.gov.ba.alba.service.PaperlessService;
 
 public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincronizacaoRh, UsuarioProcesso> {	
+	
+	private static final Logger log = LoggerFactory.getLogger(PaperlessUsuarioProcessor.class);
 	
     @Autowired
     @Qualifier("paperlessEntityManagerFactory")
@@ -32,7 +36,7 @@ public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincroni
 		UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 
 		if (usuarioPaperless != null) {		
-			System.out.println("-- USUARIO PAPERLESS1 -->"+usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
+	        log.debug("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
 			usuarioProcesso = paperlessService.alterarUsuarioPaperless(servidorSincronizacaoRh, usuarioPaperless);
 		}		
 		return usuarioProcesso;

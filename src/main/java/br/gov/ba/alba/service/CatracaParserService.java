@@ -56,13 +56,11 @@ public class CatracaParserService {
 	}
 	
 	public CredencialPessoa parserCredencialPessoaNovaCatraca(CatracaDTO catracaDTO) {	
-		System.out.println("==setarCredencialPessoaCrachaNovoQrCode CREDENCIAL ===>"+catracaDTO.getCredencialNova().getNumeroCredencial()+"= PESSOA ==>"+catracaDTO.getPessoaCatraca().getMatricula());
 		this.credencialPessoaNova = catracaDTO.getCredencialPessoaNova();
 		return this.credencialPessoaNova;
 	}
 	
 	public CredencialPessoa parserCredencialPessoaVelhaCatraca(CatracaDTO catracaDTO) {	
-		System.out.println("==parserCredencialPessoaVelhaCatraca CREDENCIAL ===>"+catracaDTO.getCredencialVelha().getNumeroCredencial()+"= PESSOA ==>"+catracaDTO.getPessoaCatraca().getMatricula());
 		this.credencialPessoaVelha = catracaDTO.getCredencialPessoaVelha();
 		return this.credencialPessoaVelha;
 	}

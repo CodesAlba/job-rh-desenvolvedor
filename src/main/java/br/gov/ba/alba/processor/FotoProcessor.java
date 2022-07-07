@@ -11,18 +11,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.FotoRepository;
 
 public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Foto> {
 	
-	@Autowired
-	private FotoRepository fotoRepository;
-	
+
 	@Autowired
 	private AlbanetUsuarioRepository albanetUsuarioRepository;
 	
-	private Logger log = LoggerFactory.getLogger(getClass());	
+	private static final Logger log = LoggerFactory.getLogger(FotoProcessor.class);
 	
 	
 	 @Override
@@ -32,12 +31,8 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 		 
 		 if (servidorSincronizacaoRh.getFoto() != null) {
 			 
-			Long id = Long.parseLong(servidorSincronizacaoRh.getCodigo());
-			
-			Optional<Foto> foto = fotoRepository.findById(id);
-			
-//			if (!foto.isPresent()) {
-				
+			 	log.debug("-- FotoProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
+			 		
 				fotoUsuario.setCodigo(Long.parseLong(servidorSincronizacaoRh.getCodigo()));	
 				
 				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
@@ -53,13 +48,11 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 				  try {
 					decodeFoto = mimeDecoder.decode(fotoBase64);
 				 }catch (Exception e) {
-					log.info("Não foi possível decodificar a foto"+ e.getMessage());
+					 log.error("######## Não foi possível decodificar a foto"+ e.getMessage());
 				 }
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
-				System.out.println("-- FOTO -->"+servidorSincronizacaoRh.getCodigo());
-//			}
 		 }
 		 
 		return fotoUsuario;	     	    	

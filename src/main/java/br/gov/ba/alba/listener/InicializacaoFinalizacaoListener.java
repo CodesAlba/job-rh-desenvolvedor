@@ -31,7 +31,7 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
         if (jobExecution.getStatus() == BatchStatus.STARTED) {      
             readRHService.configurarLeitura(AutenticacaoForm.USUARIO,AutenticacaoForm.SENHA,"/lista-servidores?page=","/lista-lotacoes","POST","");     
             int count = readRHService.zerarContadorPaginas();
-            log.info("##### JOB SpringBatch Iniciado ... .!!!");
+            log.info("##### BeforeJob ##### ------- JOB SpringBatch Iniciado --------!!!");
         } else {
             log.error("##### JOB NOT Started... .!!!");
         }
@@ -43,7 +43,7 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 		if(jobExecution.getStatus() == BatchStatus.COMPLETED) {			
 			finalizacaoSincronizacaoRhService.desmarcarIndicadorDeAtualizacao();
 		    int count = readRHService.zerarContadorPaginas();
-			log.info("##### JOB Finalizado!"); 
+            log.info("##### AfterJob ##### ------- JOB SpringBatch Finalizado --------!!!");
 
 		}else if(jobExecution.getStatus() == BatchStatus.FAILED) {
 			log.info("##### JOB Falhou!");

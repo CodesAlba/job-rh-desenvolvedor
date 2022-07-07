@@ -5,6 +5,8 @@ import java.util.List;
 
 import javax.persistence.EntityManagerFactory;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -17,6 +19,8 @@ import br.gov.ba.alba.service.PaperlessService;
 
 
 public class PaperlessUsuarioPerfilProcessor implements ItemProcessor<ServidorSincronizacaoRh, List<PerfilUsuario>> {
+	
+	private static final Logger log = LoggerFactory.getLogger(PaperlessUsuarioPerfilProcessor.class);
 	
     @Autowired
     @Qualifier("paperlessEntityManagerFactory")
@@ -38,6 +42,7 @@ public class PaperlessUsuarioPerfilProcessor implements ItemProcessor<ServidorSi
 		UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 
 		if (usuarioPaperless == null) {
+	        log.debug("-- PaperlessUsuarioPerfilProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 			listaPerfilUsuarios = paperlessService.incluirUsuarioPaperless(servidorSincronizacaoRh);
 		}	
 		

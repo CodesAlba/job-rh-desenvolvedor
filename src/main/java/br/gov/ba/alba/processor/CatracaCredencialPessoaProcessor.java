@@ -3,6 +3,8 @@ package br.gov.ba.alba.processor;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -17,6 +19,8 @@ import br.gov.ba.alba.service.CatracaParserService;
 import br.gov.ba.alba.service.CatracaService;
 
 public class CatracaCredencialPessoaProcessor implements ItemProcessor<ServidorSincronizacaoRh, List<CredencialPessoa>> {
+	
+	private static final Logger log = LoggerFactory.getLogger(CatracaCredencialPessoaProcessor.class);
 	
 	@Autowired
 	private CredencialRepository credencialRepository;
@@ -44,7 +48,7 @@ public class CatracaCredencialPessoaProcessor implements ItemProcessor<ServidorS
 	
 		if (pessoaCatraca == null) {
 			pessoaCatraca = catracaService.setarPessoaCatracaCompleta(matriculaComUnidade, servidorSincronizacaoRh);
-			System.out.println("-- INCLUIR PessoaCatraca -->"+pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" COM UNIDADE = "+matriculaComUnidade);		
+	        log.debug("-- CatracaCredencialPessoaProcessor -------------------->" +pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" = "+matriculaComUnidade);
 			catracaDTO.setPessoaCatraca(pessoaCatraca);
 	
 			Credencial credencial = obterCredencial(Long.getLong(matriculaSemUnidade));
