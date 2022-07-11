@@ -32,7 +32,7 @@ public class GrupoAcessoUsuarioProcessor implements ItemProcessor<ServidorSincro
 		Optional<Usuario> usuarioIntranet = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
 			
 		if (usuarioIntranet.isPresent()) {				
-	        log.debug("-- GrupoAcessoUsuarioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo() );
+	        log.info("-- GrupoAcessoUsuarioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo() );
 			List<Grupo> listaGrupos = grupoRepository.buscarGrupoPorNome();
 			usuarioIntranet.get().setGrupos(listaGrupos);	
 			return usuarioIntranet.get();

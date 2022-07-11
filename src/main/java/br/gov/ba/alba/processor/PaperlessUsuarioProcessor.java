@@ -36,7 +36,7 @@ public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincroni
 		UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 
 		if (usuarioPaperless != null) {		
-	        log.debug("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
+	        log.info("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
 			usuarioProcesso = paperlessService.alterarUsuarioPaperless(servidorSincronizacaoRh, usuarioPaperless);
 		}		
 		return usuarioProcesso;

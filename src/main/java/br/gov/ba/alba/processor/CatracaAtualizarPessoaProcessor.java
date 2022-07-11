@@ -31,7 +31,7 @@ public class CatracaAtualizarPessoaProcessor implements ItemProcessor<ServidorSi
 				
 		if (pessoaCatraca != null) {
 			pessoaCatraca = catracaService.setarNomeStatusPessoaCatraca(pessoaCatraca, servidorSincronizacaoRh);
-	        log.debug("-- PessoaCatraca -- ALTERAÇÃO  ------------------>" + pessoaCatraca.getMatricula());
+	        log.info("-- PessoaCatraca -- ALTERAÇÃO  ------------------>" + pessoaCatraca.getMatricula());
 		}	
 	
 		return pessoaCatraca;

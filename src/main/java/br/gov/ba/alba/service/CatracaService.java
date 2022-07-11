@@ -43,9 +43,12 @@ public class CatracaService  {
 			 !pessoaCatraca.getSituacao().equals(situacaoCatracaBloqueada)) {
 			pessoaCatraca.setSituacao(situacaoCatracaBloqueada);	
 		}	
-		situacaoCatracaVacinado = autorizacaoCatracaPorVacina(servidorSincronizacaoRh);
-		if (situacaoCatracaVacinado != null) {
+		
+		if ( servidorSincronizacaoRh.getStatus().trim().equalsIgnoreCase(ativo) ) {
+			situacaoCatracaVacinado = autorizacaoCatracaPorVacina(servidorSincronizacaoRh);
+			if (situacaoCatracaVacinado != null) {
 			pessoaCatraca.setSituacao(situacaoCatracaVacinado);
+			}
 		}
 		return pessoaCatraca;
 		
@@ -74,10 +77,12 @@ public class CatracaService  {
 			pessoaCatraca.setSituacao(situacaoCatracaBloqueada);	
 		}	
 		
-		situacaoCatracaVacinado = autorizacaoCatracaPorVacina(servidorSincronizacaoRh);
-		if (situacaoCatracaVacinado != null) {
+		if ( servidorSincronizacaoRh.getStatus().trim().equalsIgnoreCase(ativo) ) {
+			situacaoCatracaVacinado = autorizacaoCatracaPorVacina(servidorSincronizacaoRh);
+			if (situacaoCatracaVacinado != null) {
 			pessoaCatraca.setSituacao(situacaoCatracaVacinado);
-		}
+			}
+		}		
 		return pessoaCatraca;		
 	}
 	

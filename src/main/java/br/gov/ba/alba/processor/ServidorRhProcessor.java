@@ -30,7 +30,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
     	Optional<ServidorSincronizacaoRh> servidor = servidorSincronizacaoRhRepository.findByCodigo(servidorDTO.getMatricula());   		
     			    	
 		if (!servidor.isPresent()) {
-	        log.debug("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());
+	        log.info("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
 
@@ -48,24 +48,34 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
     	ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
     	
     	Boolean atualiza = false;
-		
+    	
 		if (!(servidorDTO.getEmail() == null)) {
 			if (servidor.getEmail() == null) {
 				atualiza = true;
 			} else if (!servidorDTO.getEmail().trim().equals(servidor.getEmail().trim())
-					&& !(servidor.toString().contains("@alba.ba.gov.br"))
-					&& !(servidor.toString().contains("@ALBA.BA.GOV.BR"))) {
+					&& !(servidor.getEmail().toString().contains("@alba.ba.gov.br"))
+					&& !(servidor.getEmail().toString().contains("@ALBA.BA.GOV.BR"))) {
+				System.out.println("2=EMAIL= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getEmail() + " - "+ servidor.getEmail());
 				atualiza = true;
 			}
 		}
-		if (!(servidorDTO.getNome() == null)
-				&& !servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
-			atualiza = true;
-		}
+			
+			if (servidorDTO.getNome() == null) {
+				servidorDTO.setNome("NOME NÃO INFORMADO PELO RH");
+				System.out.println("1=NOME= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getNome() + " - "+ servidor.getNome());
+				atualiza = true;
+			} else {
+				if (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
+					System.out.println("2=NOME= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getNome() + " - "+ servidor.getNome());
+					atualiza = true;
+				}
+			}
+			
 		if (!(servidorDTO.getCpf() == null)
 				&& !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.getCpf().trim())) {
 			atualiza = true;
 		}
+		
 		if (!(servidorDTO.getStatus() == null)
 				&& !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.getStatus().trim())) {
 			atualiza = true;
@@ -84,13 +94,12 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		if (!servidorDTO.getVacinado().equals(servidor.getVacinado())) {
 			atualiza = true;
 		}
-		if (!(servidorDTO.getFoto() == null)
-				&& !servidorDTO.getFoto().equals(servidor.getFoto())) {
+		if ( !servidorDTO.getFoto().equals(servidor.getFoto())) {
 			atualiza = true;
 		}
 		
 		if (atualiza) {
-	        log.debug("-- ServidorRhProcessor ALTERAÇÃO ------------------>" + servidorDTO.getMatricula());
+	        log.info("-- ServidorRhProcessor ALTERAÇÃO ------------------>" + servidorDTO.getMatricula());
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);	
 			return servidorSincronizacaoRh;
 		}

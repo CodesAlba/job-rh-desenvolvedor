@@ -31,7 +31,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 		 
 		 if (servidorSincronizacaoRh.getFoto() != null) {
 			 
-			 	log.debug("-- FotoProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
+			 	log.info("-- FotoProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 			 		
 				fotoUsuario.setCodigo(Long.parseLong(servidorSincronizacaoRh.getCodigo()));	
 				

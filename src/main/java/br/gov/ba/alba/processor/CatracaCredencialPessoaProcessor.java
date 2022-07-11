@@ -48,7 +48,7 @@ public class CatracaCredencialPessoaProcessor implements ItemProcessor<ServidorS
 	
 		if (pessoaCatraca == null) {
 			pessoaCatraca = catracaService.setarPessoaCatracaCompleta(matriculaComUnidade, servidorSincronizacaoRh);
-	        log.debug("-- CatracaCredencialPessoaProcessor -------------------->" +pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" = "+matriculaComUnidade);
+	        log.info("-- CatracaCredencialPessoaProcessor -------------------->" +pessoaCatraca.getNome()+" = "+ pessoaCatraca.getMatricula()+" = "+matriculaComUnidade);
 			catracaDTO.setPessoaCatraca(pessoaCatraca);
 	
 			Credencial credencial = obterCredencial(Long.getLong(matriculaSemUnidade));

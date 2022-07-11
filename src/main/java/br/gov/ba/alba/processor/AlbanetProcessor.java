@@ -31,7 +31,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 	
 	public UsuarioAlbanet process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
-        log.debug("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
+        log.info("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
 		
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
 		
@@ -49,6 +49,10 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		}
 		
 		if (userAlbanet.getDataAdmissao() == null)	{		
+			userAlbanet.setDataAdmissao(LocalDate.now());
+		}
+		
+		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
 			userAlbanet.setDataAdmissao(LocalDate.now());
 		}
 		

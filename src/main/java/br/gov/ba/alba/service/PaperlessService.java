@@ -69,15 +69,16 @@ public class PaperlessService {
 		
 		List<PerfilUsuario> listaPerfilUsuarios = new ArrayList<PerfilUsuario>();
 		
-		if (servidorSincronizacaoRh.getStatus().equals("A") ) {
-			usuarioProcesso = setarUsuarioPaperless(servidorSincronizacaoRh);
-			if (usuarioProcesso  != null) {
-				perfilUsuario = setarPerfilUsuarioPaperless(usuarioProcesso);
-				listaPerfilUsuarios.add(perfilUsuario);
-				System.out.println("-- INCLUIR -->"+usuarioProcesso.getLoginUsuario());
-				System.out.println("-- PERFIL  -->"+perfilUsuario.getId().getPerfil().getDescricao());
-			}
-		}			
+		if (servidorSincronizacaoRh.getStatus().equals("A") 
+				&& (!servidorSincronizacaoRh.getCpf().isEmpty())
+				&& (!servidorSincronizacaoRh.getNome().isEmpty())
+				&& (servidorSincronizacaoRh.getLotacao_id() != null)) {
+				usuarioProcesso = setarUsuarioPaperless(servidorSincronizacaoRh);
+				if (usuarioProcesso != null) {
+					perfilUsuario = setarPerfilUsuarioPaperless(usuarioProcesso);
+					listaPerfilUsuarios.add(perfilUsuario);
+				}
+		}		
 		return listaPerfilUsuarios;
 	}
 	

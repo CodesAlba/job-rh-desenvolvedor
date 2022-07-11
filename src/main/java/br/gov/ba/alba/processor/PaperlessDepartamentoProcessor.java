@@ -40,7 +40,7 @@ public class PaperlessDepartamentoProcessor implements ItemProcessor<Lotacao, De
 		if (departamento == null) {
 			DepartamentoUsuario departamentoPaperless = departamentoUsuarioRepository.buscarDepartamentoPorNome(lotacao.getNome());
 			if (departamentoPaperless == null) {
-		        log.debug("-- PaperlessDepartamentoProcessor -------------------->" + lotacao.getNome() + " = " + lotacao.getLotacaoCodigoRH());
+		        log.info("-- PaperlessDepartamentoProcessor -------------------->" + lotacao.getNome() + " = " + lotacao.getLotacaoCodigoRH());
 				departamentoUsuario.setCodDepartamentoCliente(lotacao.getCodigo());
 				departamentoUsuario.setNomeDepartamento(lotacao.getNome());
 				departamentoUsuario.setSituacaoDepartamento(situacaoDepartamentoAtivo);
