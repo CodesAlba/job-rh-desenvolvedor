@@ -149,8 +149,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	@Override
 	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 40, backoff = @Backoff(delay = 500))
-//  @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 30)
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 50, backoff = @Backoff(delay = 500))
 	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
@@ -158,7 +157,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
 		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
-        log.info("-- ReadRHService - ControlRead ----------------------- PAGINA ------------------>" + pagina );
+        log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina );
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
 		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	

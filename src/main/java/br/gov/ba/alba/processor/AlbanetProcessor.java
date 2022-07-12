@@ -40,12 +40,15 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 			userAlbanet = userAlbanetNovo;
 		}
 		
-		List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
-		if (!listaDTOLotacao.isEmpty()) {
-			userAlbanet.setLotacao(listaDTOLotacao.get(0));
-		}else {			
+		if (servidorSincronizacaoRh.getLotacao_id() == null) {
 			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
 			userAlbanet.setLotacao(semLotacao.get());
+	        log.info("-- AlbanetProcessor -- SEM LOTACAO ------------------>" + servidorSincronizacaoRh.getCodigo() );
+		} else {		
+			List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
+			if (!listaDTOLotacao.isEmpty()) {
+				userAlbanet.setLotacao(listaDTOLotacao.get(0));
+			}
 		}
 		
 		if (userAlbanet.getDataAdmissao() == null)	{		
@@ -53,7 +56,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		}
 		
 		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
-			userAlbanet.setDataAdmissao(LocalDate.now());
+			userAlbanet.setDataDemissao(LocalDate.now());
 		}
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));

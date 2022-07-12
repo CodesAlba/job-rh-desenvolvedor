@@ -55,18 +55,15 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 			} else if (!servidorDTO.getEmail().trim().equals(servidor.getEmail().trim())
 					&& !(servidor.getEmail().toString().contains("@alba.ba.gov.br"))
 					&& !(servidor.getEmail().toString().contains("@ALBA.BA.GOV.BR"))) {
-				System.out.println("2=EMAIL= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getEmail() + " - "+ servidor.getEmail());
 				atualiza = true;
 			}
 		}
 			
 			if (servidorDTO.getNome() == null) {
 				servidorDTO.setNome("NOME NÃO INFORMADO PELO RH");
-				System.out.println("1=NOME= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getNome() + " - "+ servidor.getNome());
 				atualiza = true;
 			} else {
 				if (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
-					System.out.println("2=NOME= "+ servidorDTO.getMatricula()+ " - "+ servidorDTO.getNome() + " - "+ servidor.getNome());
 					atualiza = true;
 				}
 			}
