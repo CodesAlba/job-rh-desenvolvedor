@@ -39,7 +39,7 @@ public class EmailProvisorioProcessor implements ItemProcessor<ServidorSincroniz
 
 		if (userAlbanet != null) {
 			if ( ( (userAlbanet.getSenha() == null)  ||  (userAlbanet.getSenha().isEmpty()) )   &&
-				 ( (!servidorSincronizacaoRh.getEmail().toString().isEmpty())  &&  (servidorSincronizacaoRh.getEmail() != null) )  ) {
+				 ( (servidorSincronizacaoRh.getEmail() != null) )  &&  (!servidorSincronizacaoRh.getEmail().toString().isEmpty()) ) {
 
 				boolean emailValido = validarEmailMail.isValidEmailAddressRegex(servidorSincronizacaoRh.getEmail());
 				
