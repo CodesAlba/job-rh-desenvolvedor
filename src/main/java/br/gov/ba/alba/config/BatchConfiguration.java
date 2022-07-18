@@ -33,6 +33,7 @@ import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioProcessor;
 import br.gov.ba.alba.processor.ServidorRhProcessor;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
+import br.gov.ba.alba.service.ControleSincronizacaoRhService;
 import br.gov.ba.alba.service.ReadRHService;
 
 
@@ -45,7 +46,10 @@ public class BatchConfiguration {
     public JobBuilderFactory jobBuilderFactory;
  
     @Autowired
-    public StepBuilderFactory stepBuilderFactory;  
+    public StepBuilderFactory stepBuilderFactory; 
+    
+    @Autowired
+    private ControleSincronizacaoRhService controleSincronizacaoRhService;
     
     
 	@Bean
@@ -148,8 +152,9 @@ public class BatchConfiguration {
             .start(servicoRhStep)            
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
             	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
+            	.from(decider(readRHService)).on("STOPPED").end()
             .next(usuarioAlbanetStep)
-            .next(enviarEmailProvisorioStep)            
+//            .next(enviarEmailProvisorioStep)            
             .next(fotoUsuarioStep)
             .next(acessoUsuarioStep)
             .next(catracaPessoaStep)
@@ -172,8 +177,17 @@ public class BatchConfiguration {
         @Override
         public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
         	
-          readRHService.obterProximaPagina();
+          if  ( readRHService.getPagina() == 1  ) {
+            	boolean temParalelismo = false;    	
+            	temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
+            	if  (temParalelismo)  {             		
+            		readRHService.configurarParadadoJob();            		
+                    return new FlowExecutionStatus("STOPPED");
+            	}        		
+          }
           
+          readRHService.obterProximaPagina();  
+         
           count = readRHService.incrementarContadorPaginas();
         	
           if (count >= readRHService.getTotalPaginas()) {

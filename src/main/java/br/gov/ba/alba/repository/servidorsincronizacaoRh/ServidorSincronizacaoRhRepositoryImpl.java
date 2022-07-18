@@ -5,6 +5,7 @@ import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 
@@ -35,5 +36,48 @@ public class ServidorSincronizacaoRhRepositoryImpl implements ServidorSincroniza
 			return null;
 		}
 	}
+	
+	
+	
+	@Override   
+	public String  buscarJobIdExecution() {
+		
+		StringBuilder select = new StringBuilder();  
+
+		select.append( " SELECT MAX(JOB_EXECUTION_ID) FROM [producao].[dbo].[BATCH_JOB_EXECUTION]   "  );		
+   
+	    Query query = manager.createNativeQuery(select.toString()); 	    
+	    Object jobId =  query.unwrap(org.hibernate.query.NativeQuery.class)
+	    					 .getSingleResult();	
+	    
+	    return jobId.toString();
+   }
+	
+	@Override   
+	public String  buscarStatusUltimoJobIdExecution(Long jobId) {
+		
+		try {		
+			StringBuilder select = new StringBuilder();  	
+			select.append( " SELECT  JOB_EXECUTION_ID FROM [producao].[dbo].[BATCH_JOB_EXECUTION]  	\r\n" );
+			select.append( "  where END_TIME is null												\r\n" );	
+			select.append( "    and EXIT_CODE = 'UNKNOWN'	 										\r\n" );
+			select.append( "    and STATUS = 'STARTED'										        \r\n" );
+			select.append( "    and JOB_EXECUTION_ID = ' "+ jobId + "'"    								  );	
+	   
+		    Query query = manager.createNativeQuery(select.toString()); 		    
+		    Object jobIdExecutado =  query.unwrap(org.hibernate.query.NativeQuery.class)
+		    					 .getSingleResult();
+		    
+			return jobIdExecutado.toString();
+		
+		} catch (NoResultException e) {
+				return null;
+		}
+
+   }
+	
+	
+	
+	
 
 }

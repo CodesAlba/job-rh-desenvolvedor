@@ -7,5 +7,7 @@ import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 public interface ServidorSincronizacaoRhRepositoryQuery {
 
 	public List<ServidorSincronizacaoRh> buscarServidoresMarcadosParaAtualizacao();
+	public String buscarJobIdExecution();
+	public String buscarStatusUltimoJobIdExecution(Long jobId);
 
 }

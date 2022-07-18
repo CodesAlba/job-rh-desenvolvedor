@@ -7,6 +7,9 @@ import javax.persistence.EntityManager;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.batch.core.launch.JobExecutionNotRunningException;
+import org.springframework.batch.core.launch.JobOperator;
+import org.springframework.batch.core.launch.NoSuchJobExecutionException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -14,25 +17,44 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
 
 
 @Service
-public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
+public class ControleSincronizacaoRhService implements ControlUpdate {
 	
-	private static final Logger log = LoggerFactory.getLogger(FinalizacaoSincronizacaoRhService.class);
+	private static final Logger log = LoggerFactory.getLogger(ControleSincronizacaoRhService.class);
 	
     @Autowired	
 	@Qualifier("entityManagerFactory")
 	private EntityManager manager;
 	
 	@Autowired
+	JobOperator jobOperator;	
+	
+	@Autowired
 	private ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository;
 	
 	@Autowired
-	private AlbanetUsuarioRepository usuarioAlbanetRepository;	
+	private AlbanetUsuarioRepository usuarioAlbanetRepository;
+	
+	
+
+	
+	@Override
+	public void stopJobExecution(final Long jobExecutionId) throws NoSuchJobExecutionException, JobExecutionNotRunningException  {
+		
+		try {
+		  jobOperator.stop(jobExecutionId);
+			
+		} catch (NoSuchJobExecutionException e1) {
+		    e1.printStackTrace();
+		    
+		} catch (JobExecutionNotRunningException e1) {
+		    e1.printStackTrace();
+		}	    
+	}
 	
 	
 	@Override
@@ -48,7 +70,7 @@ public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
 				Boolean atualizacaoOk = verificarSeUsuarioJaFoiAtualizado(servidorSincronizacaoRh);				
 				if (atualizacaoOk) {
 					servidorSincronizacaoRh.setIndicadorAtualizacao(0);
-			        log.debug("-- FinalizacaoSincronizacaoRhService -------------------->" +servidorSincronizacaoRh.getCodigo()+" = "+servidorSincronizacaoRh.getIndicadorAtualizacao()) ;
+			        log.info("-- FinalizacaoSincronizacaoRhService -------------------->" +servidorSincronizacaoRh.getCodigo()+" = "+servidorSincronizacaoRh.getIndicadorAtualizacao()) ;
 				}
 			}
 			servidorSincronizacaoRhRepository.saveAll(listaServidoresMarcados);
@@ -60,7 +82,11 @@ public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
 
 		Boolean servidorAtualizado = true;
 
-		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));		
+		
+		if (userAlbanet == null) {
+			servidorAtualizado = false;			
+		}		
 		
 		if (userAlbanet != null) {
 			
@@ -100,6 +126,38 @@ public class FinalizacaoSincronizacaoRhService implements ControlUpdate {
 		}
 		return servidorAtualizado;
 	}
+	
+	
+	@Override
+	public boolean verificarJobExecution() {	
+		
+		boolean temParalelismo = false;
+		
+		List<ServidorSincronizacaoRh> listaServidoresMarcados = new ArrayList<ServidorSincronizacaoRh>();
+
+		listaServidoresMarcados = servidorSincronizacaoRhRepository.buscarServidoresMarcadosParaAtualizacao();
+		if (!listaServidoresMarcados.isEmpty()) {
+			temParalelismo = true;
+		}else {
+			temParalelismo = verificarSeTemJobEmExecucao();
+		}		
+		return temParalelismo;
+	}
+	
+	public boolean verificarSeTemJobEmExecucao() {	
+		
+		boolean temParalelismo = false;
+
+		String jobIdExecution = servidorSincronizacaoRhRepository.buscarJobIdExecution();		
+		Long jobId = Long.valueOf(jobIdExecution) - 1;
+		
+		String status = servidorSincronizacaoRhRepository.buscarStatusUltimoJobIdExecution(jobId);		
+		if (status != null)   {
+			temParalelismo = true;
+		}		
+		return temParalelismo;
+	}
+
 	
 	
 }

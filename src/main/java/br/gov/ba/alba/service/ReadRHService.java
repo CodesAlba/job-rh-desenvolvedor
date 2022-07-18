@@ -22,7 +22,6 @@ import br.gov.ba.alba.dto.DadosServidorDTO;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.form.AutenticacaoForm;
-import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
@@ -48,6 +47,8 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	private Integer totalPaginas;
 	private boolean retornoConfigurarLeitura;
 	private boolean retornoContinuarLeitura;	
+	
+	private boolean retornoParadaDoJob;	
 	
 	
 	
@@ -78,9 +79,11 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 
 		calculoTotalPaginas();
 		
-		this.pagina = 1;
-		retornoConfigurarLeitura = true;		
+		retornoParadaDoJob = false;	
 		
+		this.pagina = 1;
+		retornoConfigurarLeitura = true;			
+	
 		return retornoConfigurarLeitura;		
 		
 	}
@@ -123,6 +126,12 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 			throw new MetodoInvalidoException("Não foi possível reset nas configurações");
 		}
 	}		
+	
+	@Override
+	public boolean configurarParadadoJob() {			
+		retornoParadaDoJob = true;
+		return retornoParadaDoJob;
+	}
 	
 	@Override
 	public int obterPaginaCorrente() {
@@ -285,7 +294,15 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	public void setContadorPaginasDecider(int contadorPaginasDecider) {
 		this.contadorPaginasDecider = contadorPaginasDecider;
 	}
-	
-	
+
+
+	public boolean isRetornoParadaDoJob() {
+		return retornoParadaDoJob;
+	}
+
+
+	public void setRetornoParadaDoJob(boolean retornoParadaDoJob) {
+		this.retornoParadaDoJob = retornoParadaDoJob;
+	}	
 
 }

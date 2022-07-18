@@ -8,7 +8,8 @@ import org.springframework.web.client.HttpServerErrorException;
 public interface CollectionRead<T> {
 	
 	public 	List<T> readCollection(int pagina) throws HttpServerErrorException, SocketException;
-	public void recover(HttpServerErrorException e);	
+	public void recover(HttpServerErrorException e);
+	public boolean configurarParadadoJob();	
 
 	
 }
