@@ -126,32 +126,30 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 		}
 		return servidorAtualizado;
 	}
-	
-	
 	@Override
-	public boolean verificarJobExecution() {	
+	public boolean verificarSeExistemIndicadoresMarcadosParaAtualizacao() {	
 		
-		boolean temParalelismo = false;
+		boolean temIndicadorMarcado = false;
 		
 		List<ServidorSincronizacaoRh> listaServidoresMarcados = new ArrayList<ServidorSincronizacaoRh>();
 
 		listaServidoresMarcados = servidorSincronizacaoRhRepository.buscarServidoresMarcadosParaAtualizacao();
+		
 		if (!listaServidoresMarcados.isEmpty()) {
-			temParalelismo = true;
-		}else {
-			temParalelismo = verificarSeTemJobEmExecucao();
+			temIndicadorMarcado = true;
 		}		
-		return temParalelismo;
+		return temIndicadorMarcado;
 	}
 	
-	public boolean verificarSeTemJobEmExecucao() {	
+	@Override
+	public boolean verificarJobExecution() {	
 		
 		boolean temParalelismo = false;
 
 		String jobIdExecution = servidorSincronizacaoRhRepository.buscarJobIdExecution();		
 		Long jobId = Long.valueOf(jobIdExecution) - 1;
 		
-		String status = servidorSincronizacaoRhRepository.buscarStatusUltimoJobIdExecution(jobId);		
+		String status = servidorSincronizacaoRhRepository.buscarStatusUltimoJobIdExecution(jobId);	
 		if (status != null)   {
 			temParalelismo = true;
 		}		

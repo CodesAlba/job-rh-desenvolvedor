@@ -42,11 +42,9 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 	
 	
     @Override
-    public void beforeJob(JobExecution jobExecution) {
-    	
+    public void beforeJob(JobExecution jobExecution) {    	
         if (jobExecution.getStatus() == BatchStatus.STARTED) { 
             readRHService.configurarLeitura(AutenticacaoForm.USUARIO,AutenticacaoForm.SENHA,"/lista-servidores?page=","/lista-lotacoes","POST","");     
-//            int count = readRHService.zerarContadorPaginas();
             log.info("##### BeforeJob ##### ------- JOB SpringBatch Iniciado --------!!!");
         } else {
             log.info("##### BeforeJob ##### ------- JOB SpringBatch NÂO Iniciado --------!!!");

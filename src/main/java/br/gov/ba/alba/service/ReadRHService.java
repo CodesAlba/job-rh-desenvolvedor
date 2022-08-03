@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.NoSuchMessageException;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.retry.annotation.Recover;
@@ -158,8 +159,8 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	@Override
 	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 50, backoff = @Backoff(delay = 500))
-	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException {
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 100, backoff = @Backoff(delay = 900))
+	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();

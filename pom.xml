@@ -152,6 +152,13 @@
 			<artifactId>spring-orm</artifactId>
 		</dependency>
 		<!-- https://mvnrepository.com/artifact/org.springframework/spring-orm -->
+		
+		<!-- https://mvnrepository.com/artifact/org.olap4j/olap4j -->
+		<dependency>
+    		<groupId>org.olap4j</groupId>
+    		<artifactId>olap4j</artifactId>
+    		<version>1.2.0</version>
+		</dependency>
 	
         
     </dependencies>

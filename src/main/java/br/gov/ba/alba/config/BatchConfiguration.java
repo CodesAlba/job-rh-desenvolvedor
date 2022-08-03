@@ -149,12 +149,13 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener) 
              
-            .start(servicoRhStep)            
-            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)            
+            .start(servicoRhStep) 
+            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+            	.from(decider(readRHService)).on("STOPPED").end()            	
             	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-            	.from(decider(readRHService)).on("STOPPED").end()
+
             .next(usuarioAlbanetStep)
-//            .next(enviarEmailProvisorioStep)            
+            .next(enviarEmailProvisorioStep)            
             .next(fotoUsuarioStep)
             .next(acessoUsuarioStep)
             .next(catracaPessoaStep)
@@ -166,6 +167,7 @@ public class BatchConfiguration {
 //     	    .preventRestart()
             .build();
     }
+	
  
     
     @Bean
@@ -181,7 +183,9 @@ public class BatchConfiguration {
             	boolean temParalelismo = false;    	
             	temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
             	if  (temParalelismo)  {             		
-            		readRHService.configurarParadadoJob();            		
+            		readRHService.configurarParadadoJob();  
+            		Long jobId = jobExecution.getJobId();
+            		System.out.println("=================== #### JOB ID ==> "+jobId);
                     return new FlowExecutionStatus("STOPPED");
             	}        		
           }

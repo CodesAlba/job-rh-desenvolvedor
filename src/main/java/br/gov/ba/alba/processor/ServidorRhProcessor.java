@@ -30,10 +30,9 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
     	Optional<ServidorSincronizacaoRh> servidor = servidorSincronizacaoRhRepository.findByCodigo(servidorDTO.getMatricula());   		
     			    	
 		if (!servidor.isPresent()) {
-	        log.info("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());
+	        log.info("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());			
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
-
 		if (servidor.isPresent()) {
 			servidorSincronizacaoRh = compararDadosServidor(servidorDTO, servidor.get());
 		}	
