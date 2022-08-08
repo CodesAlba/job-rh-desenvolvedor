@@ -40,7 +40,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 			userAlbanet = userAlbanetNovo;
 		}
 		
-		if (servidorSincronizacaoRh.getLotacao_id() == null) {
+		if ( (servidorSincronizacaoRh.getLotacao_id() == null)  ||  (servidorSincronizacaoRh.getLotacao_id().equals(0L) )  ) {
 			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
 			userAlbanet.setLotacao(semLotacao.get());
 	        log.info("-- AlbanetProcessor -- SEM LOTACAO ------------------>" + servidorSincronizacaoRh.getCodigo() );
