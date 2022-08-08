@@ -184,8 +184,6 @@ public class BatchConfiguration {
             	temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
             	if  (temParalelismo)  {             		
             		readRHService.configurarParadadoJob();  
-            		Long jobId = jobExecution.getJobId();
-            		System.out.println("=================== #### JOB ID ==> "+jobId);
                     return new FlowExecutionStatus("STOPPED");
             	}        		
           }
