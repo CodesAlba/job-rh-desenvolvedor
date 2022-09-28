@@ -159,7 +159,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	@Override
 	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 1000, backoff = @Backoff(delay = 6000))
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 2000, backoff = @Backoff(delay = 1200))
 	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();

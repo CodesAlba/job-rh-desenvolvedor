@@ -1,5 +1,6 @@
 package br.gov.ba.alba.processor;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.slf4j.Logger;
@@ -120,7 +121,9 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		servidorSincronizacaoRh.setRefeitorio(servidorDTO.getRefeitorio());
 		servidorSincronizacaoRh.setVacinado(servidorDTO.getVacinado());
 		servidorSincronizacaoRh.setPagina(servidorDTO.getPagina());
-		servidorSincronizacaoRh.setIndicadorAtualizacao(identificadorAtualizacao);
+		servidorSincronizacaoRh.setIndicadorAtualizacao(identificadorAtualizacao);		
+		servidorSincronizacaoRh.setDataUltimaSincronizacao(LocalDateTime.now());
+		
 		return servidorSincronizacaoRh;		
 	}    
 	    

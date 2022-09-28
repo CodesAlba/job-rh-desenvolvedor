@@ -59,7 +59,7 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
-	public void desmarcarIndicadorDeAtualizacao() {		
+	public void desmarcarIndicadorDeAtualizacao() {	  	
 		
 		List<ServidorSincronizacaoRh> listaServidoresMarcados = new ArrayList<ServidorSincronizacaoRh>();
 
@@ -123,6 +123,12 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 					&& !servidorSincronizacaoRh.getUnidade_id().equals(userAlbanet.getCodigoUnidade())) {
 				servidorAtualizado = false;
 			}
+			
+			if (!userAlbanet.isSincronizacao()) {
+				servidorAtualizado = true; 
+			}
+			
+			
 		}
 		return servidorAtualizado;
 	}
