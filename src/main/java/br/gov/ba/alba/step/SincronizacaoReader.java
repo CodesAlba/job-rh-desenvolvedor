@@ -61,6 +61,21 @@ public class SincronizacaoReader {
     } 
 	
 	
+	@Qualifier("usuariosRhItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<ServidorSincronizacaoRh> readerCursorUsuarios( DataSource dataSource, 
+    		@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)  {		
+    	JdbcCursorItemReader<ServidorSincronizacaoRh> cursorItemReader = new JdbcCursorItemReader<ServidorSincronizacaoRh>();
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
+    	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
+	    	  	+ "  srh_lotacao_id,srh_refeitorio,srh_status												      \r\n"
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH] "  );	 
+        return cursorItemReader;
+    } 
+	
+	
 	@Qualifier("lotacaoItemReader")
     @Bean(destroyMethod="")
     @StepScope

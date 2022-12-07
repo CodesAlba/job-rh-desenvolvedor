@@ -13,11 +13,13 @@ import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.service.FotoWriterService;
-import br.gov.ba.alba.service.GrupoAcessoUsuarioWriterService;
-import br.gov.ba.alba.service.LotacaoWriterService;
-import br.gov.ba.alba.service.ServidorSincronizacaoRhWriterService;
-import br.gov.ba.alba.service.UsuarioAlbanetWriterService;
+import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.service.ItemWriterFotoWriterService;
+import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
+import br.gov.ba.alba.service.ItemWriterLotacaoService;
+import br.gov.ba.alba.service.ItemWriterServidorSincronizacaoRhService;
+import br.gov.ba.alba.service.ItemWriterUsuarioAlbanetService;
+import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
 
 
 @Component
@@ -27,50 +29,58 @@ public class SincronizacaoWriter {
 	EntityManagerFactory entityManagerFactory;
 	
 	@Autowired
-	ServidorSincronizacaoRhWriterService servidorSincronizacaoRhWriterService;
+	ItemWriterServidorSincronizacaoRhService servidorSincronizacaoRhWriterService;
 	
 	@Autowired
-	LotacaoWriterService lotacaoWriterService;
+	ItemWriterLotacaoService lotacaoWriterService;
 	
 	@Autowired
-	UsuarioAlbanetWriterService usuarioAlbanetWriterService;
+	ItemWriterUsuarioAlbanetService usuarioAlbanetWriterService;
 	
 	@Autowired
-	GrupoAcessoUsuarioWriterService grupoAcessoUsuarioWriterService;
+	ItemWriterGrupoAcessoUsuarioWriterService grupoAcessoUsuarioWriterService;
 	
 	@Autowired
-	FotoWriterService fotoWriterService;
+	ItemWriterFotoWriterService fotoWriterService;
+	
+	@Autowired
+	ItemWriterUsuarioNopaperService usuarioNopaperService;
 	
 	
 	@Qualifier("servidorSincronizacaoRhItemWriter")
 	@Bean
 	public ItemWriter<ServidorSincronizacaoRh> servidorSincronizacaoRhItemWriter(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new ServidorSincronizacaoRhWriterService();
+		return new ItemWriterServidorSincronizacaoRhService();
 	}
-
 	
 	@Qualifier("lotacaoItemWriter")
 	@Bean
 	public ItemWriter<Lotacao> writerJpaLotacao(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new LotacaoWriterService();
+		return new ItemWriterLotacaoService();
 	}
 	
 	@Qualifier("usuarioAlbanetItemWriter")
 	@Bean
 	public ItemWriter<UsuarioAlbanet> writerJpaUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new UsuarioAlbanetWriterService();
+		return new ItemWriterUsuarioAlbanetService();
 	}
 	
 	@Qualifier("fotoUsuarioItemWriter")
 	@Bean
 	public ItemWriter<Foto> writerJpaFoto(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new FotoWriterService();
+		return new ItemWriterFotoWriterService();
 	}
 	
 	@Qualifier("grupoAcessoUsuarioItemWriter")
 	@Bean
 	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
-		return new GrupoAcessoUsuarioWriterService();
+		return new ItemWriterGrupoAcessoUsuarioWriterService();
+	}
+	
+	@Qualifier("nopaperUsuarioItemWriter")
+	@Bean
+	public ItemWriter<NopaperUsuarioDTO> writerNopaperUsuarioDTO() {
+		return new ItemWriterUsuarioNopaperService();
 	}
 
 

@@ -148,6 +148,25 @@ public  class AlbanetFactoryStep  {
 				.skip(DataIntegrityViolationException.class)
                 .build();
     }
+    
+    @Bean
+	public Step atualizacaoUsuarioAlbanetStep(
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
+			@Qualifier("atualizacaoUsuarioAlbanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> atualizacaoUsuarioAlbanetProcessor,
+			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
+            return stepBuilderFactory
+            	.get("atualizacaoUsuarioAlbanetStep")
+                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(100)
+                .reader(usuariosRhItemReader)
+                .processor(atualizacaoUsuarioAlbanetProcessor)
+                .writer(usuarioAlbanetItemWriter)
+				.faultTolerant()
+				.skipLimit(1000)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
+                .build();
+    }
 
 
 }

@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.gov.ba.al.albamodel.producao.Foto;
 
 @Service
-public class FotoWriterService implements ItemWriter<Foto> {
+public class ItemWriterFotoWriterService implements ItemWriter<Foto> {
 	
 	@Autowired
 	@Qualifier("entityManagerFactory") 

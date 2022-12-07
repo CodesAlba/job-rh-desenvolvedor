@@ -12,23 +12,22 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
-
+import br.gov.ba.al.albamodel.producao.Lotacao;
 
 @Service
-public class ServidorSincronizacaoRhWriterService implements ItemWriter<ServidorSincronizacaoRh>  {
+public class ItemWriterLotacaoService implements ItemWriter<Lotacao> {
 	
 	@Autowired
 	@Qualifier("entityManagerFactory") 
 	private EntityManagerFactory factory;	
-
-
+	
+	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
-	public void write(List<? extends ServidorSincronizacaoRh> items) throws Exception {		
-		 for(ServidorSincronizacaoRh o : items)    {		   
+	public void write(List<? extends Lotacao> items) throws Exception {		
+		 for(Lotacao o : items)    {		   
 			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<ServidorSincronizacaoRh> writer =  new JpaItemWriterBuilder<ServidorSincronizacaoRh>()
+				 JpaItemWriter<Lotacao> writer =  new JpaItemWriterBuilder<Lotacao>()
 		              .entityManagerFactory(factory)
 		              .build();			 
 				 writer.write(items);	 
