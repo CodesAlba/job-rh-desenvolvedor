@@ -171,7 +171,7 @@ public class BatchConfiguration {
             
             .start(atualizacaoUsuarioAlbanetStep) 
             
-       //   .start(nopeperUsuarioStep)  
+//   			.start(nopeperUsuarioStep)  
           
 //            .start(servicoRhStep) 
 //            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   

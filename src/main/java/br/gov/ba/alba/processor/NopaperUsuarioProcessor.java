@@ -36,12 +36,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setCpf(userAlbanet.getCpf());
 		nopaperUsuarioDTO.setEmail(userAlbanet.getEmail());
 		nopaperUsuarioDTO.setFoto(servidorSincronizacaoRh.getFoto());
-		nopaperUsuarioDTO.setLotacao(servidorSincronizacaoRh.getLotacao());
-		nopaperUsuarioDTO.setLotacao_id(servidorSincronizacaoRh.getLotacao_id().toString());			
-		if (servidorSincronizacaoRh.getLotacao_id().equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
-			nopaperUsuarioDTO.setLotacao(userAlbanet.getLotacao().getNome());
-			nopaperUsuarioDTO.setLotacao_id(userAlbanet.getLotacao().getCodigo());		
-		}		
 		nopaperUsuarioDTO.setLotacao(userAlbanet.getLotacao().getNome());
 		nopaperUsuarioDTO.setLotacao_id(userAlbanet.getLotacao().getCodigo());
 		nopaperUsuarioDTO.setMatricula(userAlbanet.getCodigo().toString());

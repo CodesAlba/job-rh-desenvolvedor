@@ -57,6 +57,7 @@ import br.gov.ba.alba.service.UsuarioAlbanetService;
 		public UsuarioAlbanet process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception { 
 			
 			UsuarioAlbanet userAlbanet = new UsuarioAlbanet();
+			
 			UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 
 			if (usuarioPaperless != null) {			
@@ -64,17 +65,17 @@ import br.gov.ba.alba.service.UsuarioAlbanetService;
 						servidorSincronizacaoRh.getLotacao_id().equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT)  &&
 							usuarioPaperless.getCodDepartamento() != null   &&
 								!usuarioPaperless.getCodDepartamento().equals(357L) ) {
-					
-				    log.info("-- Paperless Usuario ---->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento()+" - "+usuarioPaperless.getNomeUsuario()+" lotacao RH "+ servidorSincronizacaoRh.getLotacao());
-				
-				    Optional<DepartamentoUsuario> departamento = departamentoUsuarioRepository.findById(usuarioPaperless.getCodDepartamento());
+
+					Optional<DepartamentoUsuario> departamento = departamentoUsuarioRepository.findById(usuarioPaperless.getCodDepartamento());
 					
 					userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
-				
 					if(userAlbanet != null) {				
 				  		List<Lotacao> lotacao  = lotacaoRepository.findByCodigo(departamento.get().getCodDepartamentoCliente());
+						
+						log.info("OK-------->"+usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento()+" - lotacao albanet - "+userAlbanet.getLotacao().getNome()+ " - lotacao paperless - "+ lotacao.get(0).getNome());
+					
 						userAlbanet.setLotacao(lotacao.get(0));
-						log.info("----------------------->"+usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento()+" - "+usuarioPaperless.getNomeUsuario()+" lotacao RH "+ servidorSincronizacaoRh.getLotacao());
+						return userAlbanet;
 					}
 				}			
 			}	

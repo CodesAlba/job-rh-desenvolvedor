@@ -22,15 +22,36 @@ public class NopeperFactoryStep {
     StepBuilderFactory stepBuilderFactory; 
     
     
+//    @Bean
+//	public Step nopeperUsuarioStep(
+//			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+//			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
+//			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
+//            return stepBuilderFactory
+//            	.get("nopeperUsuarioStep")
+//            	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
+//                .reader(sincronizacaoItemReader)
+//                .processor(nopaperUsuarioProcessor)
+//                .writer(nopaperUsuarioItemWriter)
+//				.faultTolerant()
+//				.skipLimit(100)
+//                .skip(SQLException.class)
+//                .build();
+//    }
+    
+    
+    //
+    // Primeira carga: inclusão de todos os usuários
+    //
     @Bean
 	public Step nopeperUsuarioStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
 			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
 			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperUsuarioStep")
             	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
-                .reader(sincronizacaoItemReader)
+                .reader(usuariosRhItemReader)
                 .processor(nopaperUsuarioProcessor)
                 .writer(nopaperUsuarioItemWriter)
 				.faultTolerant()
