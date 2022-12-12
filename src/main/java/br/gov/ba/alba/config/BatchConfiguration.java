@@ -152,7 +152,7 @@ public class BatchConfiguration {
             .start(servicoRhStep) 
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
             	.from(decider(readRHService)).on("STOPPED").end()            	
-            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)  
 
             .next(usuarioAlbanetStep)
             .next(enviarEmailProvisorioStep)            
