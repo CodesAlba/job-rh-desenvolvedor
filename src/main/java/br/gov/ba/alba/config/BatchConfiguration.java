@@ -29,6 +29,7 @@ import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
+import br.gov.ba.alba.processor.NopaperCargoProcessor;
 import br.gov.ba.alba.processor.NopaperUsuarioProcessor;
 import br.gov.ba.alba.processor.PaperlessDepartamentoProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
@@ -142,6 +143,12 @@ public class BatchConfiguration {
 	public NopaperUsuarioProcessor nopaperUsuarioProcessor() {		
 	    return new NopaperUsuarioProcessor(); 
 	}
+	
+	@Qualifier("nopaperCargoProcessor")
+	@Bean
+	public NopaperCargoProcessor nopaperCargoProcessor() {		
+	    return new NopaperCargoProcessor(); 
+	}
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -162,14 +169,18 @@ public class BatchConfiguration {
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)	
 			
-			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 	// Leitura: ServidorServiceRH;  Grava: método post JSON		
+			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper			
+			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
+			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 		//  Grava: método post JSON	Nopaper
 			
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener) 
             
-            .start(atualizacaoUsuarioAlbanetStep) 
+            .start(nopeperCargoStep)
+//            .next(nopeperGrupoStep)            
+//            .next(nopeperUsuarioStep)
             
 //   			.start(nopeperUsuarioStep)  
           

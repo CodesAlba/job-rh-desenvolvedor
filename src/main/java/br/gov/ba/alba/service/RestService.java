@@ -261,8 +261,7 @@ abstract class RestService<T extends Serializable> {
 //		try {
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_JSON);
-//			headers.add(TokenGeneration.AUTHORIZATION, TokenGeneration.BEARER+ 
-//					TokenGeneration.token);			
+			headers.add("Authorization", "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN");			
 			
 			HttpEntity<R> request = new HttpEntity<>(body, headers);
 			return this.restTemplate.postForEntity(BASE.concat(url), request, String.class);

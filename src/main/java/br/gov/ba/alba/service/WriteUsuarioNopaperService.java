@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
@@ -61,9 +62,15 @@ public class WriteUsuarioNopaperService extends RestService<NopaperUsuarioDTO> i
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
 		
-		System.out.println("===WRITE==>"+autenticacaoForm.getEmail()+"="+autenticacaoForm.getPassword());
-		
 //		NopaperUsuarioDTO usuarioNopeperDTO = postForEntity(getUrl() , autenticacaoForm, NopaperUsuarioDTO.class);	
+	}
+	
+	
+	@Qualifier( value = "restTemplate")
+    public void writeCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {
+
+		postForEntity(getUrl() , nopaperCargoDTO, NopaperCargoDTO.class);	
+		
 	}
 
 

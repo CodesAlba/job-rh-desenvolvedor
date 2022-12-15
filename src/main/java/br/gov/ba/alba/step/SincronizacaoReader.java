@@ -1,6 +1,7 @@
 package br.gov.ba.alba.step;
 
 import java.net.SocketException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManagerFactory;
@@ -16,8 +17,10 @@ import org.springframework.web.client.HttpServerErrorException;
 
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.Mapper.LotacaoMapper;
 import br.gov.ba.alba.Mapper.ServidorSincronizacaoRhMapper;
+import br.gov.ba.alba.Mapper.UnidadeMapper;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.service.ReadRHService;
@@ -25,6 +28,12 @@ import br.gov.ba.alba.service.ReadRHService;
 
 @Component
 public class SincronizacaoReader {	
+	
+	static final String ID_TIPO_CARGO_SERVIDOR  = "1";
+	static final String ID_TIPO_CARGO_DEPUTADO  = "2";	
+	static final String DESCRICAO_TIPO_CARGO_SERVIDOR  = "servidor";
+	static final String DESCRICAO_TIPO_CARGO_DEPUTADO  = "deputado";	
+	
 	
 	@Qualifier("servidorItemReader")
 	@Bean(destroyMethod = "")
@@ -90,5 +99,31 @@ public class SincronizacaoReader {
         return cursorItemReader;
     }
 	
+//	@Qualifier("tipoCargoDTOItemReader")
+//    @Bean(destroyMethod="")
+//    @StepScope
+//	public ListItemReader<NopaperTipoCargoDTO> simpleReaderTipoCargo()  {
+//		List<NopaperTipoCargoDTO> listaTipoCargoDTO = new  ArrayList<NopaperTipoCargoDTO>();		
+//		listaTipoCargoDTO.get(0).setExternalId(ID_TIPO_CARGO_SERVIDOR);
+//		listaTipoCargoDTO.get(0).setName(DESCRICAO_TIPO_CARGO_SERVIDOR);
+//		listaTipoCargoDTO.get(0).setDescription(DESCRICAO_TIPO_CARGO_SERVIDOR);		
+//		listaTipoCargoDTO.get(1).setExternalId(ID_TIPO_CARGO_DEPUTADO);
+//		listaTipoCargoDTO.get(1).setName(DESCRICAO_TIPO_CARGO_DEPUTADO);
+//		listaTipoCargoDTO.get(1).setDescription(DESCRICAO_TIPO_CARGO_DEPUTADO);
+//		
+//		return new ListItemReader<>(listaTipoCargoDTO);
+//	}
+	
+	@Qualifier("unidadeItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<UnidadeUsuario> readerCursorUnidade( DataSource dataSource, 
+    						@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)   {		
+    	JdbcCursorItemReader<UnidadeUsuario> cursorItemReader = new JdbcCursorItemReader<UnidadeUsuario>();    	
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new UnidadeMapper());
+    	cursorItemReader.setSql(" SELECT uni_codigo, uni_nome FROM [producao].[dbo].[AUT_UNIDADE] "  );
+        return cursorItemReader;
+    }
 
 }

@@ -76,12 +76,6 @@ public class SincronizacaoWriter {
 	public ItemWriter<Usuario> writerJpaAcessoGrupoUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
 		return new ItemWriterGrupoAcessoUsuarioWriterService();
 	}
-	
-	@Qualifier("nopaperUsuarioItemWriter")
-	@Bean
-	public ItemWriter<NopaperUsuarioDTO> writerNopaperUsuarioDTO() {
-		return new ItemWriterUsuarioNopaperService();
-	}
 
 
 }
