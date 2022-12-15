@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import javax.servlet.http.HttpServletRequest;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +14,8 @@ import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.config.AlbaPasswordEnconder;
 import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.mail.Mailer;
+import br.gov.ba.alba.mail.ValidarEmailMail;
+import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 
 
 @Service
@@ -23,6 +27,10 @@ public class SenhaService {
     @Autowired
     public Mailer mailer; 
     
+    @Autowired
+    public ValidarEmailMail validarEmailMail;
+    
+	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
     
 
 	public UsuarioAlbanet salvarNovaSenha(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet) {
@@ -40,7 +48,27 @@ public class SenhaService {
     	novaSenha = alfaNumerico.substring(0,6)+ultimoDigito.nextInt(9)+penultimoDigito.nextInt(9);	   	 
     	return novaSenha ;	 		    
    }
-	
+    
+    
+    public void enviarEmailUsuarioNovo(UsuarioAlbanet userAlbanet ) {    	
+
+		if (   ( ( userAlbanet.getEmail() != null) )  &&     (!userAlbanet.getEmail().toString().isEmpty()) && 
+			   ( userAlbanet.getStatus().equals("A"))  ) {
+
+			boolean emailValido = validarEmailMail.isValidEmailAddressRegex(userAlbanet.getEmail());
+			
+			if (emailValido) {				
+			 	log.debug("-- EmailProvisorioProcessor -------------------->" + userAlbanet.getCodigo()+ " - "+  userAlbanet.getEmail() );
+				HttpServletRequest request = null;
+				EsqueciSenhaDTO esqueciSenhaDTO = new EsqueciSenhaDTO();
+				esqueciSenhaDTO.setCadastro(userAlbanet.getCodigo().toString());
+				esqueciSenhaDTO.setCpf(userAlbanet.getCpf());
+				esqueciSenhaDTO.setEmail(userAlbanet.getEmail());
+				userAlbanet = salvarNovaSenha(esqueciSenhaDTO, userAlbanet);
+				enviarEmail(esqueciSenhaDTO, userAlbanet, request);
+			}				
+		}
+    }
 	
 	public void enviarEmail(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet, HttpServletRequest request) {
 		String url = "";			

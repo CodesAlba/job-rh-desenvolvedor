@@ -16,40 +16,35 @@ import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.processor.AlbanetProcessor;
+import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.LotacaoRepository;
 
 @Service
 public class UsuarioAlbanetService {
 	
+	public static String  LOTACAO_NAO_IDENTIFICADA   = "CP";
+	static final Long REDA_REG_ESP_DE_DIREITO_ADMINISTRAT  = 1024l;
+	
 	@Autowired
 	@Qualifier("entityManagerFactory") 
 	private EntityManagerFactory factory;	
 	
-	
 	@Autowired
 	private LotacaoRepository lotacaoRepository;
 	
-	public static String  LOTACAO_NAO_IDENTIFICADA   = "CP";
+	@Autowired
+	private AlbanetUsuarioRepository usuarioAlbanetRepository;	
 	
 	private static final Logger log = LoggerFactory.getLogger(AlbanetProcessor.class);
 	
 	
-	public UsuarioAlbanet setarDadosDoUsuarioAlbanet(ServidorSincronizacaoRh servidorSincronizacaoRh) {		
-		
-		UsuarioAlbanet userAlbanet =  new UsuarioAlbanet();
+	public UsuarioAlbanet setarDadosDoUsuarioAlbanet(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
 		
         log.info("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
 		
-		if ( (servidorSincronizacaoRh.getLotacao_id() == null)  ||  (servidorSincronizacaoRh.getLotacao_id().equals(0L) )  ) {
-			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
-			userAlbanet.setLotacao(semLotacao.get());
-	        log.info("-- AlbanetProcessor -- SEM LOTACAO ------------------>" + servidorSincronizacaoRh.getCodigo() );
-		} else {		
-			List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
-			if (!listaDTOLotacao.isEmpty()) {
-				userAlbanet.setLotacao(listaDTOLotacao.get(0));
-			}
-		}
+		UsuarioAlbanet userAlbanet = new UsuarioAlbanet(); 		
+		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
+		userAlbanet.setLotacao(lotacao);
 		
 		if (userAlbanet.getDataAdmissao() == null)	{		
 			userAlbanet.setDataAdmissao(LocalDate.now());
@@ -68,8 +63,32 @@ public class UsuarioAlbanetService {
 		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
 		userAlbanet.setSincronizacao(true);
 
-		return userAlbanet;
+		return userAlbanet;		
+	}
+	
+	
+	public Lotacao  verificarLotacaoDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {
 		
+		Lotacao lotacao = new Lotacao();
+		
+		if ( (servidorSincronizacaoRh.getLotacao_id() == null)  ||  (servidorSincronizacaoRh.getLotacao_id().equals(0L) )  ) {
+			Optional<Lotacao> semLotacao = lotacaoRepository.findById(LOTACAO_NAO_IDENTIFICADA);	
+			lotacao = semLotacao.get();
+		} else {	
+			List<Lotacao> listaDTOLotacao = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
+			if (!listaDTOLotacao.isEmpty() ) { 
+				lotacao = listaDTOLotacao.get(0);
+			}
+		}		
+		
+		if (servidorSincronizacaoRh.getLotacao_id().equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
+			UsuarioAlbanet usuarioReda = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+			if (usuarioReda != null) {
+				lotacao = usuarioReda.getLotacao();
+			}				
+		}
+		
+		return lotacao;
 	}
 	
 	
