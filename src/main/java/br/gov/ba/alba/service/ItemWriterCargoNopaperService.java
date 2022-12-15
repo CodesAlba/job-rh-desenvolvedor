@@ -18,7 +18,8 @@ public class ItemWriterCargoNopaperService implements ItemWriter<NopaperCargoDTO
 	@Override
 	public void write(List<? extends NopaperCargoDTO> items) throws Exception {	
 		
-		for (NopaperCargoDTO nopaperCargoDTO : items) {			
+		for (NopaperCargoDTO nopaperCargoDTO : items) {		
+			writeUsuarioNopaperService.configurarGravacao(null, null, "https://service-nopaper-alba-rel.azurewebsites.net/public/v1/positions/import",  "POST", "");
 			writeUsuarioNopaperService.writeCargoNopaper(nopaperCargoDTO);	
 		}		
 	 }

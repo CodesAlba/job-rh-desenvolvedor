@@ -25,12 +25,14 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 		
 		if ( unidadeUsuario.getCodigo().equals(UNIDADE_DEPUTADO) ) {
 			nopaperCargoDTO.setTypeId(ID_TIPO_CARGO_DEPUTADO);
+			nopaperCargoDTO.setTypeName("Deputado");
 		}else {
 			nopaperCargoDTO.setTypeId(ID_TIPO_CARGO_SERVIDOR);
+			nopaperCargoDTO.setTypeId("Servidor");
 		}		
 		nopaperCargoDTO.setName(unidadeUsuario.getNome());
 		nopaperCargoDTO.setDescription(unidadeUsuario.getNome());
-		order = order + 1;
+		order = 999;
 		nopaperCargoDTO.setOrder(order);			
 		
 		System.out.println("======UNIDADE===>"+nopaperCargoDTO.getDescription()+" = "+nopaperCargoDTO.getOrder()+" = ID ="+nopaperCargoDTO.getExternalId());

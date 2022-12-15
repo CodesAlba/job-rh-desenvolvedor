@@ -9,6 +9,7 @@ import org.springframework.web.client.RestTemplate;
 
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.dto.ResponseDTO;
 import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
@@ -31,10 +32,10 @@ public class WriteUsuarioNopaperService extends RestService<NopaperUsuarioDTO> i
 		
 		boolean gravacaoOk = true;
 		
-		if ( usuario.isEmpty() || senha.isEmpty() ) {
-			gravacaoOk = false;
-			throw new AutenticacaoInvalidaException("Usuario/Senha gravação da autenticação inválido");		
-		}
+//		if ( usuario.isEmpty() || senha.isEmpty() ) {
+//			gravacaoOk = false;
+//			throw new AutenticacaoInvalidaException("Usuario/Senha gravação da autenticação inválido");		
+//		}
 			
 		if (url.isEmpty()) {
 			gravacaoOk = false;
@@ -68,9 +69,8 @@ public class WriteUsuarioNopaperService extends RestService<NopaperUsuarioDTO> i
 	
 	@Qualifier( value = "restTemplate")
     public void writeCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {
-
-		postForEntity(getUrl() , nopaperCargoDTO, NopaperCargoDTO.class);	
-		
+		NopaperCargoDTO  noPaperCargo = postForEntity("/positions/import/", nopaperCargoDTO, NopaperCargoDTO.class);	
+		System.out.println(noPaperCargo.getName());
 	}
 
 

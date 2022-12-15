@@ -52,7 +52,8 @@ abstract class RestService<T extends Serializable> {
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
-	@Value("${app.restservice.base}")
+//	@Value("${app.restservice.base}")
+	@Value("${app.restservice.nopaper}")
 	private String BASE;
 
 	private final Class<T> entity;

@@ -179,6 +179,7 @@ public class BatchConfiguration {
             .listener(listener) 
             
             .start(nopeperCargoStep)
+            
 //            .next(nopeperGrupoStep)            
 //            .next(nopeperUsuarioStep)
             
@@ -190,7 +191,6 @@ public class BatchConfiguration {
 //            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
 //
 //            .next(usuarioAlbanetStep)
-//            .next(enviarEmailProvisorioStep)            
 //            .next(fotoUsuarioStep)
 //            .next(acessoUsuarioStep)
 //            .next(catracaPessoaStep)
