@@ -9,6 +9,7 @@ import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.LotacaoRepository;
+import br.gov.ba.alba.service.SenhaService;
 import br.gov.ba.alba.service.UsuarioAlbanetService;
 
 
@@ -21,6 +22,9 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 	@Autowired
 	private UsuarioAlbanetService usuarioAlbanetService;
 	
+	@Autowired
+	private SenhaService senhaService;
+	
 	
 	public UsuarioAlbanet process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
@@ -30,6 +34,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		if(userAlbanet == null) {
 			UsuarioAlbanet userAlbanetNovo = new UsuarioAlbanet();
 			userAlbanetNovo = usuarioAlbanetService.setarDadosDoUsuarioAlbanet(servidorSincronizacaoRh);
+			senhaService.enviarEmailUsuarioNovo(userAlbanetNovo);			
 			userAlbanet = userAlbanetNovo;	        	
 		}else if(userAlbanet.isSincronizacao()) {
 			userAlbanet = usuarioAlbanetService.setarDadosDoUsuarioAlbanet(servidorSincronizacaoRh);
