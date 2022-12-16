@@ -11,10 +11,9 @@ public class NopaperCargoDTO implements Serializable {
 	
 	  private String name; 	
 	  private String description;	  
-	  private Integer order;	  
+	  private int order;	  
 	  private String typeId;	  
-	  private String externalId;	
-	  
+	  private String externalId;		  
 	  private String typeName;
 	  
 	  
@@ -22,14 +21,7 @@ public class NopaperCargoDTO implements Serializable {
 		  
 	}
 	  
-	public NopaperCargoDTO(String name, String description, Integer order, String typeId, String externalId) {
-		super();
-		this.name = name;
-		this.description = description;
-		this.order = order;
-		this.typeId = typeId;
-		this.externalId = externalId;
-	}
+
 	public String getName() {
 		return name;
 	}
@@ -42,10 +34,10 @@ public class NopaperCargoDTO implements Serializable {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-	public Integer getOrder() {
+	public int getOrder() {
 		return order;
 	}
-	public void setOrder(Integer order) {
+	public void setOrder(int order) {
 		this.order = order;
 	}
 	public String getTypeId() {
@@ -71,32 +63,6 @@ public class NopaperCargoDTO implements Serializable {
 		this.typeName = typeName;
 	}
 
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((externalId == null) ? 0 : externalId.hashCode());
-		return result;
-	}
-	
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		NopaperCargoDTO other = (NopaperCargoDTO) obj;
-		if (externalId == null) {
-			if (other.externalId != null)
-				return false;
-		} else if (!externalId.equals(other.externalId))
-			return false;
-		return true;
-	}
-	  
-	
 	
 
 }

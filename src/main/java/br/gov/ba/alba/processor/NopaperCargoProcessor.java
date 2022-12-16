@@ -28,14 +28,16 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 			nopaperCargoDTO.setTypeName("Deputado");
 		}else {
 			nopaperCargoDTO.setTypeId(ID_TIPO_CARGO_SERVIDOR);
-			nopaperCargoDTO.setTypeId("Servidor");
+			nopaperCargoDTO.setTypeName("Servidor");
 		}		
 		nopaperCargoDTO.setName(unidadeUsuario.getNome());
 		nopaperCargoDTO.setDescription(unidadeUsuario.getNome());
 		order = 999;
 		nopaperCargoDTO.setOrder(order);			
-		
+		nopaperCargoDTO.setTypeName("");
 		System.out.println("======UNIDADE===>"+nopaperCargoDTO.getDescription()+" = "+nopaperCargoDTO.getOrder()+" = ID ="+nopaperCargoDTO.getExternalId());
+		
+		
 		
 		return nopaperCargoDTO;
 	}
