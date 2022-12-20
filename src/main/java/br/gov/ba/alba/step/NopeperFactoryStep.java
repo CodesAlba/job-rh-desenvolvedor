@@ -9,10 +9,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 
+import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
+import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
+import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 
 
@@ -38,42 +42,51 @@ public class NopeperFactoryStep {
                 .reader(unidadeItemReader)
                 .processor(nopaperCargoProcessor)
                 .writer(nopaperCargoItemWriter)
+                .faultTolerant()
+                .skipLimit(1000)
+                .skip(HttpClientErrorException.class)                
                 .build();
     }
     
-    //
-    // Primeira carga: inclusão de grupos (departamento)
-    //
+	/**
+	 * Primeira carga: Grupo (departamento)
+	 */
     @Bean
 	public Step nopeperGrupoStep(
-			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
-			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
-			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
+			@Qualifier("lotacaoItemReader") ItemReader<? extends Lotacao> lotacaoItemReader,
+			@Qualifier("nopaperGrupoProcessor") ItemProcessor<Lotacao, NopaperGrupoDTO> nopaperGrupoProcessor,
+			@Qualifier("nopaperGrupoItemWriter") ItemWriter<NopaperGrupoDTO>  nopaperGrupoItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperGrupoStep")
-            	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
-                .reader(usuariosRhItemReader)
-                .processor(nopaperUsuarioProcessor)
-                .writer(nopaperUsuarioItemWriter)
+            	.<Lotacao, NopaperGrupoDTO>chunk(1)
+                .reader(lotacaoItemReader)
+                .processor(nopaperGrupoProcessor)
+                .writer(nopaperGrupoItemWriter)
+                .faultTolerant()
+                .skipLimit(5000)
+                .skip(HttpClientErrorException.class) 
                 .build();
     }    
     
-    //
-    // Primeira carga: inclusão de todos os usuários
-    //
+	/**
+	 * Primeira carga: Usuario
+	 */
     @Bean
 	public Step nopeperUsuarioStep(
-			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
 			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperUsuarioStep")
             	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
-                .reader(usuariosRhItemReader)
+                .reader(sincronizacaoItemReader)
                 .processor(nopaperUsuarioProcessor)
                 .writer(nopaperUsuarioItemWriter)
+                .faultTolerant()
+                .skipLimit(5000)
+                .skip(HttpClientErrorException.class) 
                 .build();
-    }
+    } 
     
-	
+
 }

@@ -35,9 +35,6 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 		order = 999;
 		nopaperCargoDTO.setOrder(order);			
 		nopaperCargoDTO.setTypeName("");
-		System.out.println("======UNIDADE===>"+nopaperCargoDTO.getDescription()+" = "+nopaperCargoDTO.getOrder()+" = ID ="+nopaperCargoDTO.getExternalId());
-		
-		
 		
 		return nopaperCargoDTO;
 	}

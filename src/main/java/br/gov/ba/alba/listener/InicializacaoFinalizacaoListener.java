@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.ControleSincronizacaoRhService;
 import br.gov.ba.alba.service.ReadRHService;
-import br.gov.ba.alba.service.WriteUsuarioNopaperService;
+import br.gov.ba.alba.service.WriteNopaperService;
 
 @Component
 public class InicializacaoFinalizacaoListener extends JobExecutionListenerSupport {
@@ -38,7 +38,7 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     private ControleSincronizacaoRhService controleSincronizacaoRhService;
     
     @Autowired
-    private WriteUsuarioNopaperService writeUsuarioNopaperService;  
+    private WriteNopaperService writeUsuarioNopaperService;  
     
 
 	

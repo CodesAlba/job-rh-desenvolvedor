@@ -30,6 +30,7 @@ import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
 import br.gov.ba.alba.processor.NopaperCargoProcessor;
+import br.gov.ba.alba.processor.NopaperGrupoProcessor;
 import br.gov.ba.alba.processor.NopaperUsuarioProcessor;
 import br.gov.ba.alba.processor.PaperlessDepartamentoProcessor;
 import br.gov.ba.alba.processor.PaperlessUsuarioPerfilProcessor;
@@ -149,6 +150,12 @@ public class BatchConfiguration {
 	public NopaperCargoProcessor nopaperCargoProcessor() {		
 	    return new NopaperCargoProcessor(); 
 	}
+	
+	@Qualifier("nopaperGrupoProcessor")
+	@Bean
+	public NopaperGrupoProcessor nopaperGrupoProcessor() {	
+		return new NopaperGrupoProcessor(); 
+	}
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -171,19 +178,19 @@ public class BatchConfiguration {
 			
 			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper			
 			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
-			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 		//  Grava: método post JSON	Nopaper
+			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 			//  Grava: método post JSON	Nopaper
 			
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
-            .listener(listener) 
+            .listener(listener)     
+
+ //           .start(nopeperCargoStep)            
+ //           .start(nopeperGrupoStep) 
             
-            .start(nopeperCargoStep)
+            .start(nopeperUsuarioStep)
             
-//            .next(nopeperGrupoStep)            
-//            .next(nopeperUsuarioStep)
-            
-//   			.start(nopeperUsuarioStep)  
+//   		  .start(nopeperUsuarioStep)  
           
 //            .start(servicoRhStep) 
 //            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   

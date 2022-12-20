@@ -14,15 +14,12 @@ import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 public class ItemWriterUsuarioNopaperService implements ItemWriter<NopaperUsuarioDTO> {
 	
 	@Autowired
-	WriteUsuarioNopaperService writeUsuarioNopaperService;
+	WriteNopaperService writeUsuarioNopaperService;
 	
 	@Override
 	public void write(List<? extends NopaperUsuarioDTO> items) throws Exception {	
 		
 		for (NopaperUsuarioDTO nopaperUsuarioDTO : items) {
-			
-			System.out.println("===MATRICULA==>"+nopaperUsuarioDTO.getMatricula()+"="+nopaperUsuarioDTO.getCpf()+"="+nopaperUsuarioDTO.getEmail()+"="+nopaperUsuarioDTO.getNome()+"="+nopaperUsuarioDTO.getLotacao_id()+"="+nopaperUsuarioDTO.getLotacao()+"="+nopaperUsuarioDTO.getUnidade()+"="+nopaperUsuarioDTO.getUnidade());
-			
 			writeUsuarioNopaperService.writeUsuarioNopaper(nopaperUsuarioDTO);	
 		}		
 	 }

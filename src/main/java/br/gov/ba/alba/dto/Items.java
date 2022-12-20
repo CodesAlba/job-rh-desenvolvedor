@@ -1,36 +1,27 @@
 package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 public class Items implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 
-	  private String name; 	
-	  private String description;	  
-	  private int order;	  
-	  private String typeId;	  
-	  private String externalId;		  
-	  private String typeName;
-	  
+	private String externalId;	
+	private String name;
+	private String description;
+	private String typeId;
+	private String typeName;
+	private Integer order;
+	private String acronym;
+	private String temporality;
+	private String status;
 	
-	public int getOrder() {
-		return order;
+	public String getExternalId() {
+		return externalId;
 	}
-	public void setOrder(int order) {
-		this.order = order;
-	}
-	public String getTypeId() {
-		return typeId;
-	}
-	public void setTypeId(String typeId) {
-		this.typeId = typeId;
-	}
-	public String getTypeName() {
-		return typeName;
-	}
-	public void setTypeName(String typeName) {
-		this.typeName = typeName;
+	public void setExternalId(String externalId) {
+		this.externalId = externalId;
 	}
 	public String getName() {
 		return name;
@@ -44,14 +35,46 @@ public class Items implements Serializable{
 	public void setDescription(String description) {
 		this.description = description;
 	}
-	public String getExternalId() {
-		return externalId;
+	public String getTypeId() {
+		return typeId;
 	}
-	public void setExternalId(String externalId) {
-		this.externalId = externalId;
+	public void setTypeId(String typeId) {
+		this.typeId = typeId;
 	}
-	
+	public String getTypeName() {
+		return typeName;
+	}
+	public void setTypeName(String typeName) {
+		this.typeName = typeName;
+	}
+	public Integer getOrder() {
+		return order;
+	}
+	public void setOrder(Integer order) {
+		this.order = order;
+	}
+	public String getAcronym() {
+		return acronym;
+	}
+	public void setAcronym(String acronym) {
+		this.acronym = acronym;
+	}
+	public String getTemporality() {
+		return temporality;
+	}
+	public void setTemporality(String temporality) {
+		this.temporality = temporality;
+	}
+	public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
+	}
 	
 
+	
+	
+	
 
 }

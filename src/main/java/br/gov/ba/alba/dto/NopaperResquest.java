@@ -3,7 +3,7 @@ package br.gov.ba.alba.dto;
 import java.io.Serializable;
 import java.util.List;
 
-public class TesteResquest  implements Serializable{
+public class NopaperResquest  implements Serializable{
 
 	private List<Items> items;
 

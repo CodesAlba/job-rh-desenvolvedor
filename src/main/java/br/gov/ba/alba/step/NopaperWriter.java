@@ -6,24 +6,24 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.alba.dto.NopaperCargoDTO;
-import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.service.ItemWriterCargoNopaperService;
-import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
+import br.gov.ba.alba.service.ItemWriterGrupoNopaperService;
 
 @Component
 public class NopaperWriter {
 	
 	@Qualifier("nopaperCargoItemWriter")
 	@Bean
-	public ItemWriter<NopaperCargoDTO> writerNopaperCargoDTO() {
+	public ItemWriter<NopaperCargoDTO> nopaperCargoItemWriter() {
 		return new ItemWriterCargoNopaperService();
 	}
 	
 	
-	@Qualifier("nopaperUsuarioItemWriter")
+	@Qualifier("nopaperGrupoItemWriter")
 	@Bean
-	public ItemWriter<NopaperUsuarioDTO> writerNopaperUsuarioDTO() {
-		return new ItemWriterUsuarioNopaperService();
+	public ItemWriter<NopaperGrupoDTO> nopaperGrupoItemWriter() {
+		return new ItemWriterGrupoNopaperService();
 	}
 
 }

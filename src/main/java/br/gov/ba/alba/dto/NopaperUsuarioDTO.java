@@ -6,136 +6,77 @@ public class NopaperUsuarioDTO implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
-	private String matricula;	
-	private String nome;	
-	private String nomeGuerraDeputado;		
-	private String cpf;	
-	private String email;		
-	private Long unidade_id;	
-	private String unidade;	
-	private String lotacao;		
-	private String lotacao_id;	
-	private String status;	
-	private String foto;
+	private String legalType;
 	
-
+	private String name;
+	private String userName;
+	private String document;
+	private String status;
+	private String institutionalEmail;
+	private boolean isPreRegistration;
+	private String externalId;	
+	private boolean integrateLinksManually;	
+	private PrimaryUserGroup primaryUserGroup;
 	
-	
-	
-	public String getMatricula() {
-		return matricula;
+	public String getLegalType() {
+		return legalType;
 	}
-
-	public void setMatricula(String matricula) {
-		this.matricula = matricula;
+	public void setLegalType(String legalType) {
+		this.legalType = legalType;
 	}
-
-	public String getNome() {
-		return nome;
+	public String getName() {
+		return name;
 	}
-
-	public void setNome(String nome) {
-		this.nome = nome;
+	public void setName(String name) {
+		this.name = name;
 	}
-
-	public String getNomeGuerraDeputado() {
-		return nomeGuerraDeputado;
+	public String getUserName() {
+		return userName;
 	}
-
-	public void setNomeGuerraDeputado(String nomeGuerraDeputado) {
-		this.nomeGuerraDeputado = nomeGuerraDeputado;
+	public void setUserName(String userName) {
+		this.userName = userName;
 	}
-
-	public String getCpf() {
-		return cpf;
+	public String getDocument() {
+		return document;
 	}
-
-	public void setCpf(String cpf) {
-		this.cpf = cpf;
+	public void setDocument(String document) {
+		this.document = document;
 	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public Long getUnidade_id() {
-		return unidade_id;
-	}
-
-	public void setUnidade_id(Long unidade_id) {
-		this.unidade_id = unidade_id;
-	}
-
-	public String getUnidade() {
-		return unidade;
-	}
-
-	public void setUnidade(String unidade) {
-		this.unidade = unidade;
-	}
-
-	public String getLotacao() {
-		return lotacao;
-	}
-
-	public void setLotacao(String lotacao) {
-		this.lotacao = lotacao;
-	}
-
-	public String getLotacao_id() {
-		return lotacao_id;
-	}
-
-	public void setLotacao_id(String lotacao_id) {
-		this.lotacao_id = lotacao_id;
-	}
-
 	public String getStatus() {
 		return status;
 	}
-
 	public void setStatus(String status) {
 		this.status = status;
 	}
-
-	public String getFoto() {
-		return foto;
+	public String getInstitutionalEmail() {
+		return institutionalEmail;
 	}
-
-	public void setFoto(String foto) {
-		this.foto = foto;
+	public void setInstitutionalEmail(String institutionalEmail) {
+		this.institutionalEmail = institutionalEmail;
 	}
-
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((matricula == null) ? 0 : matricula.hashCode());
-		return result;
+	public boolean isPreRegistration() {
+		return isPreRegistration;
 	}
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		NopaperUsuarioDTO other = (NopaperUsuarioDTO) obj;
-		if (matricula == null) {
-			if (other.matricula != null)
-				return false;
-		} else if (!matricula.equals(other.matricula))
-			return false;
-		return true;
+	public void setPreRegistration(boolean isPreRegistration) {
+		this.isPreRegistration = isPreRegistration;
 	}
-	
-	
-	
+	public String getExternalId() {
+		return externalId;
+	}
+	public void setExternalId(String externalId) {
+		this.externalId = externalId;
+	}
+	public boolean isIntegrateLinksManually() {
+		return integrateLinksManually;
+	}
+	public void setIntegrateLinksManually(boolean integrateLinksManually) {
+		this.integrateLinksManually = integrateLinksManually;
+	}
+	public PrimaryUserGroup getPrimaryUserGroup() {
+		return primaryUserGroup;
+	}
+	public void setPrimaryUserGroup(PrimaryUserGroup primaryUserGroup) {
+		this.primaryUserGroup = primaryUserGroup;
+	}
 
 }
