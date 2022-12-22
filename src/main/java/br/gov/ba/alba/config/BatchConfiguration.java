@@ -29,7 +29,9 @@ import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
+import br.gov.ba.alba.processor.NopaperCargoGetProcessor;
 import br.gov.ba.alba.processor.NopaperCargoProcessor;
+import br.gov.ba.alba.processor.NopaperGrupoGetProcessor;
 import br.gov.ba.alba.processor.NopaperGrupoProcessor;
 import br.gov.ba.alba.processor.NopaperUsuarioProcessor;
 import br.gov.ba.alba.processor.PaperlessDepartamentoProcessor;
@@ -139,11 +141,7 @@ public class BatchConfiguration {
 	    return new AtualizacaoUsuarioAlbanetProcessor(); 
 	}
 	
-	@Qualifier("nopaperUsuarioProcessor")
-	@Bean
-	public NopaperUsuarioProcessor nopaperUsuarioProcessor() {		
-	    return new NopaperUsuarioProcessor(); 
-	}
+
 	
 	@Qualifier("nopaperCargoProcessor")
 	@Bean
@@ -156,6 +154,24 @@ public class BatchConfiguration {
 	public NopaperGrupoProcessor nopaperGrupoProcessor() {	
 		return new NopaperGrupoProcessor(); 
 	}
+	
+	@Qualifier("nopaperUsuarioProcessor")
+	@Bean
+	public NopaperUsuarioProcessor nopaperUsuarioProcessor() {	
+		return new NopaperUsuarioProcessor(); 
+	}
+	
+	@Qualifier("nopaperCargoGetProcessor")
+	@Bean
+	public NopaperCargoGetProcessor nopaperCargoGetProcessor() {	
+		return new NopaperCargoGetProcessor(); 
+	}
+	@Qualifier("nopaperGrupoGetProcessor")
+	@Bean
+	public NopaperGrupoGetProcessor nopaperGrupoGetProcessor() {		
+	    return new NopaperGrupoGetProcessor(); 
+	}	
+	
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -175,22 +191,24 @@ public class BatchConfiguration {
 			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,		// Leitura: aut_lotacao;  Grava: Departamento Paperless
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)	
-			
-			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper			
-			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
-			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 			//  Grava: método post JSON	Nopaper
+
+//			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
+//			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper			
+			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 		//  Grava: método post JSON	Nopaper	
+//			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER
+//			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
 			
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
 
- //           .start(nopeperCargoStep)            
- //           .start(nopeperGrupoStep) 
-            
-            .start(nopeperUsuarioStep)
-            
-//   		  .start(nopeperUsuarioStep)  
+//            .start(nopeperCargoStep)            
+//            .start(nopeperGrupoStep) 
+              .start(nopeperUsuarioStep)            
+//            .start(nopeperCarregarTabelaUnidadeStep)
+//              .start(nopeperCarregarTabelaGrupoStep)
+
           
 //            .start(servicoRhStep) 
 //            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   

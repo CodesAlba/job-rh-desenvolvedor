@@ -5,8 +5,7 @@ import java.time.LocalDateTime;
 public class NopaperGrupoDTO {
 	
 	private String typeName;	
-	private String status;
-	
+	private String status;	
 	private String name;	
 	private String description;
 	private String acronym;

@@ -176,6 +176,7 @@ abstract class RestService<T extends Serializable> {
 			
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_JSON);
+			headers.add("Authorization", "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN");	
 //			headers.add(TokenGeneration.AUTHORIZATION, TokenGeneration.BEARER + TokenGeneration.token);	
 
 			HttpEntity entity = new HttpEntity(headers);			

@@ -1,5 +1,8 @@
 package br.gov.ba.alba.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,11 +10,11 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
-import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
@@ -27,7 +30,8 @@ public class WriteNopaperService extends RestService<NopaperCargoDTO> implements
 	private String usuario;
 	private String senha;	
 	private String url;		
-	private String metodo;		
+	private String metodo;	
+	private int pagina;	
 	
 
 	@Override
@@ -60,31 +64,51 @@ public class WriteNopaperService extends RestService<NopaperCargoDTO> implements
 	
 
 	@Qualifier( value = "restTemplate")
-    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {
-
-		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
-		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());
-		
-//		NopaperUsuarioDTO usuarioNopeperDTO = postForEntity(getUrl() , autenticacaoForm, NopaperUsuarioDTO.class);	
-	}
-	
-	
-
-	
+    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
+		postForEntity("users/import", nopaperUsuarioDTO, NopaperUsuarioDTO.class);	
+	}		
 	
 	@Qualifier( value = "restTemplate")
-    public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {		
-		NopaperResquest nopaperRequest = new NopaperResquest();
-		nopaperRequest = nopaperParserService.nopaperParserCargo(nopaperCargoDTO);		
-		
-		postForEntity("/positions/import", nopaperRequest, NopaperCargoDTO.class);
-	}
-	
+    public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {	
+		postForEntity("/positions/import", nopaperCargoDTO, NopaperCargoDTO.class);
+	}	
 
 	@Qualifier( value = "restTemplate")
     public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
 		postForEntity("/groups/import", nopaperGrupoDTO, NopaperGrupoDTO.class);
+	}	
+	
+	@Qualifier( value = "restTemplate")
+    public List<Items> getCargoNopaper() {		
+		NopaperResquest nopaperRequest = new NopaperResquest();				
+		nopaperRequest =  getForEntity("/positions", null, NopaperResquest.class);			
+		return nopaperRequest.getValue().getItems();
+	}
+	
+	@Qualifier( value = "restTemplate")
+    public List<Items> getGrupoNopaper(int totalPaginas) {	
+		
+		NopaperResquest nopaperRequest = new NopaperResquest();	
+		
+		List<Items> listaCompletaItems = new ArrayList<Items>();
+		
+		while (pagina <= totalPaginas )	{
+			List<Items> listaItems = new ArrayList<Items>();
+			nopaperRequest =  getForEntity("/groups?Page="+pagina, null, NopaperResquest.class);	
+			listaItems = nopaperRequest.getValue().getItems();
+			listaCompletaItems.addAll(listaItems);
+			pagina++;
+		}	
+		return listaCompletaItems;
+	}
+	
+	@Qualifier( value = "restTemplate")
+	public int calcularTotalPaginas() {
+		NopaperResquest nopaperRequest = new NopaperResquest();				
+		nopaperRequest =  getForEntity("/groups", null, NopaperResquest.class);			
+		int totalPaginas = (nopaperRequest.getValue().getTotalItems() / 50) + 1;
+		this.pagina = 1;		
+		return totalPaginas;
 	}
 	
 
@@ -134,6 +158,14 @@ public class WriteNopaperService extends RestService<NopaperCargoDTO> implements
 
 	public void setMetodo(String metodo) {
 		this.metodo = metodo;
+	}
+
+	public int getPagina() {
+		return pagina;
+	}
+
+	public void setPagina(int pagina) {
+		this.pagina = pagina;
 	}
 
 }
