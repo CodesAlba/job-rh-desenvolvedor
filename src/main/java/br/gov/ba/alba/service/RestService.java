@@ -53,8 +53,8 @@ abstract class RestService<T extends Serializable> {
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
 //	@Value("${app.restservice.base}")
-	@Value("${app.restservice.nopaper}")
-	private String BASE;
+//	@Value("${app.restservice.nopaper}")
+//	private String BASE;
 
 	private final Class<T> entity;
 
@@ -186,8 +186,7 @@ abstract class RestService<T extends Serializable> {
 			}
 						
 
-			return restTemplate.exchange(
-					BASE.concat(url), HttpMethod.GET, entity, String.class);			
+			return restTemplate.exchange(url, HttpMethod.GET, entity, String.class);			
 			
 //			return this.restTemplate.getForEntity(BASE.concat(url), String.class);
 		} catch (HttpClientErrorException e) {
@@ -247,8 +246,7 @@ abstract class RestService<T extends Serializable> {
 //			ResponseEntity<String> response = this.restTemplate.exchange(BASE.concat(url), HttpMethod.PUT, request, String.class, param);			
 			
 			
-			 String response = restTemplate.exchange(
-					 BASE.concat(url), HttpMethod.PUT, request, String.class).getBody();
+			 String response = restTemplate.exchange(url, HttpMethod.PUT, request, String.class).getBody();
 			 
 			 System.out.println(response);
 			
@@ -266,7 +264,7 @@ abstract class RestService<T extends Serializable> {
 			headers.add("Authorization", "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN");			
 			
 			HttpEntity<R> request = new HttpEntity<>(body, headers);
-			return this.restTemplate.postForEntity(BASE.concat(url), request, String.class);
+			return this.restTemplate.postForEntity(url, request, String.class);
 //		} catch (HttpClientErrorException e) {
 //			requestErrorHandle(e, url);
 //		}

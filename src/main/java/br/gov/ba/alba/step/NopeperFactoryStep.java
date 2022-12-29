@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.item.ItemProcessor;
@@ -34,7 +35,7 @@ public class NopeperFactoryStep {
     StepBuilderFactory stepBuilderFactory; 
     
 	/**
-	 * Carga única: carregar a tabela UNIDADE_NOPAPER
+	 * Insert tabela UNIDADE_NOPAPER
 	 */
     @Bean
 	public Step nopeperCarregarTabelaUnidadeStep(
@@ -58,7 +59,7 @@ public class NopeperFactoryStep {
     }
     
 	/**
-	 * Carga única: carregar a tabela GRUPO_NOPAPER
+	 * Insert a tabela GRUPO_NOPAPER
 	 */
     @Bean
 	public Step nopeperCarregarTabelaGrupoStep(
@@ -72,18 +73,19 @@ public class NopeperFactoryStep {
                 .processor(nopaperGrupoGetProcessor)
                 .writer(grupoNopaperItemWriter)
                 .faultTolerant()
-                .skipLimit(5000)
+                .skipLimit(10000)
                 .skip(HttpClientErrorException.class) 
                 .skip(SQLException.class)
+                .skip(ConstraintViolationException.class)
 				.skip(DeadlockLoserDataAccessException.class)
-				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(SQLIntegrityConstraintViolationException.class)
 				.skip(DataIntegrityViolationException.class)
                 .build();
     }
 
    
 	/**
-	 * Primeira carga: Cargo
+	 * Primeira carga: POST Cargo
 	 */
     @Bean
 	public Step nopeperCargoStep(
@@ -103,7 +105,7 @@ public class NopeperFactoryStep {
     }
     
 	/**
-	 * Primeira carga: Grupo (departamento)
+	 * Primeira carga: POST Grupo NOPAPER
 	 */
     @Bean
 	public Step nopeperGrupoStep(
@@ -123,21 +125,21 @@ public class NopeperFactoryStep {
     }    
     
 	/**
-	 * Primeira carga: Usuario
+	 * Primeira carga: POST Usuario
 	 */
     @Bean
 	public Step nopeperUsuarioStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
 			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
 			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperUsuarioStep")
             	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
-                .reader(sincronizacaoItemReader)
+                .reader(usuariosRhItemReader)
                 .processor(nopaperUsuarioProcessor)
                 .writer(nopaperUsuarioItemWriter)
                 .faultTolerant()
-                .skipLimit(5000)
+                .skipLimit(10000)
                 .skip(HttpClientErrorException.class) 
                 .build();
     } 

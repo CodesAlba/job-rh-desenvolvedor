@@ -13,7 +13,7 @@ import br.gov.ba.alba.dto.NopaperCargoDTO;
 public class ItemWriterCargoNopaperService implements ItemWriter<NopaperCargoDTO> {
 	
 	@Autowired
-	private WriteNopaperService writeNopaperService;
+	private NopaperRestService writeNopaperService;
 	
 	@Override
 	public void write(List<? extends NopaperCargoDTO> items) throws Exception {	

@@ -12,7 +12,7 @@ import br.gov.ba.alba.dto.NopaperGrupoDTO;
 public class ItemWriterGrupoNopaperService implements ItemWriter<NopaperGrupoDTO> {
 
 	@Autowired
-	private WriteNopaperService writeNopaperService;
+	private NopaperRestService writeNopaperService;
 	
 	
 	

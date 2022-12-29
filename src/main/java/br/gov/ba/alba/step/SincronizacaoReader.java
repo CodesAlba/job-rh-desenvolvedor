@@ -80,7 +80,7 @@ public class SincronizacaoReader {
     	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
     	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
 	    	  	+ "  srh_lotacao_id,srh_refeitorio,srh_status												      \r\n"
-	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH] "  );	 
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH_NOPAPER] "  );	 
         return cursorItemReader;
     } 
 	
@@ -99,20 +99,7 @@ public class SincronizacaoReader {
         return cursorItemReader;
     }
 	
-//	@Qualifier("tipoCargoDTOItemReader")
-//    @Bean(destroyMethod="")
-//    @StepScope
-//	public ListItemReader<NopaperTipoCargoDTO> simpleReaderTipoCargo()  {
-//		List<NopaperTipoCargoDTO> listaTipoCargoDTO = new  ArrayList<NopaperTipoCargoDTO>();		
-//		listaTipoCargoDTO.get(0).setExternalId(ID_TIPO_CARGO_SERVIDOR);
-//		listaTipoCargoDTO.get(0).setName(DESCRICAO_TIPO_CARGO_SERVIDOR);
-//		listaTipoCargoDTO.get(0).setDescription(DESCRICAO_TIPO_CARGO_SERVIDOR);		
-//		listaTipoCargoDTO.get(1).setExternalId(ID_TIPO_CARGO_DEPUTADO);
-//		listaTipoCargoDTO.get(1).setName(DESCRICAO_TIPO_CARGO_DEPUTADO);
-//		listaTipoCargoDTO.get(1).setDescription(DESCRICAO_TIPO_CARGO_DEPUTADO);
-//		
-//		return new ListItemReader<>(listaTipoCargoDTO);
-//	}
+
 	
 	@Qualifier("unidadeItemReader")
     @Bean(destroyMethod="")

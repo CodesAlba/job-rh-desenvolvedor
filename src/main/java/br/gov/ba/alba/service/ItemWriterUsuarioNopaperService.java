@@ -14,7 +14,7 @@ import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 public class ItemWriterUsuarioNopaperService implements ItemWriter<NopaperUsuarioDTO> {
 	
 	@Autowired
-	WriteNopaperService writeUsuarioNopaperService;
+	NopaperRestService writeUsuarioNopaperService;
 	
 	@Override
 	public void write(List<? extends NopaperUsuarioDTO> items) throws Exception {	

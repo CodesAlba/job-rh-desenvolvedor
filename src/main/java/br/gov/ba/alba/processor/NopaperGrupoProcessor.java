@@ -11,24 +11,29 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 	private static final String TEMPORARY =  "Permanent";	
 	private static final String STATUS_ENABLED =  "Enabled";	
 	private static final String TYPE_NAME_EXTERNO =  "Externo";
+	private static final String ATIVO =  "S";
+	
 	
 	@Override
 	public NopaperGrupoDTO process(Lotacao lotacao) throws Exception {
 
 		NopaperGrupoDTO nopaperGrupoDTO = new NopaperGrupoDTO();
-		
-		if   ( lotacao.getNome() != null  &&  (!lotacao.getNome().isEmpty()) )  {
+
+		if   ( (lotacao.getAtivo() != null)   &&  (lotacao.getAtivo().equals(ATIVO) ) )  {
+			if   ( lotacao.getNome() != null  &&  (!lotacao.getNome().isEmpty()) &&  (lotacao.getAtivo().equals(ATIVO) ) )  {
 			
-			nopaperGrupoDTO.setExternalId(lotacao.getCodigo());
-			nopaperGrupoDTO.setName(lotacao.getNome());	
-			nopaperGrupoDTO.setDescription(lotacao.getNome());	
-			nopaperGrupoDTO.setAcronym(lotacao.getSigla());	
-			nopaperGrupoDTO.setTypeName(TYPE_NAME_EXTERNO);
-			nopaperGrupoDTO.setStatus(STATUS_ENABLED);
-			nopaperGrupoDTO.setTemporality(TEMPORARY);
-			nopaperGrupoDTO.setTypeId(TYPE_ID);	
-			
-			System.out.println("===GRUPO==>"+nopaperGrupoDTO.getExternalId()+" = "+ nopaperGrupoDTO.getName()+ " = "+ nopaperGrupoDTO.getDescription());
+				nopaperGrupoDTO.setExternalId(lotacao.getCodigo());
+				nopaperGrupoDTO.setName(lotacao.getNome());
+				nopaperGrupoDTO.setDescription(lotacao.getNome());
+				nopaperGrupoDTO.setAcronym(lotacao.getSigla());
+				nopaperGrupoDTO.setTypeName(TYPE_NAME_EXTERNO);
+				nopaperGrupoDTO.setStatus(STATUS_ENABLED);
+				nopaperGrupoDTO.setTemporality(TEMPORARY);
+				nopaperGrupoDTO.setTypeId(TYPE_ID);
+
+				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getExternalId() + " = "
+						+ nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
+			}
 		}
 		
 		return nopaperGrupoDTO;

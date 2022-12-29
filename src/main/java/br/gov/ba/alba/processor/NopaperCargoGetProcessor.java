@@ -9,12 +9,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.dto.Items;
-import br.gov.ba.alba.service.WriteNopaperService;
+import br.gov.ba.alba.service.NopaperRestService;
 
 public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, List<UnidadeNopaper>> {
 	
 	@Autowired
-	private WriteNopaperService writeNopaperService;
+	private NopaperRestService writeNopaperService;
 	
 	@Override
 	public List<UnidadeNopaper> process(UnidadeUsuario item) throws Exception {
