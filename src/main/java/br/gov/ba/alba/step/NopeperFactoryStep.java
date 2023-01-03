@@ -129,13 +129,13 @@ public class NopeperFactoryStep {
 	 */
     @Bean
 	public Step nopeperUsuarioStep(
-			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
+			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("nopaperUsuarioProcessor") ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> nopaperUsuarioProcessor,
 			@Qualifier("nopaperUsuarioItemWriter") ItemWriter<NopaperUsuarioDTO>  nopaperUsuarioItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperUsuarioStep")
             	.<ServidorSincronizacaoRh, NopaperUsuarioDTO>chunk(1)
-                .reader(usuariosRhItemReader)
+                .reader(sincronizacaoItemReader)
                 .processor(nopaperUsuarioProcessor)
                 .writer(nopaperUsuarioItemWriter)
                 .faultTolerant()

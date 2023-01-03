@@ -12,6 +12,7 @@ import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.dto.PrimaryUserGroup;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.GrupoNopaperRepository;
 import br.gov.ba.alba.repository.UnidadeNopaperRepository;
@@ -65,8 +66,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 		
 		if (usuario.isPresent()) {
-			if (usuario.get().getAtivo() != null) {
-				if (usuario.get().getAtivo().equals("A")) {
 					nopaperUsuarioDTO.setExternalId(usuario.get().getCodigo().toString());
 					nopaperUsuarioDTO.setUserName(userAlbanet.getCodigo().toString());
 					nopaperUsuarioDTO.setDocument(userAlbanet.getCpf());
@@ -76,40 +75,42 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 					nopaperUsuarioDTO.setPassword(PASSWORD);
 					nopaperUsuarioDTO.setUserAccountTypeId(USER_ACCOUNT_TYPE_ID);
 					nopaperUsuarioDTO.setUserAccountTypeName(SERVIDOR);
+					nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
 					nopaperUsuarioDTO.setPreRegistration(false);
 					nopaperUsuarioDTO.setIntegrateLinksManually(true);
+					
+					PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
+					nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
+					nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
 
-					if (userAlbanet.getStatus().equals("A")) {
-						nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
-					} else {
-						nopaperUsuarioDTO.setStatus(STATUS_DISABLED);
-					}
-
-					nopaperUsuarioDTO.setPrimary(true);
-					nopaperUsuarioDTO.setResponsibleGroup(false);
-					nopaperUsuarioDTO.setMainResponsibleGroup(false);
-
-					UnidadeNopaper unidade = unidadeNopaperRepository
-							.findByExternalId(userAlbanet.getCodigoUnidade().toString());
-					if (unidade == null) {
-						unidade = new UnidadeNopaper();
-						unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");
-					}
-					nopaperUsuarioDTO.setPositionId(unidade.getIdNopaper());
-
-					GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
-					nopaperUsuarioDTO.setGroupId(grupo.getIdNopaper());
-
-					System.out.println("====EXTERNAL_ID====>" + nopaperUsuarioDTO.getExternalId() + " USER_NAME  "
-							+ nopaperUsuarioDTO.getUserName() + " LOTACAO = " + userAlbanet.getLotacao().getCodigo());
-				}
-			}
+					System.out.println("====EXTERNAL_ID====>" + nopaperUsuarioDTO.getExternalId() + " USER_NAME  " + nopaperUsuarioDTO.getUserName() + " LOTACAO = " + userAlbanet.getLotacao().getCodigo());
 		}
 		
 		return nopaperUsuarioDTO;
 	}
 	
 	
+	public PrimaryUserGroup  setarnopaperPrimaryUserGroupDTO(UsuarioAlbanet userAlbanet) {
+		PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
+		
+		nopaperPrimaryUserGroupDTO.setIsPrimary(true);
+		nopaperPrimaryUserGroupDTO.setResponsibleGroup(false);
+		nopaperPrimaryUserGroupDTO.setMainResponsibleGroup(false);
+		
+		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
+		if (unidade == null) {
+			unidade = new UnidadeNopaper();
+			unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");
+		}
+		nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());
+		
+		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
+		nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
+		nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());
+		nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);
+		
+		return nopaperPrimaryUserGroupDTO;
+	}
 
 
 }

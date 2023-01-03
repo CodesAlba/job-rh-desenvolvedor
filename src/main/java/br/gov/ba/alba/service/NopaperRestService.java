@@ -10,6 +10,11 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper; 
+import com.fasterxml.jackson.databind.ObjectWriter; 
+
+
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
@@ -59,6 +64,17 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 
 	@Qualifier( value = "restTemplate")
     public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
+		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+			String json = ow.writeValueAsString(nopaperUsuarioDTO);
+			
+			System.out.println(json);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}		
+		
 		postForEntity(BASE+"/users/import", nopaperUsuarioDTO, NopaperUsuarioDTO.class);	
 	}		
 	
