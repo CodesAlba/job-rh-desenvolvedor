@@ -49,6 +49,8 @@ abstract class RestService<T extends Serializable> {
 	private static final String DATA = "yyyy-MM-dd";
 
 	private static final String DATAHORA = "yyyy-MM-dd HH:mm:ss";
+	
+	private static final String AUTHORIZATION = "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN";
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -176,7 +178,7 @@ abstract class RestService<T extends Serializable> {
 			
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_JSON);
-			headers.add("Authorization", "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN");	
+			headers.add("Authorization", AUTHORIZATION);	
 //			headers.add(TokenGeneration.AUTHORIZATION, TokenGeneration.BEARER + TokenGeneration.token);	
 
 			HttpEntity entity = new HttpEntity(headers);			
@@ -261,7 +263,7 @@ abstract class RestService<T extends Serializable> {
 //		try {
 			HttpHeaders headers = new HttpHeaders();
 			headers.setContentType(MediaType.APPLICATION_JSON);
-			headers.add("Authorization", "BASIC integrador-alba:sFLKAVFojtLITFB7gtodc8tWOGnmb6pN");			
+			headers.add("Authorization", AUTHORIZATION);			
 			
 			HttpEntity<R> request = new HttpEntity<>(body, headers);
 			return this.restTemplate.postForEntity(url, request, String.class);

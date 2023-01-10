@@ -24,8 +24,8 @@ public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 		
 		if (item.getCodigo().contentEquals("1")) {
 	
-			List<Items>  cargo = writeNopaperService.getCargoNopaper();	
-			for (Items items : cargo) {		
+			List<Items>  cargos = writeNopaperService.getCargoNopaper();	
+			for (Items items : cargos) {		
 				if (items.getExternalId() != null) {	
 					
 					if (!items.getName().contentEquals("teste description")  && !items.getName().contentEquals("teste reda")) {

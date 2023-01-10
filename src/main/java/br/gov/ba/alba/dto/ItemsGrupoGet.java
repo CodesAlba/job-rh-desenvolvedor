@@ -1,12 +1,12 @@
 package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
-public class Items2 implements Serializable{
+public class ItemsGrupoGet implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
-
+	
+	private String id;	
 	private String externalId;	
 	private String name;
 	private String description;
@@ -71,6 +71,14 @@ public class Items2 implements Serializable{
 	public void setStatus(String status) {
 		this.status = status;
 	}
+	public String getId() {
+		return id;
+	}
+	public void setId(String id) {
+		this.id = id;
+	}
+	
+	
 	
 
 	

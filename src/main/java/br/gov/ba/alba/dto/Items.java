@@ -1,24 +1,24 @@
 package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
 public class Items implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
+	
+	private String id;	
+	private String externalId;	
+	private String name;
+	private String description;
+	private String typeId;
+	private String typeName;
 
-	  private String id; 	
-	  private String name; 	
-	  private String description;
-	  private String typeId;	  
-	  private String externalId;		  
-	  private String typeName;
-	  
-	public String getId() {
-		return id;
+	
+	public String getExternalId() {
+		return externalId;
 	}
-	public void setId(String id) {
-		this.id = id;
+	public void setExternalId(String externalId) {
+		this.externalId = externalId;
 	}
 	public String getName() {
 		return name;
@@ -38,17 +38,24 @@ public class Items implements Serializable{
 	public void setTypeId(String typeId) {
 		this.typeId = typeId;
 	}
-	public String getExternalId() {
-		return externalId;
-	}
-	public void setExternalId(String externalId) {
-		this.externalId = externalId;
-	}
 	public String getTypeName() {
 		return typeName;
 	}
 	public void setTypeName(String typeName) {
 		this.typeName = typeName;
-	}	
+	}
+	public String getId() {
+		return id;
+	}
+	public void setId(String id) {
+		this.id = id;
+	}
+	
+	
+	
+
+	
+	
+	
 
 }

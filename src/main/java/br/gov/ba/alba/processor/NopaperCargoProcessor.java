@@ -9,8 +9,8 @@ import br.gov.ba.alba.dto.NopaperCargoDTO;
 
 public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, NopaperCargoDTO> {
 	
-	private static final String ID_TIPO_CARGO_DEPUTADO =  "cbeb3955-e309-49c9-b771-21053d5c97b7";
-	private static final String ID_TIPO_CARGO_SERVIDOR =  "f00cc563-3355-48da-b842-e3fb214be24e";
+	private static final String ID_TIPO_CARGO_DEPUTADO =  "728b7c61-6829-4339-8043-07cc7d3acd3c";
+	private static final String ID_TIPO_CARGO_SERVIDOR =  "e72b98d5-f748-42fd-abd6-6f93fd9433cd";
 	private static final String UNIDADE_DEPUTADO  =  "1";	
 	private Integer order = 0;
 	
@@ -35,6 +35,8 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 		order = 999;
 		nopaperCargoDTO.setOrder(order);			
 		nopaperCargoDTO.setTypeName("");
+		
+		System.out.println("POSITIONS = "+nopaperCargoDTO.getExternalId()+ " unidade = "+ nopaperCargoDTO.getName() + " = " + nopaperCargoDTO.getTypeId());
 		
 		return nopaperCargoDTO;
 	}

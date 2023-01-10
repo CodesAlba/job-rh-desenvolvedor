@@ -38,9 +38,9 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String STATUS_ENABLED =  "Enabled";	
 	private static final String STATUS_DISABLED =  "Disabled";
 	private static final String SERVIDOR =  "Servidor";
-	private static final String PASSWORD =  "teste123";
-	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
-	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058";	
+	private static final String PASSWORD =  "alba123";
+	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
+	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";	
 	
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
@@ -50,7 +50,8 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
 		
 		if ( (userAlbanet != null)  && 
-		        (userAlbanet.getLotacao().getCodigo() != null )  &&  (!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  	
+		        (userAlbanet.getLotacao().getCodigo() != null )  &&  
+		        	(!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  	
 		        		userAlbanet.getCodigoUnidade() != null    ) {
 					nopaperUsuarioDTO = setarDadosDoUsuario(userAlbanet, servidorSincronizacaoRh);
 		}
@@ -82,7 +83,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 					PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
 					nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
 					nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
-
 					System.out.println("====EXTERNAL_ID====>" + nopaperUsuarioDTO.getExternalId() + " USER_NAME  " + nopaperUsuarioDTO.getUserName() + " LOTACAO = " + userAlbanet.getLotacao().getCodigo());
 		}
 		
@@ -100,7 +100,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
 		if (unidade == null) {
 			unidade = new UnidadeNopaper();
-			unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");
+			unidade.setIdNopaper("e72b98d5-f748-42fd-abd6-6f93fd9433cd");
 		}
 		nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());
 		

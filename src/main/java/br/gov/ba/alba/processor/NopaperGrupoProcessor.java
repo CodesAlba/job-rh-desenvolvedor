@@ -7,7 +7,7 @@ import br.gov.ba.alba.dto.NopaperGrupoDTO;
 
 public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrupoDTO> {
 	
-	private static final String TYPE_ID =  "8be89c72-9961-425e-98f4-7b3590d3e92a";
+	private static final String TYPE_ID =  "24202b2e-d4cd-4b56-a7d2-4882bbbd2a83";
 	private static final String TEMPORARY =  "Permanent";	
 	private static final String STATUS_ENABLED =  "Enabled";	
 	private static final String TYPE_NAME_EXTERNO =  "Externo";
@@ -19,9 +19,7 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 
 		NopaperGrupoDTO nopaperGrupoDTO = new NopaperGrupoDTO();
 
-		if   ( (lotacao.getAtivo() != null)   &&  (lotacao.getAtivo().equals(ATIVO) ) )  {
-			if   ( lotacao.getNome() != null  &&  (!lotacao.getNome().isEmpty()) &&  (lotacao.getAtivo().equals(ATIVO) ) )  {
-			
+		if   ( lotacao.getAtivo() != null  &&  (lotacao.getAtivo().equals(ATIVO) ) )  {		
 				nopaperGrupoDTO.setExternalId(lotacao.getCodigo());
 				nopaperGrupoDTO.setName(lotacao.getNome());
 				nopaperGrupoDTO.setDescription(lotacao.getNome());
@@ -30,10 +28,7 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 				nopaperGrupoDTO.setStatus(STATUS_ENABLED);
 				nopaperGrupoDTO.setTemporality(TEMPORARY);
 				nopaperGrupoDTO.setTypeId(TYPE_ID);
-
-				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getExternalId() + " = "
-						+ nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
-			}
+				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getExternalId() + " = " + nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
 		}
 		
 		return nopaperGrupoDTO;

@@ -19,7 +19,7 @@ public class ItemWriterCargoNopaperService implements ItemWriter<NopaperCargoDTO
 	public void write(List<? extends NopaperCargoDTO> items) throws Exception {	
 		
 		for (NopaperCargoDTO nopaperCargoDTO : items) {		
-//			writeNopaperService.postCargoNopaper(nopaperCargoDTO);	
+			writeNopaperService.postCargoNopaper(nopaperCargoDTO);	
 		}		
 	 }
 

@@ -20,7 +20,7 @@ public class ItemWriterGrupoNopaperService implements ItemWriter<NopaperGrupoDTO
 	public void write(List<? extends NopaperGrupoDTO> items) throws Exception {	
 		
 		for (NopaperGrupoDTO nopaperGrupoDTO : items) {				
-			if (nopaperGrupoDTO != null) {
+			if (nopaperGrupoDTO.getExternalId() != null) {
 				writeNopaperService.postGrupoNopaper(nopaperGrupoDTO);
 			}
 		}		

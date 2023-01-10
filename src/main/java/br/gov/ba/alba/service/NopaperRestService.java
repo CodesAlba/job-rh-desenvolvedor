@@ -11,14 +11,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper; 
-import com.fasterxml.jackson.databind.ObjectWriter; 
-
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectWriter;
 
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
+import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
@@ -26,7 +26,7 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 @Service
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
-	static final String BASE  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";	
+	static final String BASE  = "https://service-nopaper-alba-prod.azurewebsites.net/public/v1";
 	
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
@@ -35,7 +35,10 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	private String senha;	
 	private String url;		
 	private String metodo;	
-	private int pagina;	
+	private int pagina;	 
+	
+	@Autowired
+	private NopaperParserService nopaperParserService;
 	
 
 	@Override
@@ -71,7 +74,6 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 			
 			System.out.println(json);
 		} catch (JsonProcessingException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}		
 		
@@ -80,11 +82,33 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	@Qualifier( value = "restTemplate")
     public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {	
-		postForEntity(BASE+"/positions/import", nopaperCargoDTO, NopaperCargoDTO.class);
+		
+		NopaperResquestPost nopaperResquestPost = nopaperParserService.nopaperParserCargo(nopaperCargoDTO);		
+		
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//			String json = ow.writeValueAsString(nopaperResquestPost);
+//			
+//			System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//			e.printStackTrace();
+//		}	
+				
+		postForEntity(BASE+"/positions/import", nopaperResquestPost, NopaperResquestPost.class);
 	}	
 
 	@Qualifier( value = "restTemplate")
     public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
+		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+			String json = ow.writeValueAsString(nopaperGrupoDTO);
+			
+			System.out.println(json);
+		} catch (JsonProcessingException e) {
+			e.printStackTrace();
+		}
+		
 		postForEntity(BASE+"/groups/import", nopaperGrupoDTO, NopaperGrupoDTO.class);
 	}	
 	

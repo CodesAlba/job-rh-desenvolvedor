@@ -205,12 +205,13 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
 
+            .start(nopeperUsuarioStep)   
             
 //          .start(nopeperCargoStep)     
 //      	  	  .next(nopeperGrupoStep) 
 //          	  .next(nopeperCarregarTabelaUnidadeStep) 
 //              .next(nopeperCarregarTabelaGrupoStep)
-              .start(nopeperUsuarioStep)  
+//              .next(nopeperUsuarioStep)  
           
 //            .start(servicoRhStep) 
 //            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
