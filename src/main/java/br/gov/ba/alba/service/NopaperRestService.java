@@ -69,15 +69,16 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
     public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
 		
 		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-			String json = ow.writeValueAsString(nopaperUsuarioDTO);
-			
-			System.out.println(json);
-		} catch (JsonProcessingException e) {
-			e.printStackTrace();
-		}		
-		
-		postForEntity(BASE+"/users/import", nopaperUsuarioDTO, NopaperUsuarioDTO.class);	
+//		try {
+//			String json = ow.writeValueAsString(nopaperUsuarioDTO);
+//			
+//			System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//			e.printStackTrace();
+//		}		
+		if (nopaperUsuarioDTO.getExternalId() != null) {
+			postForEntity(BASE+"/users/import", nopaperUsuarioDTO, NopaperUsuarioDTO.class);				
+		}
 	}		
 	
 	@Qualifier( value = "restTemplate")
@@ -100,14 +101,14 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	@Qualifier( value = "restTemplate")
     public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
 		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-			String json = ow.writeValueAsString(nopaperGrupoDTO);
-			
-			System.out.println(json);
-		} catch (JsonProcessingException e) {
-			e.printStackTrace();
-		}
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//			String json = ow.writeValueAsString(nopaperGrupoDTO);
+//			
+//			System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//			e.printStackTrace();
+//		}
 		
 		postForEntity(BASE+"/groups/import", nopaperGrupoDTO, NopaperGrupoDTO.class);
 	}	

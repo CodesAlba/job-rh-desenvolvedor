@@ -20,7 +20,9 @@ public class ItemWriterUsuarioNopaperService implements ItemWriter<NopaperUsuari
 	public void write(List<? extends NopaperUsuarioDTO> items) throws Exception {	
 		
 		for (NopaperUsuarioDTO nopaperUsuarioDTO : items) {
-			writeUsuarioNopaperService.writeUsuarioNopaper(nopaperUsuarioDTO);	
+			if (nopaperUsuarioDTO != null) {
+				writeUsuarioNopaperService.writeUsuarioNopaper(nopaperUsuarioDTO);
+			}	
 		}		
 	 }
 

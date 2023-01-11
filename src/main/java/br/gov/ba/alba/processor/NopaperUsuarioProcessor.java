@@ -83,7 +83,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 					PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
 					nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
 					nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
-					System.out.println("====EXTERNAL_ID====>" + nopaperUsuarioDTO.getExternalId() + " USER_NAME  " + nopaperUsuarioDTO.getUserName() + " LOTACAO = " + userAlbanet.getLotacao().getCodigo());
 		}
 		
 		return nopaperUsuarioDTO;
@@ -105,9 +104,13 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());
 		
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
-		nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
-		nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());
-		nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);
+		if (grupo == null) {
+			System.out.println(" usuario sem setor "+userAlbanet.getLotacao().getCodigo()+ " usu " + userAlbanet.getCodigo());
+		} else {
+			nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
+			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());
+			nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);			
+		}
 		
 		return nopaperPrimaryUserGroupDTO;
 	}
