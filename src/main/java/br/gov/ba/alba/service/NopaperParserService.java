@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperResquestPost;
+import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
+import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
 
 @Service
 public class NopaperParserService {	
@@ -33,6 +36,64 @@ public class NopaperParserService {
 		return nopaperRequest;		
 	}	
 	
+	public NopaperUsuarioUpdateDTO  parserUsuarioUpdate(NopaperUsuarioDTO nopaperUsuarioDTO) {
+		
+		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO = new NopaperUsuarioUpdateDTO();
+		
+		if (nopaperUsuarioDTO.getId() != null) {
+			nopaperUsuarioUpdateDTO.setId(nopaperUsuarioDTO.getId());
+			nopaperUsuarioUpdateDTO.setName(nopaperUsuarioDTO.getName());
+			nopaperUsuarioUpdateDTO.setRegistration(nopaperUsuarioDTO.getRegistration());
+			nopaperUsuarioUpdateDTO.setEmail(nopaperUsuarioDTO.getEmail());
+			nopaperUsuarioUpdateDTO.setInstitutionalEmail(nopaperUsuarioDTO.getInstitutionalEmail());
+			nopaperUsuarioUpdateDTO.setExternalId(nopaperUsuarioDTO.getExternalId());
+			nopaperUsuarioUpdateDTO.setDocument(nopaperUsuarioDTO.getDocument());
+			nopaperUsuarioUpdateDTO.setIdCard(nopaperUsuarioDTO.getIdCard());
+			nopaperUsuarioUpdateDTO.setStatus(nopaperUsuarioDTO.getStatus());
+			nopaperUsuarioUpdateDTO.setUserName(nopaperUsuarioDTO.getUserName());
+			nopaperUsuarioUpdateDTO.setUserStatusId(nopaperUsuarioDTO.getUserStatusId());
+			nopaperUsuarioUpdateDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
+			nopaperUsuarioUpdateDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
+			nopaperUsuarioUpdateDTO.setPrimaryUserGroupId(nopaperUsuarioDTO.getPrimaryUserGroupId());
+			nopaperUsuarioUpdateDTO.setLegalType(nopaperUsuarioDTO.getLegalType());
+			nopaperUsuarioUpdateDTO.setPhoneNumber(nopaperUsuarioDTO.getPhoneNumber());
+			nopaperUsuarioUpdateDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
+			nopaperUsuarioUpdateDTO.setDate(nopaperUsuarioDTO.getDate());
+			nopaperUsuarioUpdateDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
+		}			
+		return nopaperUsuarioUpdateDTO;
+	}
+	
+	
+	public NopaperUsuarioInsertDTO parserUsuarioInsert(NopaperUsuarioDTO nopaperUsuarioDTO) {
+		
+		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = new NopaperUsuarioInsertDTO();
+		
+		if (nopaperUsuarioDTO.getId() == null) {
+			nopaperUsuarioInsertDTO.setName(nopaperUsuarioDTO.getName());
+			nopaperUsuarioInsertDTO.setRegistration(nopaperUsuarioDTO.getRegistration());
+			nopaperUsuarioInsertDTO.setPassword(nopaperUsuarioDTO.getPassword());
+			nopaperUsuarioInsertDTO.setEmail(nopaperUsuarioDTO.getEmail());
+			nopaperUsuarioInsertDTO.setInstitutionalEmail(nopaperUsuarioDTO.getInstitutionalEmail());
+			nopaperUsuarioInsertDTO.setExternalId(nopaperUsuarioDTO.getExternalId());
+			nopaperUsuarioInsertDTO.setDocument(nopaperUsuarioDTO.getDocument());
+			nopaperUsuarioInsertDTO.setIdCard(nopaperUsuarioDTO.getIdCard());
+			nopaperUsuarioInsertDTO.setStatus(nopaperUsuarioDTO.getStatus());
+			nopaperUsuarioInsertDTO.setUserName(nopaperUsuarioDTO.getUserName());
+			nopaperUsuarioInsertDTO.setUserStatusId(nopaperUsuarioDTO.getUserStatusId());
+			nopaperUsuarioInsertDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
+			nopaperUsuarioInsertDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
+			nopaperUsuarioInsertDTO.setPrimaryUserGroupId(nopaperUsuarioDTO.getPrimaryUserGroupId());
+			nopaperUsuarioInsertDTO.setLegalType(nopaperUsuarioDTO.getLegalType());
+			nopaperUsuarioInsertDTO.setPhoneNumber(nopaperUsuarioDTO.getPhoneNumber());
+			nopaperUsuarioInsertDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
+			nopaperUsuarioInsertDTO.setDate(nopaperUsuarioDTO.getDate());
+			nopaperUsuarioInsertDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
+		}
+		
+		return nopaperUsuarioInsertDTO;
+		
+	}
 	
 
 }

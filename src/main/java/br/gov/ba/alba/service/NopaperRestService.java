@@ -20,13 +20,15 @@ import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
 import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
+import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
+import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
 @Service
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
-	static final String BASE  = "https://service-nopaper-alba-prod.azurewebsites.net/public/v1";
+	static final String BASE  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";
 	
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
@@ -68,16 +70,35 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	@Qualifier( value = "restTemplate")
     public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
 		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-//		try {
-//			String json = ow.writeValueAsString(nopaperUsuarioDTO);
-//			
-//			System.out.println(json);
-//		} catch (JsonProcessingException e) {
-//			e.printStackTrace();
-//		}		
-		if (nopaperUsuarioDTO.getExternalId() != null) {
-			postForEntity(BASE+"/users/import", nopaperUsuarioDTO, NopaperUsuarioDTO.class);				
+		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);
+		if (nopaperUsuarioDTO.getId() != null) {
+			System.out.println("===UPDATE=================>" + nopaperUsuarioUpdateDTO.getName());
+			ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+			try {
+				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
+
+				System.out.println(json);
+			} catch (JsonProcessingException e) {
+				e.printStackTrace();
+			}
+			if (nopaperUsuarioDTO.getExternalId() != null) {
+				postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
+			}
+		} else {
+				NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
+				if (nopaperUsuarioDTO.getId() == null) {
+					System.out.println("===insert=================>" + nopaperUsuarioInsertDTO.getName());
+					ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+					try {
+						String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
+						System.out.println(json);
+					} catch (JsonProcessingException e) {
+						e.printStackTrace();
+					}
+					if (nopaperUsuarioDTO.getExternalId() != null) {
+						postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
+					}
+				}
 		}
 	}		
 	
@@ -118,6 +139,14 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		NopaperResquest nopaperRequest = new NopaperResquest();				
 		nopaperRequest =  getForEntity(BASE+"/positions", null, NopaperResquest.class);			
 		return nopaperRequest.getValue().getItems();
+	}
+	
+	
+	@Qualifier( value = "restTemplate")
+    public Items getUsuarioNopaper(String externalId) {		
+		NopaperResquest nopaperRequest = new NopaperResquest();				
+		nopaperRequest =  getForEntity(BASE+"/users?Filter=externalId=="+externalId, null, NopaperResquest.class);
+		return nopaperRequest.getValue().getItems().get(0);
 	}
 	
 	

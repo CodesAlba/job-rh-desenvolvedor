@@ -35,11 +35,11 @@ public class NopaperGrupoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 					GrupoNopaper grupoExistente = grupoNopaperRepository.findByCodigoGrupo(items.getExternalId());
 					if (grupoExistente == null) {
 						GrupoNopaper grupo = new GrupoNopaper();
-						grupo.setCodigoGrupo(items.getExternalId());
-						grupo.setExternalId(items.getExternalId());
-						grupo.setIdNopaper(items.getId());
-						grupo.setNomeNopaper(items.getName());
-						grupo.setTypeIdNopaper(items.getTypeId());	
+//						grupo.setCodigoGrupo(items.getExternalId());
+//						grupo.setExternalId(items.getExternalId());
+//						grupo.setIdNopaper(items.getId());
+//						grupo.setNomeNopaper(items.getName());
+//						grupo.setTypeIdNopaper(items.getTypeId());	
 						lista.add(grupo) ;	
 						
 						System.out.println("=====INSERT GRUPO_NOPAPER=====>"+grupo.getCodigoGrupo()+" GRUPO "+ grupo.getNomeNopaper());						

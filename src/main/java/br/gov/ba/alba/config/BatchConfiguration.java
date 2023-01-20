@@ -192,20 +192,18 @@ public class BatchConfiguration {
 			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,				// Leitura: ServidorServiceRH;  Grava: Atualiza usuario Paperless (em teste)
 			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,	// Leitura: ServidorServiceRH;  Grava: PerfilUsuario Paperless (não testado)	
 
-//			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
-//			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER			
+			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, 			//  Grava: método post JSON	Nopaper	
+			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,	//carregar tabela UNIDADE_NOPAPER			
 			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, 			//  Grava: método post JSON	Nopaper			
-//			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
+			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,	    //carregar tabela GRUPO_NOPAPER
 			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, 		//  Grava: método post JSON	Nopaper	
-
-
 			
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
 
-            .start(nopeperGrupoStep)   
+            .start(nopeperUsuarioStep)   
             
 //          .start(nopeperCargoStep)     
 //      	  	  .next(nopeperGrupoStep) 

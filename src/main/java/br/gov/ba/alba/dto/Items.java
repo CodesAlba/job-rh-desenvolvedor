@@ -9,11 +9,19 @@ public class Items implements Serializable{
 	private String id;	
 	private String externalId;	
 	private String name;
-	private String description;
-	private String typeId;
-	private String typeName;
-
+	private String userAccountTypeName;
+	private String userAccountTypeId;
+	private String userName;
+	private String document;
+	private String email;
+	private String status;
 	
+	public String getId() {
+		return id;
+	}
+	public void setId(String id) {
+		this.id = id;
+	}
 	public String getExternalId() {
 		return externalId;
 	}
@@ -26,36 +34,42 @@ public class Items implements Serializable{
 	public void setName(String name) {
 		this.name = name;
 	}
-	public String getDescription() {
-		return description;
+	public String getUserAccountTypeName() {
+		return userAccountTypeName;
 	}
-	public void setDescription(String description) {
-		this.description = description;
+	public void setUserAccountTypeName(String userAccountTypeName) {
+		this.userAccountTypeName = userAccountTypeName;
 	}
-	public String getTypeId() {
-		return typeId;
+	public String getUserAccountTypeId() {
+		return userAccountTypeId;
 	}
-	public void setTypeId(String typeId) {
-		this.typeId = typeId;
+	public void setUserAccountTypeId(String userAccountTypeId) {
+		this.userAccountTypeId = userAccountTypeId;
 	}
-	public String getTypeName() {
-		return typeName;
+	public String getUserName() {
+		return userName;
 	}
-	public void setTypeName(String typeName) {
-		this.typeName = typeName;
+	public void setUserName(String userName) {
+		this.userName = userName;
 	}
-	public String getId() {
-		return id;
+	public String getDocument() {
+		return document;
 	}
-	public void setId(String id) {
-		this.id = id;
+	public void setDocument(String document) {
+		this.document = document;
 	}
-	
-	
-	
-
-	
-	
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
+	}
 	
 
 }
