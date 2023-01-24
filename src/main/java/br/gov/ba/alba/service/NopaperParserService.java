@@ -1,5 +1,7 @@
 package br.gov.ba.alba.service;
 
+
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,9 +10,11 @@ import org.springframework.stereotype.Service;
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperResquestPost;
+import br.gov.ba.alba.dto.NopaperUserGroupDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
+import br.gov.ba.alba.dto.UserAccountGroups;
 
 @Service
 public class NopaperParserService {	
@@ -60,6 +64,7 @@ public class NopaperParserService {
 			nopaperUsuarioUpdateDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
 			nopaperUsuarioUpdateDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioUpdateDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
+			nopaperUsuarioUpdateDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
 		}			
 		return nopaperUsuarioUpdateDTO;
 	}
@@ -89,10 +94,33 @@ public class NopaperParserService {
 			nopaperUsuarioInsertDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
 			nopaperUsuarioInsertDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioInsertDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
+			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
 		}
 		
-		return nopaperUsuarioInsertDTO;
+		return nopaperUsuarioInsertDTO;		
+	}
+	
+	public NopaperUserGroupDTO parserUsuarioGrupoUpdate(NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO) {
 		
+		NopaperUserGroupDTO nopaperUserGroupDTO = new NopaperUserGroupDTO();
+		
+		nopaperUserGroupDTO.setUserAccountId(nopaperUsuarioUpdateDTO.getId());
+		
+		UserAccountGroups userAccountGroups = new UserAccountGroups();
+		
+		userAccountGroups.setAccountId(nopaperUsuarioUpdateDTO.getId());
+		userAccountGroups.setGroupId(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getGroupId());
+		userAccountGroups.setStatus(nopaperUsuarioUpdateDTO.getStatus());
+		userAccountGroups.setPositionId(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getPositionId());
+		userAccountGroups.setResponsibleGroup(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().isResponsibleGroup());
+		userAccountGroups.setMainResponsibleGroup(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().isMainResponsibleGroup());
+		userAccountGroups.setIsPrimary(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getIsPrimary());
+		
+		UserAccountGroups[]  listaUserAccountGroups = new UserAccountGroups[1];	
+		listaUserAccountGroups[0]= userAccountGroups;
+		nopaperUserGroupDTO.setUserAccountGroups(listaUserAccountGroups);
+		
+		return nopaperUserGroupDTO;
 	}
 	
 

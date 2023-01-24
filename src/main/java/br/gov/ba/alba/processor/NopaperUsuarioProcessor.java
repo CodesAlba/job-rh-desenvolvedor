@@ -52,6 +52,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 //	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
 	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
 	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058" ;	
+	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
@@ -64,27 +65,24 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		        	(!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  userAlbanet.getCodigoUnidade() != null    ) {
 				Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 				if (usuario.isPresent()) {
-					Items items = nopaperRestService.getUsuarioNopaper(usuario.get().getCodigo().toString());			
-					System.out.println("====USER =====>"+items.getName()+ " == ID == "+ items.getId() + " == cadastro == "+ items.getUserName());
-					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet, items);
+					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet);
 				}
-		}
-		
+		}		
 		return nopaperUsuarioDTO;		
 	}	
-
 	
 
-
-	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet, Items items ) {
+	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) {
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
 		
-		if (items.getId() != null) {
+		Items items = nopaperRestService.getUsuarioNopaper(usuario.getCodigo().toString(), userAlbanet.getCpf());	
+		
+		if (items != null) {
 			nopaperUsuarioDTO.setId(items.getId());
-		} else {
-			nopaperUsuarioDTO.setPassword(PASSWORD);
-		}		
+		} 
+
+		nopaperUsuarioDTO.setPassword(PASSWORD);
 		nopaperUsuarioDTO.setExternalId(usuario.getCodigo().toString());
 		nopaperUsuarioDTO.setUserName(userAlbanet.getCodigo().toString());
 		nopaperUsuarioDTO.setRegistration(userAlbanet.getCodigo().toString());
@@ -97,16 +95,17 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setIdCard(ID_CARD);
 		nopaperUsuarioDTO.setPhoneNumber(ID_CARD);
 		nopaperUsuarioDTO.setPhoneNumber(PHONE_NUMBER);
-		
-		nopaperUsuarioDTO.setDate(LocalDateTime.now().toString());
-		nopaperUsuarioDTO.setDateIdCard(LocalDateTime.now().toString());
+	
+		nopaperUsuarioDTO.setDate(LocalDateTime.now().minusYears(18).toString());
+		nopaperUsuarioDTO.setDateIdCard(LocalDateTime.now().minusDays(1).toString());
 		
 		nopaperUsuarioDTO.setUserAccountTypeId(USER_ACCOUNT_TYPE_ID);
 		nopaperUsuarioDTO.setUserAccountTypeName(SERVIDOR);
 		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
 		nopaperUsuarioDTO.setPreRegistration(false);
 		nopaperUsuarioDTO.setIntegrateLinksManually(true);
-
+		nopaperUsuarioDTO.setIdCardIssuer(ID_CARD_ISSUER_SSP_BA);
+		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
 		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
 		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);

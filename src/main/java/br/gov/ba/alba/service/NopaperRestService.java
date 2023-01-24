@@ -19,6 +19,7 @@ import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
 import br.gov.ba.alba.dto.NopaperResquestPost;
+import br.gov.ba.alba.dto.NopaperUserGroupDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
@@ -29,6 +30,9 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
 	static final String BASE  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";
+	
+	public int totalGeralUpdate = 0;		
+	public int totalGeralInsert = 0;
 	
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
@@ -68,38 +72,67 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 
 	@Qualifier( value = "restTemplate")
-    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
-		
-		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);
-		if (nopaperUsuarioDTO.getId() != null) {
-			System.out.println("===UPDATE=================>" + nopaperUsuarioUpdateDTO.getName());
-			ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-			try {
-				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
+    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {				
 
-				System.out.println(json);
-			} catch (JsonProcessingException e) {
-				e.printStackTrace();
-			}
+		if (nopaperUsuarioDTO.getId() != null) {
+			NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);
+			System.out.println("===UPDATE=================>" + nopaperUsuarioUpdateDTO.getName()+ " QT = "+totalGeralUpdate);
+//			ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//			try {
+//				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
+//
+//				System.out.println(json);
+//			} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//			}
 			if (nopaperUsuarioDTO.getExternalId() != null) {
 				postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
-			}
-		} else {
-				NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
-				if (nopaperUsuarioDTO.getId() == null) {
-					System.out.println("===insert=================>" + nopaperUsuarioInsertDTO.getName());
-					ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-					try {
-						String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
-						System.out.println(json);
-					} catch (JsonProcessingException e) {
-						e.printStackTrace();
-					}
-					if (nopaperUsuarioDTO.getExternalId() != null) {
-						postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
-					}
-				}
-		}
+			}			
+			
+			NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+//			ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//			try {
+//				String json = ow1.writeValueAsString(nopaperUserGroupDTO);
+//
+//				System.out.println(json);
+//			} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//			}					
+			postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);	
+			totalGeralUpdate++;
+		} 
+//		else {
+//				NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
+//				if (nopaperUsuarioDTO.getId() == null) {
+//					System.out.println("===insert=================>" + nopaperUsuarioInsertDTO.getName()+ " QT = "+totalGeralInsert);
+//					ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//					try {
+//						String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
+//						System.out.println(json);
+//					} catch (JsonProcessingException e) {
+//						e.printStackTrace();
+//					}
+//					if (nopaperUsuarioDTO.getExternalId() != null) {
+//						postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
+//					}
+//					
+//					Items items = getUsuarioNopaper(nopaperUsuarioDTO.getExternalId(), nopaperUsuarioDTO.getDocument());	
+//					nopaperUsuarioDTO.setId(items.getId());
+//					nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
+//					NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+//					ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//					try {
+//						String json = ow1.writeValueAsString(nopaperUserGroupDTO);
+//		
+//						System.out.println(json);
+//					} catch (JsonProcessingException e) {
+//						e.printStackTrace();
+//					}					
+//					postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);	
+//					
+//					totalGeralInsert++;
+//				}
+//		}
 	}		
 	
 	@Qualifier( value = "restTemplate")
@@ -143,10 +176,21 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	
 	@Qualifier( value = "restTemplate")
-    public Items getUsuarioNopaper(String externalId) {		
-		NopaperResquest nopaperRequest = new NopaperResquest();				
+    public Items getUsuarioNopaper(String externalId, String cpf) {		
+		NopaperResquest nopaperRequest = new NopaperResquest();	
+		Items items = new Items();
+		
 		nopaperRequest =  getForEntity(BASE+"/users?Filter=externalId=="+externalId, null, NopaperResquest.class);
-		return nopaperRequest.getValue().getItems().get(0);
+		
+		if (nopaperRequest.getValue().getTotalItems().equals(0)) { 			
+			nopaperRequest =  getForEntity(BASE+"/users?Filter=document=="+cpf, null, NopaperResquest.class);
+		}	
+		
+		if (!nopaperRequest.getValue().getTotalItems().equals(0)) { 			
+			items = nopaperRequest.getValue().getItems().get(0);
+		}
+				
+		return items;
 	}
 	
 	
