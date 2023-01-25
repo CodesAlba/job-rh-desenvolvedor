@@ -74,58 +74,61 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	@Qualifier( value = "restTemplate")
     public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
 		
-		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {
-			
-			NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
-			
-//			if (nopaperUsuarioDTO.getId() != null) {    //update
-//				nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);
-//				System.out.println("===UPDATE=================>" + nopaperUsuarioUpdateDTO.getName() + " QT = "
-//						+ totalGeralUpdate);
-//				if (nopaperUsuarioDTO.getExternalId() != null) {
-//					postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
-//				}
-//
-//				NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService
-//						.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
-//				postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);
-//				totalGeralUpdate++;
-//			}
-			
-			if (nopaperUsuarioDTO.getId() == null) {  //insert
+		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
+			if (nopaperUsuarioDTO.getId() != null) {   
+				System.out.println("===UPDATE=================>" + nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
+				postUpdateUsuario(nopaperUsuarioDTO);
+				totalGeralUpdate++;
+			} else {
 				System.out.println("===insert=================>" + nopaperUsuarioDTO.getName()+ " = " + nopaperUsuarioDTO.getUserName()+ " QT = "+totalGeralInsert);
-					NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
-					ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-					try {
-							String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
-							System.out.println(json);
-					} catch (JsonProcessingException e) {
-							e.printStackTrace();
-					}
-					postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
-						
-					Items items = getUsuarioNopaper(nopaperUsuarioDTO.getExternalId(), nopaperUsuarioDTO.getDocument());	
-					nopaperUsuarioDTO.setId(items.getId());
-					nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
-					NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
-					ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
-					try {
-						String json = ow1.writeValueAsString(nopaperUserGroupDTO);
-			
-							System.out.println(json);
-					} catch (JsonProcessingException e) {
-							e.printStackTrace();
-					}					
-					postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);
-						
-					totalGeralInsert++;
+				postInsertUsuario(nopaperUsuarioDTO);						
+				totalGeralInsert++;
 			}
-		
-		
 		}
-
 	}	
+
 	
+	@Qualifier( value = "restTemplate")
+	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) {
+		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
+		
+		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);		
+		postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
+
+		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+		postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);
+		
+	}
+	
+	
+	@Qualifier( value = "restTemplate")
+	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) {
+		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
+		
+		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}
+		postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
+			
+		Items items = getUsuarioNopaper(nopaperUsuarioDTO.getExternalId(), nopaperUsuarioDTO.getDocument());	
+		nopaperUsuarioDTO.setId(items.getId());
+		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
+		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+			String json = ow1.writeValueAsString(nopaperUserGroupDTO);
+
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}					
+		postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);		
+	}
 	
 	
 	@Qualifier( value = "restTemplate")
