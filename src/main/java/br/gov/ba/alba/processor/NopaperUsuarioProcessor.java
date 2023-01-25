@@ -77,7 +77,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
 		
 		Items items = nopaperRestService.getUsuarioNopaper(usuario.getCodigo().toString(), userAlbanet.getCpf());	
-		
+	
 		if (items != null) {
 			nopaperUsuarioDTO.setId(items.getId());
 		} 

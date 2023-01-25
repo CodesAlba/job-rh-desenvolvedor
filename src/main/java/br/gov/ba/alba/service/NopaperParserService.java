@@ -74,7 +74,6 @@ public class NopaperParserService {
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = new NopaperUsuarioInsertDTO();
 		
-		if (nopaperUsuarioDTO.getId() == null) {
 			nopaperUsuarioInsertDTO.setName(nopaperUsuarioDTO.getName());
 			nopaperUsuarioInsertDTO.setRegistration(nopaperUsuarioDTO.getRegistration());
 			nopaperUsuarioInsertDTO.setPassword(nopaperUsuarioDTO.getPassword());
@@ -95,7 +94,6 @@ public class NopaperParserService {
 			nopaperUsuarioInsertDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioInsertDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
 			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
-		}
 		
 		return nopaperUsuarioInsertDTO;		
 	}

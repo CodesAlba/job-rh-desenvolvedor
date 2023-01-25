@@ -33,6 +33,18 @@ public class NopaperUsuarioDTO implements Serializable {
 	private String primaryUserGroupId;	
 	private PrimaryUserGroup primaryUserGroup;
 	
+	
+	
+	
+	public boolean isUsuarioDTOPreenchido() {
+		return ( this.name !=null ||
+				this.email != null ||
+				this.externalId != null ||
+				this.document != null ||
+				this.userName != null ||
+				this.idCard != null );
+	}
+	
 	public String getId() {
 		return id;
 	}
