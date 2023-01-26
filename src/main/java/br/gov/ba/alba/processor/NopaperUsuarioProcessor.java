@@ -49,9 +49,10 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String ID_CARD =  "9999999999";
 	private static final String PHONE_NUMBER =  "7199999999";
 	private static final String PASSWORD =  "alba123";
-//	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
-	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
-	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058" ;	
+	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
+//	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
+//	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058" ;	
+	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";
 	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 	
@@ -124,15 +125,18 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
 		if (unidade == null) {
 			unidade = new UnidadeNopaper();
-			unidade.setIdNopaper("7d42e73e-53a2-4b10-bbfc-6e98d993ce52");
+//			unidade.setIdNopaper("7d42e73e-53a2-4b10-bbfc-6e98d993ce52");
+			unidade.setIdNopaper("d4443866-5c66-4e07-ae26-1da1bb349b9e");
 		}else {
 			nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());			
 		}
 		
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
 		if (grupo == null) {
-			nopaperPrimaryUserGroupDTO.setGroupId("27f1fb88-7bdd-490f-b81c-01d9e6c17f2c");
-			nopaperPrimaryUserGroupDTO.setExternalId("0120.A.");
+//			nopaperPrimaryUserGroupDTO.setGroupId("27f1fb88-7bdd-490f-b81c-01d9e6c17f2c");
+//			nopaperPrimaryUserGroupDTO.setExternalId("0120.A.");
+			nopaperPrimaryUserGroupDTO.setGroupId("e7b888bc-c377-467c-b2ae-1d6880bc9e0a");
+			nopaperPrimaryUserGroupDTO.setExternalId("CP");			
 			nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);
 		} else {
 			nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
