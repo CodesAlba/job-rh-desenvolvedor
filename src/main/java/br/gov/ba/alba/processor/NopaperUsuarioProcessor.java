@@ -49,10 +49,15 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String ID_CARD =  "9999999999";
 	private static final String PHONE_NUMBER =  "7199999999";
 	private static final String PASSWORD =  "alba123";
+	
+//  valores de produção	
 	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
+	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";
+	
+//  valores de homologação	
 //	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
 //	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058" ;	
-	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";
+
 	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 	

@@ -2,7 +2,7 @@ package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
 
-public class ItemsGrupoGet implements Serializable{
+public class ItemsGrupo  implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	

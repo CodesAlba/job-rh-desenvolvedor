@@ -26,8 +26,4 @@ public class Value  implements Serializable{
 		this.items = items;
 	}
 
-
-	
-
-
 }

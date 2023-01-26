@@ -15,9 +15,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 
 import br.gov.ba.alba.dto.Items;
+import br.gov.ba.alba.dto.ItemsGrupo;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
+import br.gov.ba.alba.dto.NopaperResquestGrupo;
 import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUserGroupDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
@@ -166,16 +168,16 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	
 	@Qualifier( value = "restTemplate")
-    public List<Items> getGrupoNopaper(int totalPaginas) {	
+    public List<ItemsGrupo> getGrupoNopaper(int totalPaginas) {	
 		
-		NopaperResquest nopaperRequest = new NopaperResquest();	
+		NopaperResquestGrupo nopaperResquestGrupo = new NopaperResquestGrupo();	
 		
-		List<Items> listaCompletaItems = new ArrayList<Items>();
+		List<ItemsGrupo> listaCompletaItems = new ArrayList<ItemsGrupo>();
 		
 		while (pagina <= totalPaginas )	{
-			List<Items> listaItems = new ArrayList<Items>();
-			nopaperRequest =  getForEntity(BASE+"/groups?Page="+pagina, null, NopaperResquest.class);	
-			listaItems = nopaperRequest.getValue().getItems();
+			List<ItemsGrupo> listaItems = new ArrayList<ItemsGrupo>();
+			nopaperResquestGrupo =  getForEntity(BASE+"/groups?Page="+pagina, null, NopaperResquestGrupo.class);	
+			listaItems = nopaperResquestGrupo.getValue().getItems();
 			listaCompletaItems.addAll(listaItems);
 			pagina++;
 		}	
@@ -185,9 +187,9 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	@Qualifier( value = "restTemplate")
 	public int calcularTotalPaginas() {
-		NopaperResquest nopaperRequest = new NopaperResquest();				
-		nopaperRequest =  getForEntity(BASE+"/groups", null, NopaperResquest.class);			
-		int totalPaginas = (nopaperRequest.getValue().getTotalItems() / 50) + 1;
+		NopaperResquestGrupo nopaperResquestGrupo = new NopaperResquestGrupo();				
+		nopaperResquestGrupo =  getForEntity(BASE+"/groups", null, NopaperResquestGrupo.class);			
+		int totalPaginas = (nopaperResquestGrupo.getValue().getTotalItems() / 50) + 1;
 		this.pagina = 1;		
 		return totalPaginas;
 	}
