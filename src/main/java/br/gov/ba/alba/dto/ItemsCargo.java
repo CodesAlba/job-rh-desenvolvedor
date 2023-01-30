@@ -6,12 +6,13 @@ public class ItemsCargo implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
+	private String id;	
 	private String externalId;	
 	private String name;
 	private String description;
 	private String typeId;
 	private String typeName;
-	private Integer order;
+
 	
 	public String getExternalId() {
 		return externalId;
@@ -43,12 +44,17 @@ public class ItemsCargo implements Serializable{
 	public void setTypeName(String typeName) {
 		this.typeName = typeName;
 	}
-	public Integer getOrder() {
-		return order;
+	public String getId() {
+		return id;
 	}
-	public void setOrder(Integer order) {
-		this.order = order;
+	public void setId(String id) {
+		this.id = id;
 	}
+	
+	
+	
+
+	
 	
 	
 

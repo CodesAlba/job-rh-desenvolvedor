@@ -15,10 +15,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 
 import br.gov.ba.alba.dto.Items;
+import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.dto.ItemsGrupo;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResquest;
+import br.gov.ba.alba.dto.NopaperResquestCargo;
 import br.gov.ba.alba.dto.NopaperResquestGrupo;
 import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUserGroupDTO;
@@ -94,10 +96,24 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) {
 		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
-		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);		
+		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}
 		postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
 
 		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow1.writeValueAsString(nopaperUserGroupDTO);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}
 		postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);		
 	}
 	
@@ -143,9 +159,9 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	}	
 	
 	@Qualifier( value = "restTemplate")
-    public List<Items> getCargoNopaper() {		
-		NopaperResquest nopaperRequest = new NopaperResquest();				
-		nopaperRequest =  getForEntity(BASE+"/positions", null, NopaperResquest.class);			
+    public List<ItemsCargo> getCargoNopaper() {		
+		NopaperResquestCargo nopaperRequest = new NopaperResquestCargo();				
+		nopaperRequest =  getForEntity(BASE+"/positions", null, NopaperResquestCargo.class);			
 		return nopaperRequest.getValue().getItems();
 	}
 	
