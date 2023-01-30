@@ -66,6 +66,33 @@ public class UsuarioAlbanetService {
 		return userAlbanet;		
 	}
 	
+	public UsuarioAlbanet setarDadosDoUsuarioAlbanetUpdate(UsuarioAlbanet userAlbanet , ServidorSincronizacaoRh servidorSincronizacaoRh) {	
+		
+        log.info("-- AlbanetProcessor UPDATE -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
+		
+		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
+		userAlbanet.setLotacao(lotacao);
+		
+		if (userAlbanet.getDataAdmissao() == null)	{		
+			userAlbanet.setDataAdmissao(LocalDate.now());
+		}
+		
+		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
+			userAlbanet.setDataDemissao(LocalDate.now());
+		}
+		
+		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
+		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
+		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
+		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
+		userAlbanet.setRefeitorio("N");
+		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
+		userAlbanet.setSincronizacao(true);
+
+		return userAlbanet;		
+	}
+	
 	
 	public Lotacao  verificarLotacaoDoUsuario(ServidorSincronizacaoRh servidorSincronizacaoRh) {
 		
