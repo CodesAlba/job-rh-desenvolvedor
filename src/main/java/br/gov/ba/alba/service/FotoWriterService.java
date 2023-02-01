@@ -27,10 +27,13 @@ public class FotoWriterService implements ItemWriter<Foto> {
 	public void write(List<? extends Foto> items) throws Exception {		
 		 for(Foto o : items)    {		   
 			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<Foto> writer =  new JpaItemWriterBuilder<Foto>()
-		              .entityManagerFactory(factory)
-		              .build();			 
-				 writer.write(items);	 
+				 
+				 if (o.getConteudo().length < 5300000) {
+					 JpaItemWriter<Foto> writer =  new JpaItemWriterBuilder<Foto>().entityManagerFactory(factory).build();			 
+					 writer.write(items);	
+				 }else {
+					 System.out.println("===========================================================FOTO MAIOR QUE 5300000========="+o.getConteudo().length );
+				 }
 			 }
 		 }
 	}

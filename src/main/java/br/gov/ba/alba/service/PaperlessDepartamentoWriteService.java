@@ -28,11 +28,12 @@ public class PaperlessDepartamentoWriteService implements ItemWriter<Departament
 	public void write(List<? extends DepartamentoUsuario> items) throws Exception {
 		
 		 for(DepartamentoUsuario o : items)    {		   
-			 if (o.getCodDepartamento() != null ) {
+			 if (o.getCodDepartamentoCliente() != null ) {
 				 JpaItemWriter<DepartamentoUsuario> writer =  new JpaItemWriterBuilder<DepartamentoUsuario>()
 		              .entityManagerFactory(factory)
 		              .build();			 
-				 writer.write(items);	
+				 writer.write(items);
+				 System.out.println("===================DEPARTAMENTO ==================>"+o.getNomeDepartamento()+ " = "+ o.getCodDepartamentoCliente()+ " = "+ o.getCodDepartamento());
 			 }
 		 }
 	}

@@ -155,7 +155,7 @@ public class BatchConfiguration {
             	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)  
 
             .next(usuarioAlbanetStep)
-//          .next(fotoUsuarioStep)
+            .next(fotoUsuarioStep)
             .next(acessoUsuarioStep)
             .next(catracaPessoaStep)
             .next(catracaCredencialPessoaStep)
