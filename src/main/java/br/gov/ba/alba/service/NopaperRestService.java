@@ -33,7 +33,7 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 @Service
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
-	static final String BASE  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";
+	static final String BASE  = "https://service-nopaper-alba-prod.azurewebsites.net/public/v1";
 	
 	public int totalGeralUpdate = 0;		
 	public int totalGeralInsert = 0;
@@ -155,6 +155,15 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 
 	@Qualifier( value = "restTemplate")
     public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
+		
+		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+			String json = ow1.writeValueAsString(nopaperGrupoDTO);
+			System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}					
+		
 		postForEntity(BASE+"/groups/import", nopaperGrupoDTO, NopaperGrupoDTO.class);
 	}	
 	
