@@ -4,6 +4,8 @@ package br.gov.ba.alba.step;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 
+import org.hibernate.exception.SQLGrammarException;
+import org.hibernate.exception.internal.SQLStateConversionDelegate;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
 import org.springframework.batch.item.ItemProcessor;
@@ -127,6 +129,7 @@ public  class AlbanetFactoryStep  {
 				.skip(DeadlockLoserDataAccessException.class)
 				.skip(SQLIntegrityConstraintViolationException .class)
 				.skip(DataIntegrityViolationException.class)
+				.skip(SQLGrammarException.class)
                 .build();
     }
     
