@@ -31,17 +31,23 @@ public class GrupoAcessoUsuarioProcessor implements ItemProcessor<ServidorSincro
 		 
 		Optional<Usuario> usuarioIntranet = usuarioRepository.buscarUsuarioPorLogin(servidorSincronizacaoRh.getCodigo());
 			
-		if (usuarioIntranet.isPresent()) {				
-	        log.info("-- GrupoAcessoUsuarioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo() );
-			List<Grupo> listaGrupos = grupoRepository.buscarGrupoPorNome();
-			usuarioIntranet.get().setGrupos(listaGrupos);	
-			return usuarioIntranet.get();
-		}	
-		
-		if (!usuarioIntranet.isPresent()) {			
-			log.error("######## Usuario não encontrado na Intranet " );
+		if (usuarioIntranet.isPresent()) {
+
+			System.out.println("===================USUARIO 1====================" + usuarioIntranet.get().getLogin());
+
+			if (usuarioIntranet.get().getGrupos().isEmpty()) {
+
+				log.info("-- GrupoAcessoUsuarioProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
+				List<Grupo> listaGrupos = grupoRepository.buscarGrupoPorNome();
+				usuarioIntranet.get().setGrupos(listaGrupos);
+				return usuarioIntranet.get();
+			}
 		}
-		return null;	
-	 }
+
+		if (!usuarioIntranet.isPresent()) {
+			log.error("######## Usuario não encontrado na Intranet ");
+		}
+		return null;
+	}
 
 }
