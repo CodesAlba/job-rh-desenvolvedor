@@ -43,7 +43,7 @@ public class NopaperGrupoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 						grupo.setTypeIdNopaper(items.getTypeId());	
 						lista.add(grupo) ;	
 						
-						System.out.println("=====INSERT GRUPO_NOPAPER=====>"+grupo.getCodigoGrupo()+" GRUPO "+ grupo.getNomeNopaper());						
+						System.out.println("=====INSERT TABELA GRUPO_NOPAPER=====>"+grupo.getCodigoGrupo()+" GRUPO "+ grupo.getNomeNopaper());						
 					}						
 				}
 			}			

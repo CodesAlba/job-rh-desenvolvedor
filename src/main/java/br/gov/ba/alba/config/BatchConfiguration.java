@@ -203,7 +203,8 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
 
-            .start(nopeperUsuarioStep) 
+            .start(nopeperCarregarTabelaGrupoStep)
+             .next(nopeperUsuarioStep) 
             
  //           	.next(nopeperCarregarTabelaGrupoStep)
  //	  	        .next(nopeperUsuarioStep) 
