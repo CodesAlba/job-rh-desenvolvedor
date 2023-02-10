@@ -74,7 +74,7 @@ public  class AlbanetFactoryStep  {
     
     @Bean
 	public Step usuarioAlbanetStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("albanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> albanetProcessor,
 			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
             return stepBuilderFactory

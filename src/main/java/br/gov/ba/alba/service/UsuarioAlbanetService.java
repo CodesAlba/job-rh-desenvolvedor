@@ -40,7 +40,7 @@ public class UsuarioAlbanetService {
 	
 	public UsuarioAlbanet setarDadosDoUsuarioAlbanet(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
 		
-        log.info("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
+        log.info("-- AlbanetProcessor -- ALBANET INCLUIR ------------------>" + servidorSincronizacaoRh.getCodigo() );
 		
 		UsuarioAlbanet userAlbanet = new UsuarioAlbanet(); 		
 		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
@@ -61,6 +61,39 @@ public class UsuarioAlbanetService {
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
 		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
+		userAlbanet.setSincronizacao(true);
+
+		return userAlbanet;		
+	}
+	
+	public UsuarioAlbanet setarDadosDoUsuarioAlbanetUpdate(UsuarioAlbanet userAlbanet , ServidorSincronizacaoRh servidorSincronizacaoRh) {	
+		
+        log.info("-- AlbanetProcessor UPDATE -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
+		
+		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
+		userAlbanet.setLotacao(lotacao);
+		
+		if (userAlbanet.getDataAdmissao() == null)	{		
+			userAlbanet.setDataAdmissao(LocalDate.now());
+		}
+		
+		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
+			userAlbanet.setDataDemissao(LocalDate.now());
+		}
+
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());	
+		}else {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
+		}
+		
+		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
+		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
+		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
+		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
+		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
+		userAlbanet.setRefeitorio("N");
+
 		userAlbanet.setSincronizacao(true);
 
 		return userAlbanet;		

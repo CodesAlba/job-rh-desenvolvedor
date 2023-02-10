@@ -1,7 +1,5 @@
 package br.gov.ba.alba.processor;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.batch.item.ItemProcessor;
 
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;

@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
-import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.service.NopaperRestService;
 

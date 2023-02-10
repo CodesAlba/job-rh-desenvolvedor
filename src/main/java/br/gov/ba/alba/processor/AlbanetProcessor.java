@@ -1,8 +1,8 @@
 package br.gov.ba.alba.processor;
 
-
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
@@ -34,7 +34,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 //			senhaService.enviarEmailUsuarioNovo(userAlbanetNovo);			
 			userAlbanet = userAlbanetNovo;	        	
 		}else if(userAlbanet.isSincronizacao()) {
-			userAlbanet = usuarioAlbanetService.setarDadosDoUsuarioAlbanet(servidorSincronizacaoRh);
+			userAlbanet = usuarioAlbanetService.setarDadosDoUsuarioAlbanetUpdate(userAlbanet, servidorSincronizacaoRh);
 		}
 
 		return userAlbanet;

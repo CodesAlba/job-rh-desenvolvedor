@@ -138,9 +138,9 @@ public class NopeperFactoryStep {
                 .reader(usuariosRhItemReader)
                 .processor(nopaperUsuarioProcessor)
                 .writer(nopaperUsuarioItemWriter)
-//                .faultTolerant()
-//                .skipLimit(10000)
-//                .skip(HttpClientErrorException.class) 
+                .faultTolerant()
+                .skipLimit(10000)
+                .skip(HttpClientErrorException.class) 
                 .build();
     } 
     
