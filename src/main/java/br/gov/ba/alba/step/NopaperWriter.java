@@ -39,14 +39,12 @@ public class NopaperWriter {
 		return new ItemWriterUsuarioNopaperService();
 	}	
 	
-	//Insert tabela UNIDADE_NOPAPER
 	@Qualifier("unidadeNopaperItemWriter")
 	@Bean
 	public ItemWriter<List<UnidadeNopaper>> unidadeNopaperItemWriter() {
 		return new ItemWriterUnidadeNopaperService();
 	}
 	
-	//Insert tabela GRUPO_NOPAPER 
 	@Qualifier("grupoNopaperItemWriter")
 	@Bean
 	public ItemWriter<List<GrupoNopaper>> grupoNopaperItemWriter() {

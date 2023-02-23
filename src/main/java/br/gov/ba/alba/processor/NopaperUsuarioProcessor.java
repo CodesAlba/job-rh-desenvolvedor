@@ -69,11 +69,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()).longValue());  
 		
 		if  (userAlbanet != null) {
-			
-			if	((userAlbanet.getLotacao().getCodigo() != null )  &&  
-		        	(!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  
-		        	    userAlbanet.getCodigoUnidade() != null    ) {
-
+			if	((userAlbanet.getLotacao().getCodigo() != null )  &&  (!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  userAlbanet.getCodigoUnidade() != null    ) {
 				Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 				if (usuario.isPresent()) {
 					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet);
@@ -85,8 +81,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 
 	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) {
-
-
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
 		
@@ -138,16 +132,16 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
 		if (unidade == null) {
 			unidade = new UnidadeNopaper();
-//			unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");			
-			unidade.setIdNopaper("d4443866-5c66-4e07-ae26-1da1bb349b9e");
+//			unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");		//Homologação	
+			unidade.setIdNopaper("d4443866-5c66-4e07-ae26-1da1bb349b9e");     
 		}else {
 			nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());			
 		}
 		
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
 		if (grupo == null) {
-//			nopaperPrimaryUserGroupDTO.setGroupId("c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19");
-//			nopaperPrimaryUserGroupDTO.setExternalId("CP");
+//			nopaperPrimaryUserGroupDTO.setGroupId("c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19");			//Homologação	
+//			nopaperPrimaryUserGroupDTO.setExternalId("CP");											//Homologação	
 			nopaperPrimaryUserGroupDTO.setGroupId("e7b888bc-c377-467c-b2ae-1d6880bc9e0a");
 			nopaperPrimaryUserGroupDTO.setExternalId("CP");			
 			nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);

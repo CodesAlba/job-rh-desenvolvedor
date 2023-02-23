@@ -33,7 +33,7 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 @Service
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
-	static final String BASE  = "https://service-nopaper-alba-prod.azurewebsites.net/public/v1";
+	static final String BASE  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";
 	
 	public int totalGeralUpdate = 0;		
 	public int totalGeralInsert = 0;
