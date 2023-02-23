@@ -63,21 +63,30 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
-	
-		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
 		
-		if ( (userAlbanet != null)  &&  (userAlbanet.getLotacao().getCodigo() != null )  &&  
-		        	(!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  userAlbanet.getCodigoUnidade() != null    ) {
+		System.out.println("USUARIO = "+ servidorSincronizacaoRh.getCodigo());
+
+		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()).longValue());  
+		
+		if  (userAlbanet != null) {
+			
+			if	((userAlbanet.getLotacao().getCodigo() != null )  &&  
+		        	(!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  
+		        	    userAlbanet.getCodigoUnidade() != null    ) {
+
 				Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 				if (usuario.isPresent()) {
 					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet);
 				}
+			}
 		}		
 		return nopaperUsuarioDTO;		
 	}	
 	
 
 	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) {
+
+
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
 		
@@ -108,7 +117,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setUserAccountTypeName(SERVIDOR);
 		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
 		nopaperUsuarioDTO.setPreRegistration(false);
-		nopaperUsuarioDTO.setIntegrateLinksManually(true);
+		nopaperUsuarioDTO.setIntegrateLinksManually(false);
 		nopaperUsuarioDTO.setIdCardIssuer(ID_CARD_ISSUER_SSP_BA);
 		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);

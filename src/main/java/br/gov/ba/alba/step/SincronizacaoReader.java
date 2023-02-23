@@ -80,9 +80,9 @@ public class SincronizacaoReader {
     	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
     	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
 	    	  	+ "  srh_lotacao_id,srh_refeitorio,srh_status												      \r\n"
-	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH_NOPAPER_02] where srh_status = 'A' "  );	 
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH_NOPAPER_04] where srh_indicador_atualizacao = 1 " ); 
         return cursorItemReader;
-    } 
+	} 
 	
 	
 	@Qualifier("lotacaoItemReader")

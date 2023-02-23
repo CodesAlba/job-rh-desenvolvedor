@@ -97,23 +97,23 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
 		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();
-		}
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//				String json = ow.writeValueAsString(nopaperUsuarioUpdateDTO);
+//				System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//		}
 		postForEntity(BASE + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
 
 		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
-		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow1.writeValueAsString(nopaperUserGroupDTO);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();
-		}
+//		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//				String json = ow1.writeValueAsString(nopaperUserGroupDTO);
+//				System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//		}
 		postForEntity(BASE + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);		
 	}
 	
@@ -123,13 +123,13 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();
-		}
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//				String json = ow.writeValueAsString(nopaperUsuarioInsertDTO);
+//				System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//		}
 		postForEntity(BASE + "/users/import", nopaperUsuarioInsertDTO, NopaperUsuarioInsertDTO.class);
 			
 		Items items = getUsuarioNopaper(nopaperUsuarioDTO.getExternalId(), nopaperUsuarioDTO.getDocument());	
