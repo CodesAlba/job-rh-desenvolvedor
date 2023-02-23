@@ -40,7 +40,7 @@ public class UsuarioAlbanetService {
 	
 	public UsuarioAlbanet setarDadosDoUsuarioAlbanet(ServidorSincronizacaoRh servidorSincronizacaoRh) {	
 		
-        log.info("-- AlbanetProcessor -- ALBANET ------------------>" + servidorSincronizacaoRh.getCodigo() );
+        log.info("-- AlbanetProcessor -- ALBANET INCLUIR ------------------>" + servidorSincronizacaoRh.getCodigo() );
 		
 		UsuarioAlbanet userAlbanet = new UsuarioAlbanet(); 		
 		Lotacao  lotacao = verificarLotacaoDoUsuario(servidorSincronizacaoRh);
@@ -80,6 +80,12 @@ public class UsuarioAlbanetService {
 		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
 			userAlbanet.setDataDemissao(LocalDate.now());
 		}
+
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());	
+		}else {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
+		}
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
@@ -87,7 +93,7 @@ public class UsuarioAlbanetService {
 		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
-		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
+
 		userAlbanet.setSincronizacao(true);
 
 		return userAlbanet;		

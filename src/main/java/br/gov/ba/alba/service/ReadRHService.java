@@ -33,6 +33,8 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 public class ReadRHService  extends RestService<DadosServidorDTO>
                             implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
 	
+	static final String BASE  = "http://portalrh.alba.ba.gov.br/api/v1";	
+	
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
 	private final int PAGINA_INCIAL = 0;
@@ -114,7 +116,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());		
 		
-		DadosServidorDTO dadosServidorDTO =  postForEntity(getUrl()+PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
+		DadosServidorDTO dadosServidorDTO =  postForEntity(BASE+getUrl()+PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
 		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
 		setTotalPaginas(totalPaginas);
 	}
@@ -166,7 +168,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
-		DadosServidorDTO dadosServidorDTO = postForEntity(getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		DadosServidorDTO dadosServidorDTO = postForEntity(BASE+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
         log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina );
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
@@ -190,7 +192,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());		
-		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
+		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(BASE+getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
 		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
 
 		return listaLotacaoDTO;
