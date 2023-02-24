@@ -204,7 +204,10 @@ public class BatchConfiguration {
             .listener(listener)     
 
             
-            .start(nopeperUsuarioStep)
+            .start(nopeperGrupoStep) 
+            .next(nopeperCarregarTabelaGrupoStep)
+            
+//            .start(nopeperUsuarioStep)
             
             
 //            .next(usuarioAlbanetStep)

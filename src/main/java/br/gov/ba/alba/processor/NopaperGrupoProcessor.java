@@ -1,5 +1,7 @@
 package br.gov.ba.alba.processor;
 
+import java.time.LocalDateTime;
+
 import org.springframework.batch.item.ItemProcessor;
 
 import br.gov.ba.al.albamodel.producao.Lotacao;
@@ -29,6 +31,8 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 				nopaperGrupoDTO.setStatus(STATUS_ENABLED);
 				nopaperGrupoDTO.setTemporality(TEMPORARY);
 				nopaperGrupoDTO.setTypeId(TYPE_ID);
+				nopaperGrupoDTO.setBeginDate(LocalDateTime.now().toString());
+				nopaperGrupoDTO.setEndDate(LocalDateTime.now().toString());
 				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getExternalId() + " = " + nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
 		}
 		

@@ -173,8 +173,7 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		nopaperRequest =  getForEntity(BASE+"/positions", null, NopaperResquestCargo.class);			
 		return nopaperRequest.getValue().getItems();
 	}
-	
-	
+		
 	@Qualifier( value = "restTemplate")
     public Items getUsuarioNopaper(String externalId, String cpf) {		
 		NopaperResquest nopaperRequest = new NopaperResquest();	
