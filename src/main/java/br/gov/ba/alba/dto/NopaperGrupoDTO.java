@@ -12,6 +12,8 @@ public class NopaperGrupoDTO {
 	private String temporality;
 	private String typeId;
 	private String externalId;
+	private String beginDate;
+	private String endDate;
 	
 	
 	public String getTypeName() {
@@ -61,7 +63,21 @@ public class NopaperGrupoDTO {
 	}
 	public void setExternalId(String externalId) {
 		this.externalId = externalId;
+	}	
+	
+	public String getBeginDate() {
+		return beginDate;
 	}
+	public void setBeginDate(String beginDate) {
+		this.beginDate = beginDate;
+	}
+	public String getEndDate() {
+		return endDate;
+	}
+	public void setEndDate(String endDate) {
+		this.endDate = endDate;
+	}
+	
 	@Override
 	public int hashCode() {
 		final int prime = 31;
@@ -69,6 +85,7 @@ public class NopaperGrupoDTO {
 		result = prime * result + ((externalId == null) ? 0 : externalId.hashCode());
 		return result;
 	}
+	
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
