@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.NoSuchMessageException;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.EnableRetry;
@@ -33,7 +34,10 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 public class ReadRHService  extends RestService<DadosServidorDTO>
                             implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
 	
-	static final String BASE  = "http://portalrh.alba.ba.gov.br/api/v1";	
+//	static final String BASE_RH  = "http://portalrh.alba.ba.gov.br/api/v1";	
+	
+	@Value("${app.restservice.base.rh}")
+	private String BASE_RH;
 	
 	@Autowired(required=true)
 	private RestTemplate restTemplate;	
@@ -116,7 +120,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());		
 		
-		DadosServidorDTO dadosServidorDTO =  postForEntity(BASE+getUrl()+PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
+		DadosServidorDTO dadosServidorDTO =  postForEntity(BASE_RH + getUrl() +PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
 		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
 		setTotalPaginas(totalPaginas);
 	}
@@ -168,7 +172,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
-		DadosServidorDTO dadosServidorDTO = postForEntity(BASE+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		DadosServidorDTO dadosServidorDTO = postForEntity(BASE_RH+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
         log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina );
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
@@ -192,7 +196,7 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());		
-		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(BASE+getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
+		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(BASE_RH+getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
 		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
 
 		return listaLotacaoDTO;

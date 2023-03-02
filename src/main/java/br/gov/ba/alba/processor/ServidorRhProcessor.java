@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.repository.ServidorSincronizacaoRhRepository;
+import br.gov.ba.alba.service.LogService;
 
 
 public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorSincronizacaoRh> {
@@ -21,6 +22,9 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 	
 	@Autowired
 	private ServidorSincronizacaoRhRepository servidorSincronizacaoRhRepository;	
+	
+	@Autowired
+	private LogService 	logService;
 
 	
     @Override
@@ -31,7 +35,8 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
     	Optional<ServidorSincronizacaoRh> servidor = servidorSincronizacaoRhRepository.findByCodigo(servidorDTO.getMatricula());   		
     			    	
 		if (!servidor.isPresent()) {
-	        log.info("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());			
+	        log.info("-- ServidorRhProcessor -- INCLUSÃO  ------------------>" + servidorDTO.getMatricula());		
+			logService.gerarLog(Integer.parseInt(servidorDTO.getMatricula()), servidorDTO.getNome(), "NOVO SERVIDOR" );
 			servidorSincronizacaoRh = setarDadosServidor(servidorDTO);
 		}
 		if (servidor.isPresent()) {
@@ -47,48 +52,56 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 		
     	ServidorSincronizacaoRh servidorSincronizacaoRh = new ServidorSincronizacaoRh();
     	
+    	Integer matricula = Integer.parseInt(servidorDTO.getMatricula());
+    	
     	Boolean atualiza = false;
     	
 		if (!(servidorDTO.getEmail() == null)) {
 			if (servidor.getEmail() == null) {
+				logService.gerarLog(matricula, servidorDTO.getEmail(), servidor.getEmail() );
 				atualiza = true;
 			} else if (!servidorDTO.getEmail().trim().equals(servidor.getEmail().trim())
 					&& !(servidor.getEmail().toString().contains("@alba.ba.gov.br"))
 					&& !(servidor.getEmail().toString().contains("@ALBA.BA.GOV.BR"))) {
 				atualiza = true;
+				logService.gerarLog(matricula, servidorDTO.getEmail(), servidor.getEmail() );
 			}
 		}
 			
-			if (servidorDTO.getNome() == null) {
-				servidorDTO.setNome("NOME NÃO INFORMADO PELO RH");
+		if (servidorDTO.getNome() == null) {
+			servidorDTO.setNome("NOME NÃO INFORMADO PELO RH");
+			logService.gerarLog(matricula, servidorDTO.getNome(), servidor.getNome() );
+			atualiza = true;
+		} else {
+			if (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
+				logService.gerarLog(matricula, servidorDTO.getNome(), servidor.getNome() );
 				atualiza = true;
-			} else {
-				if (!servidorDTO.getNome().trim().equalsIgnoreCase(servidor.getNome().trim())) {
-					atualiza = true;
-				}
 			}
+		}
 			
-		if (!(servidorDTO.getCpf() == null)
-				&& !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.getCpf().trim())) {
+		if (!(servidorDTO.getCpf() == null)  &&  !servidorDTO.getCpf().trim().equalsIgnoreCase(servidor.getCpf().trim())) {
+			logService.gerarLog(matricula, servidorDTO.getCpf(), servidor.getCpf() );
 			atualiza = true;
 		}
 		
-		if (!(servidorDTO.getStatus() == null)
-				&& !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.getStatus().trim())) {
+		if (!(servidorDTO.getStatus() == null)  &&  !servidorDTO.getStatus().trim().equalsIgnoreCase(servidor.getStatus().trim())) {
+			logService.gerarLog(matricula, servidorDTO.getStatus(), servidor.getStatus() );
 			atualiza = true;
 		}
-		if (!(servidorDTO.getUnidade_id() == null)
-				&& !servidorDTO.getUnidade_id().equals(servidor.getUnidade_id())) {
+		if (!(servidorDTO.getUnidade_id() == null)  &&  !servidorDTO.getUnidade_id().equals(servidor.getUnidade_id())) {
+			logService.gerarLog(matricula, servidorDTO.getUnidade_id().toString(), servidor.getUnidade_id().toString());
 			atualiza = true;
 		}
-		if (!(servidorDTO.getLotacao_id() == null)
-				&& !servidorDTO.getLotacao_id().equals(servidor.getLotacao_id())) {
+		if (!(servidorDTO.getLotacao_id() == null)  &&  !servidorDTO.getLotacao_id().equals(servidor.getLotacao_id())) {
+			logService.gerarLog(matricula, servidorDTO.getLotacao_id().toString(), servidor.getLotacao_id().toString());
 			atualiza = true;
 		}
 		if (!servidorDTO.getRefeitorio().trim().equals(servidor.getRefeitorio().trim())) {
+			logService.gerarLog(matricula, servidorDTO.getRefeitorio(), servidor.getRefeitorio());
 			atualiza = true;
 		}
 		if (!servidorDTO.getVacinado().equals(servidor.getVacinado())) {
+			logService.gerarLog(matricula, servidorDTO.getVacinado(), servidor.getVacinado());
 			atualiza = true;
 		}
 		if ( !servidorDTO.getFoto().equals(servidor.getFoto())) {

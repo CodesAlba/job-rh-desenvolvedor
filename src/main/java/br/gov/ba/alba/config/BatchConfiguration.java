@@ -55,8 +55,7 @@ public class BatchConfiguration {
     public StepBuilderFactory stepBuilderFactory; 
     
     @Autowired
-    private ControleSincronizacaoRhService controleSincronizacaoRhService;
-    
+    private ControleSincronizacaoRhService controleSincronizacaoRhService;    
     
 	@Bean
 	public RestTemplate restTemplate() {
@@ -66,8 +65,7 @@ public class BatchConfiguration {
 	@Bean
 	public SimpleDateFormat getDateFormat() {
 		return new SimpleDateFormat();
-	}
-	
+	}	
 
 	@Qualifier("servidorRhProcessor")
 	@Bean
@@ -141,8 +139,6 @@ public class BatchConfiguration {
 	    return new AtualizacaoUsuarioAlbanetProcessor(); 
 	}
 	
-
-	
 	@Qualifier("nopaperCargoProcessor")
 	@Bean
 	public NopaperCargoProcessor nopaperCargoProcessor() {		
@@ -170,8 +166,7 @@ public class BatchConfiguration {
 	@Bean
 	public NopaperGrupoGetProcessor nopaperGrupoGetProcessor() {		
 	    return new NopaperGrupoGetProcessor(); 
-	}	
-	
+	}		
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -202,48 +197,30 @@ public class BatchConfiguration {
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
-
-            
-            .start(nopeperGrupoStep) 
-            .next(nopeperCarregarTabelaGrupoStep)
-            
-//            .start(nopeperUsuarioStep)
-            
-            
-//            .next(usuarioAlbanetStep)
-//             .next(nopeperUsuarioStep) 
-            
- //           	.next(nopeperCarregarTabelaGrupoStep)
- //	  	        .next(nopeperUsuarioStep) 
-            	
- //           .start(nopeperCarregarTabelaUnidadeStep) 
- //             .next(nopeperCarregarTabelaGrupoStep)
-              
-
           
-//            .start(servicoRhStep) 
-//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-//            	.from(decider(readRHService)).on("STOPPED").end()            	
-//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-//
-//           .next(usuarioAlbanetStep)
-//           .next(fotoUsuarioStep)
-//           .next(acessoUsuarioStep)
-//           .next(catracaPessoaStep)
-//           .next(catracaCredencialPessoaStep)
-//           .next(paperlessDepartamentoStep)
-//           .next(paperlessUsuarioStep)            
-//           .next(paperlessUsuarioPerfilStep)           
+            .start(servicoRhStep) 
+            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+            	.from(decider(readRHService)).on("STOPPED").end()            	
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
+
+           .next(usuarioAlbanetStep)
+           .next(fotoUsuarioStep)
+           .next(acessoUsuarioStep)
+           .next(catracaPessoaStep)
+           .next(catracaCredencialPessoaStep)
+           
+           .next(paperlessDepartamentoStep)
+           .next(paperlessUsuarioStep)            
+           .next(paperlessUsuarioPerfilStep)           
             
-//           .next(nopeperCargoStep)     
-//	  	     .next(nopeperGrupoStep) 
-//    	     .next(nopeperCarregarTabelaUnidadeStep) 
-//           .next(nopeperCarregarTabelaGrupoStep)
-//           .next(nopeperUsuarioStep)  
+           .next(nopeperCargoStep)     
+	  	   .next(nopeperGrupoStep) 
+    	   .next(nopeperCarregarTabelaUnidadeStep) 
+           .next(nopeperCarregarTabelaGrupoStep)
+           .next(nopeperUsuarioStep)  
             
-//          .end()  
-//     	    .preventRestart()
-            .build();
+          .end()  
+          .build();
     }
 	
  
