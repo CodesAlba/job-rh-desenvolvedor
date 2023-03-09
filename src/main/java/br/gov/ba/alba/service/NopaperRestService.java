@@ -34,9 +34,7 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 @Service
 public class NopaperRestService extends RestService<NopaperCargoDTO> implements ControlWrite {
 	
-//	static final String BASE_NOPAPER  = "https://service-nopaper-alba-rel.azurewebsites.net/public/v1";
-	
-	@Value("${app.restservice.base.rh}")
+	@Value("${app.restservice.base.nopaper}")
 	private String BASE_NOPAPER;
 	
 	public int totalGeralUpdate = 0;		
@@ -110,15 +108,8 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		}
 		postForEntity(BASE_NOPAPER + "/users/import", nopaperUsuarioUpdateDTO, NopaperUsuarioUpdateDTO.class);
 
-		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
-		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow1.writeValueAsString(nopaperUserGroupDTO);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();
-		}
-		postForEntity(BASE_NOPAPER + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);		
+//		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
+//		postForEntity(BASE_NOPAPER + "/user-groups/import", nopaperUserGroupDTO, NopaperUserGroupDTO.class);		
 	}
 	
 	
@@ -159,22 +150,30 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 
 	@Qualifier( value = "restTemplate")
     public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
-		
-		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-			String json = ow1.writeValueAsString(nopaperGrupoDTO);
-			System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();
-		}					
-		
+//		
+//		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {
+//			String json = ow1.writeValueAsString(nopaperGrupoDTO);
+//			System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();
+//		}					
+//		
 		postForEntity(BASE_NOPAPER + "/groups/import", nopaperGrupoDTO, NopaperGrupoDTO.class);
 	}	
 	
 	@Qualifier( value = "restTemplate")
     public List<ItemsCargo> getCargoNopaper() {		
-		NopaperResquestCargo nopaperRequest = new NopaperResquestCargo();				
-		nopaperRequest =  getForEntity(BASE_NOPAPER + "/positions", null, NopaperResquestCargo.class);			
+		NopaperResquestCargo nopaperRequest = new NopaperResquestCargo();	
+		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(nopaperRequest);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();
+		}		
+		nopaperRequest =  getForEntity(BASE_NOPAPER+"/positions", null, NopaperResquestCargo.class);			
 		return nopaperRequest.getValue().getItems();
 	}
 		

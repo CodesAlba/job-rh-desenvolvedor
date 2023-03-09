@@ -34,8 +34,6 @@ import br.gov.ba.alba.service.exception.UrlInvalidaException;
 public class ReadRHService  extends RestService<DadosServidorDTO>
                             implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
 	
-//	static final String BASE_RH  = "http://portalrh.alba.ba.gov.br/api/v1";	
-	
 	@Value("${app.restservice.base.rh}")
 	private String BASE_RH;
 	
