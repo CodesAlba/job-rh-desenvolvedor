@@ -10,7 +10,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.al.paperless.UsuarioProcesso;
+import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repositorypaperless.UsuarioProcessoRepository;
 import br.gov.ba.alba.service.PaperlessService;
 
@@ -23,6 +25,9 @@ public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincroni
     private EntityManagerFactory paperlessEntityManagerFactory;
 
 	@Autowired
+	private AlbanetUsuarioRepository usuarioAlbanetRepository;	
+	
+	@Autowired
 	private UsuarioProcessoRepository usuarioProcessoRepository;
 	
 	@Autowired
@@ -32,13 +37,17 @@ public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincroni
 	public UsuarioProcesso process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {  
 		
 		UsuarioProcesso usuarioProcesso = new UsuarioProcesso();
-
-		UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
-
-		if (usuarioPaperless != null) {		
-	        log.info("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
-			usuarioProcesso = paperlessService.alterarUsuarioPaperless(servidorSincronizacaoRh, usuarioPaperless);
-		}		
+		
+		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));  
+		
+		if(userAlbanet.isSincronizacao()) {
+			UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
+			if (usuarioPaperless != null) {		
+		        log.info("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
+		        usuarioProcesso = paperlessService.alterarUsuarioPaperless(servidorSincronizacaoRh, usuarioPaperless);
+			}			
+		}
+		
 		return usuarioProcesso;
 	}	
 

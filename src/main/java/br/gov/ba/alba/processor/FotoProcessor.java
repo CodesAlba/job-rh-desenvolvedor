@@ -29,7 +29,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 
 		 Foto fotoUsuario = new Foto();
 		 
-//		 if (servidorSincronizacaoRh.getFoto() != null) {
+		 if (servidorSincronizacaoRh.getFoto() != null) {
 			 
 			 	log.info("-- FotoProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 			 		
@@ -53,7 +53,7 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
-//		 }
+		 }
 		 
 		return fotoUsuario;	     	    	
 	       
