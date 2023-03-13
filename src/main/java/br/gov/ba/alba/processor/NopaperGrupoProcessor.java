@@ -9,7 +9,7 @@ import br.gov.ba.alba.dto.NopaperGrupoDTO;
 
 public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrupoDTO> {
 		
-	private static final String TYPE_ID =  "43a32811-af48-4e31-a64b-2a7c63e55386";
+	private static final String TYPE_ID =  "43a32811-af48-4e31-a64b-2a7c63e55386";  //valor de produção
 	private static final String TYPE_NAME_EXTERNO =  "Unidade Administrativa";
 
 	private static final String TEMPORARY =  "Temporary";	

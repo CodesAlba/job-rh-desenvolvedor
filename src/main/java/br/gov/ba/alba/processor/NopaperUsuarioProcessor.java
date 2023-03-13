@@ -55,7 +55,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 //  valores de homologação	
 	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
-	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058" ;	
+	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058";	
 
 	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	

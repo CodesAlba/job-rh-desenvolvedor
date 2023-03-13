@@ -44,24 +44,15 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 				
 				  try {
 					decodeFoto = mimeDecoder.decode(fotoBase64);
-					
-					
-					if (decodeFoto.length > 6000000) {
-						System.out.println("===================FOTO===============>"+usuarioAlbanet.getCodigo()+" === "+ decodeFoto.length);
-					}
-					
-					
-					
+
 				 }catch (Exception e) {
 					 log.error("######## Não foi possível decodificar a foto"+ e.getMessage());
 				 }
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
-		 }
-		 
-		return fotoUsuario;	     	    	
-	       
+		 }		 
+		return fotoUsuario;  
 	 } 
 
 }

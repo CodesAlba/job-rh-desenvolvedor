@@ -198,29 +198,29 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)     
           
-//            .start(servicoRhStep) 
-//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-//            	.from(decider(readRHService)).on("STOPPED").end()            	
-//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-//
-//           .next(usuarioAlbanetStep)
-           .start(fotoUsuarioStep)
+            .start(servicoRhStep) 
+            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+            	.from(decider(readRHService)).on("STOPPED").end()            	
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
 
-//           .next(acessoUsuarioStep)
-//           .next(catracaPessoaStep)
-//           .next(catracaCredencialPessoaStep)
-//           
-//           .next(paperlessDepartamentoStep)
-//           .next(paperlessUsuarioStep)            
-//           .next(paperlessUsuarioPerfilStep)           
-//            
-//           .next(nopeperCargoStep)     
-//	  	   .next(nopeperGrupoStep) 
-//    	   .next(nopeperCarregarTabelaUnidadeStep) 
-//           .next(nopeperCarregarTabelaGrupoStep)
-//           .next(nopeperUsuarioStep)  
-//            
-//          .end()  
+           .next(usuarioAlbanetStep)
+           .next(fotoUsuarioStep)
+           .next(acessoUsuarioStep)
+           
+           .next(catracaPessoaStep)
+           .next(catracaCredencialPessoaStep)
+           
+           .next(paperlessDepartamentoStep)
+           .next(paperlessUsuarioStep)            
+           .next(paperlessUsuarioPerfilStep)           
+            
+//         .next(nopeperCargoStep)     
+   	       .next(nopeperGrupoStep) 
+    	   .next(nopeperCarregarTabelaUnidadeStep) 
+           .next(nopeperCarregarTabelaGrupoStep)
+           .next(nopeperUsuarioStep)  
+            
+          .end()  
           .build();
     }
 	
