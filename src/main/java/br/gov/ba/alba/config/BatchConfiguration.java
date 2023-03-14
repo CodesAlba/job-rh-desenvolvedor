@@ -214,7 +214,7 @@ public class BatchConfiguration {
            .next(paperlessUsuarioStep)            
            .next(paperlessUsuarioPerfilStep)           
             
-//         .next(nopeperCargoStep)     
+           .next(nopeperCargoStep)     
    	       .next(nopeperGrupoStep) 
     	   .next(nopeperCarregarTabelaUnidadeStep) 
            .next(nopeperCarregarTabelaGrupoStep)

@@ -48,23 +48,25 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String ID_CARD =  "9999999999";
 	private static final String PHONE_NUMBER =  "7199999999";
 	private static final String PASSWORD =  "alba123";
+	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 //  valores de produção	
 //	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
 //	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";
+//	private static final String POSITION_ID_SEM_UNIDADE = "d4443866-5c66-4e07-ae26-1da1bb349b9e";
+//	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "e7b888bc-c377-467c-b2ae-1d6880bc9e0a";
 	
 //  valores de homologação	
 	private static final String STATUS_ID = "dc7ce01b-8084-4201-ba26-08dad13ec0ff";
 	private static final String USER_ACCOUNT_TYPE_ID = "6d58a4f1-9b68-465b-95d8-c148d6706058";	
+	private static final String POSITION_ID_SEM_UNIDADE = "8804cb76-22df-4966-bda0-065a519ece97";
+	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19";
 
-	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
-		
-		System.out.println("USUARIO = "+ servidorSincronizacaoRh.getCodigo());
 
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()).longValue());  
 		
@@ -81,6 +83,8 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 
 	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) {
+		
+		System.out.println("USUARIO = "+ userAlbanet.getCodigo());
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
 		
@@ -139,24 +143,19 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
 		if (unidade == null) {
 			unidade = new UnidadeNopaper();
-			unidade.setIdNopaper("8804cb76-22df-4966-bda0-065a519ece97");		//Homologação	
-//			unidade.setIdNopaper("d4443866-5c66-4e07-ae26-1da1bb349b9e");     
-		}else {
-			nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());			
+			unidade.setIdNopaper(POSITION_ID_SEM_UNIDADE);	
 		}
+		nopaperPrimaryUserGroupDTO.setPositionId(unidade.getIdNopaper());			
 		
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
 		if (grupo == null) {
-			nopaperPrimaryUserGroupDTO.setGroupId("c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19");			//Homologação	
-//			nopaperPrimaryUserGroupDTO.setGroupId("e7b888bc-c377-467c-b2ae-1d6880bc9e0a");
-			nopaperPrimaryUserGroupDTO.setExternalId("CP");			
-			nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);
+			nopaperPrimaryUserGroupDTO.setGroupId(GROUP_ID_NAO_LOTACAO_IDENTIFICADA);			
+			nopaperPrimaryUserGroupDTO.setExternalId("CP");	
 		} else {
 			nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
-			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());
-			nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);			
+			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());	
 		}
-		
+		nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);	
 		return nopaperPrimaryUserGroupDTO;
 	}
 
