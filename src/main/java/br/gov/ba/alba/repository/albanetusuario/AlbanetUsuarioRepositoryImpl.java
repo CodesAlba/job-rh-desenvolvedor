@@ -22,13 +22,11 @@ public class AlbanetUsuarioRepositoryImpl implements AlbanetUsuarioRepositoryQue
 		      StringBuilder sB = new StringBuilder();
 		      
 		      sB.append("select albanet from {UsuarioAlbanet} albanet ")
-		      .append(" left  join fetch albanet.{lotacao} lot ")		      
-              .append("where albanet.{codigo} = (:codigo) ");
+		        .append(" left join albanet.lotacao lot ")		      
+                .append("where albanet.codigo = :codigo ");
                          
            String queryFinal = sB.toString()
-       		   .replace("{UsuarioAlbanet}", UsuarioAlbanet.class.getSimpleName())
-       		   .replace("{lotacao}", "lotacao")
-       		   .replace("{codigo}", "codigo");
+       		   .replace("{UsuarioAlbanet}", UsuarioAlbanet.class.getSimpleName());
 
            UsuarioAlbanet usuarioAlbanet = manager
 			 		.createQuery(queryFinal.toString(), UsuarioAlbanet.class)
@@ -36,6 +34,7 @@ public class AlbanetUsuarioRepositoryImpl implements AlbanetUsuarioRepositoryQue
 			 		.getSingleResult();
 
 			return usuarioAlbanet;
+			
 		} catch (NoResultException e) {
 			return null;
 		}

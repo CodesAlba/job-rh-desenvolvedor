@@ -1,7 +1,6 @@
 package br.gov.ba.alba.processor;
 
 import java.util.Base64;
-import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,9 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.gov.ba.al.albamodel.producao.Foto;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.listener.InicializacaoFinalizacaoListener;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
-import br.gov.ba.alba.repository.FotoRepository;
 
 public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Foto> {
 	
@@ -53,10 +50,9 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
-		 }
+		 }	
 		 
-		return fotoUsuario;	     	    	
-	       
+		return fotoUsuario;  
 	 } 
 
 }

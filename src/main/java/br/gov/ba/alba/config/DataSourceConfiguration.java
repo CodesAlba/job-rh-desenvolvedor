@@ -53,7 +53,7 @@ public class DataSourceConfiguration {
 	    		   @Qualifier("dataSource") DataSource dataSource) {
 		return builder.dataSource(dataSource)
 				      .packages("br.gov.ba.al.albamodel")
-				      .persistenceUnit("producao")
+//				      .persistenceUnit("producao")
 				      .build();
 	}
 	

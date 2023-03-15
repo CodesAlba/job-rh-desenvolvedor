@@ -16,7 +16,7 @@ import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 
 
 @Service
-public class ServidorSincronizacaoRhWriterService implements ItemWriter<ServidorSincronizacaoRh>  {
+public class ItemWriterServidorSincronizacaoRhService implements ItemWriter<ServidorSincronizacaoRh>  {
 	
 	@Autowired
 	@Qualifier("entityManagerFactory") 

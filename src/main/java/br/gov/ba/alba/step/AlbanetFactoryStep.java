@@ -76,7 +76,7 @@ public  class AlbanetFactoryStep  {
     
     @Bean
 	public Step usuarioAlbanetStep(
-			@Qualifier("sincronizacaoItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> sincronizacaoItemReader,
 			@Qualifier("albanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> albanetProcessor,
 			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
             return stepBuilderFactory
@@ -146,6 +146,25 @@ public  class AlbanetFactoryStep  {
                 .writer(grupoAcessoUsuarioItemWriter)
 				.faultTolerant()
 				.skipLimit(3000)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
+                .build();
+    }
+    
+    @Bean
+	public Step atualizacaoUsuarioAlbanetStep(
+			@Qualifier("usuariosRhItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuariosRhItemReader,
+			@Qualifier("atualizacaoUsuarioAlbanetProcessor") ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> atualizacaoUsuarioAlbanetProcessor,
+			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
+            return stepBuilderFactory
+            	.get("atualizacaoUsuarioAlbanetStep")
+                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(100)
+                .reader(usuariosRhItemReader)
+                .processor(atualizacaoUsuarioAlbanetProcessor)
+                .writer(usuarioAlbanetItemWriter)
+				.faultTolerant()
+				.skipLimit(1000)
 				.skip(DeadlockLoserDataAccessException.class)
 				.skip(SQLIntegrityConstraintViolationException .class)
 				.skip(DataIntegrityViolationException.class)

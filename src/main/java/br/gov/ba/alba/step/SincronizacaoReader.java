@@ -1,6 +1,7 @@
 package br.gov.ba.alba.step;
 
 import java.net.SocketException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManagerFactory;
@@ -16,8 +17,10 @@ import org.springframework.web.client.HttpServerErrorException;
 
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
+import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.Mapper.LotacaoMapper;
 import br.gov.ba.alba.Mapper.ServidorSincronizacaoRhMapper;
+import br.gov.ba.alba.Mapper.UnidadeMapper;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.service.ReadRHService;
@@ -25,6 +28,12 @@ import br.gov.ba.alba.service.ReadRHService;
 
 @Component
 public class SincronizacaoReader {	
+	
+	static final String ID_TIPO_CARGO_SERVIDOR  = "1";
+	static final String ID_TIPO_CARGO_DEPUTADO  = "2";	
+	static final String DESCRICAO_TIPO_CARGO_SERVIDOR  = "servidor";
+	static final String DESCRICAO_TIPO_CARGO_DEPUTADO  = "deputado";	
+	
 	
 	@Qualifier("servidorItemReader")
 	@Bean(destroyMethod = "")
@@ -61,6 +70,21 @@ public class SincronizacaoReader {
     } 
 	
 	
+	@Qualifier("usuariosRhItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<ServidorSincronizacaoRh> readerCursorUsuarios( DataSource dataSource, 
+    		@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)  {		
+    	JdbcCursorItemReader<ServidorSincronizacaoRh> cursorItemReader = new JdbcCursorItemReader<ServidorSincronizacaoRh>();
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
+    	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
+	    	  	+ "  srh_lotacao_id,srh_refeitorio,srh_status												      \r\n"
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM  [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]   where srh_indicador_atualizacao = 1 " ); 
+        return cursorItemReader;
+	} 
+	
+	
 	@Qualifier("lotacaoItemReader")
     @Bean(destroyMethod="")
     @StepScope
@@ -75,5 +99,18 @@ public class SincronizacaoReader {
         return cursorItemReader;
     }
 	
+
+	
+	@Qualifier("unidadeItemReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<UnidadeUsuario> readerCursorUnidade( DataSource dataSource, 
+    						@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)   {		
+    	JdbcCursorItemReader<UnidadeUsuario> cursorItemReader = new JdbcCursorItemReader<UnidadeUsuario>();    	
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new UnidadeMapper());
+    	cursorItemReader.setSql(" SELECT uni_codigo, uni_nome FROM [producao].[dbo].[AUT_UNIDADE] "  );
+        return cursorItemReader;
+    }
 
 }

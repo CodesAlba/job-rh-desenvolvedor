@@ -12,11 +12,10 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-
-import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
+import br.gov.ba.al.albamodel.producao.Lotacao;
 
 @Service
-public class UsuarioAlbanetWriterService implements ItemWriter<UsuarioAlbanet> {
+public class ItemWriterLotacaoService implements ItemWriter<Lotacao> {
 	
 	@Autowired
 	@Qualifier("entityManagerFactory") 
@@ -25,12 +24,12 @@ public class UsuarioAlbanetWriterService implements ItemWriter<UsuarioAlbanet> {
 	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
-	public void write(List<? extends UsuarioAlbanet> items) throws Exception {		
-		 for(UsuarioAlbanet o : items)    {		   
+	public void write(List<? extends Lotacao> items) throws Exception {		
+		 for(Lotacao o : items)    {		   
 			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<UsuarioAlbanet> writer =  new JpaItemWriterBuilder<UsuarioAlbanet>()
+				 JpaItemWriter<Lotacao> writer =  new JpaItemWriterBuilder<Lotacao>()
 		              .entityManagerFactory(factory)
-		              .build();	
+		              .build();			 
 				 writer.write(items);	 
 			 }
 		 }
