@@ -33,7 +33,7 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
-//	@Scheduled(cron = "0 0/60 * * * *")
+	@Scheduled(cron = "0 0/60 * * * *")
 	public void perform() throws Exception {
 	    int count = readRHService.zerarContadorPaginas();
 		JobParameters jobParameters = new JobParametersBuilder()
