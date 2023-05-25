@@ -111,7 +111,8 @@ public class Mailer {
 			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 			
 			helper.setFrom("dirinfo@alba.ba.gov.br");	
-			helper.setTo("milena@alba.ba.gov.br".toLowerCase());	
+			helper.setTo("anaclaudia@alba.ba.gov.br".toLowerCase());	
+			helper.setSubject("Alba - Exclusão de Email - "+ usuarioAlbanet.getEmail());	
 			helper.setText(textoEmail.toString(), true);
 				
 			mailSender.send(mimeMessage);	

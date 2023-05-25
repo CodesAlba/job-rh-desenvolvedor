@@ -208,14 +208,12 @@ public class BatchConfiguration {
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
-            .listener(listener) 
-
+            .listener(listener)             
           
             .start(servicoRhStep) 
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
             	.from(decider(readRHService)).on("STOPPED").end()            	
-            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-            	
+            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
             	
             .next(enviarEmailProvisorioStep)
             .next(enviarEmailExclusaoStep)
