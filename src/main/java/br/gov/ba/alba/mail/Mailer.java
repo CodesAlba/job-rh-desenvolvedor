@@ -97,7 +97,7 @@ public class Mailer {
 			textoEmail.append("</br></br>");
 			textoEmail.append("O servidor "+ usuarioAlbanet.getCodigo()+" - "+ usuarioAlbanet.getNome()+ " foi desativado. ");
 			textoEmail.append("</br></br>");
-			textoEmail.append("Favor excluir o e-mail corporativo da ALBA: "+ usuarioAlbanet.getEmail()+" .");
+			textoEmail.append("Favor excluir o e-mail corporativo da ALBA: ");
 			textoEmail.append("</br>");	
 			textoEmail.append("         <b> "+ usuarioAlbanet.getEmail()+ " </b> ");
 			textoEmail.append("</br></br>");	
