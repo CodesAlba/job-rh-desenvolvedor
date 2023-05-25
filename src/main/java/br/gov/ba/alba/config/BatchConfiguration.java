@@ -25,6 +25,7 @@ import br.gov.ba.alba.processor.AlbanetProcessor;
 import br.gov.ba.alba.processor.AtualizacaoUsuarioAlbanetProcessor;
 import br.gov.ba.alba.processor.CatracaAtualizarPessoaProcessor;
 import br.gov.ba.alba.processor.CatracaCredencialPessoaProcessor;
+import br.gov.ba.alba.processor.EmailExclusaoProcessor;
 import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
@@ -166,7 +167,15 @@ public class BatchConfiguration {
 	@Bean
 	public NopaperGrupoGetProcessor nopaperGrupoGetProcessor() {		
 	    return new NopaperGrupoGetProcessor(); 
-	}		
+	}	
+	
+	@Qualifier("emailExclusaoProcessor")
+	@Bean
+	public EmailExclusaoProcessor emailExclusaoProcessor() {		
+	    return new EmailExclusaoProcessor(); 
+	}
+	
+	
     
     // tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
@@ -179,6 +188,9 @@ public class BatchConfiguration {
 			
 			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,	// Leitura: ServidorServiceRH;  Grava: tabela aut_usuario
 			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep,	// Leitura: ServidorServiceRH;  Update senha: tabela aut_usuario - envia email
+			
+			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,	
+			
 			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, 		// Leitura: ServidorServiceRH;  Grava: tabela aut_foto
 			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,		// Leitura: ServidorServiceRH;  Grava: tabela grupo de acesso do controle de acesso
 			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,		// Leitura: ServidorServiceRH;  Grava: atualiza PessoaCatraca (nome do usuario e situação catraca)
@@ -196,32 +208,37 @@ public class BatchConfiguration {
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
-            .listener(listener)     
+            .listener(listener) 
+
           
             .start(servicoRhStep) 
             	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
             	.from(decider(readRHService)).on("STOPPED").end()            	
             	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep) 
-
-           .next(usuarioAlbanetStep)
-           .next(fotoUsuarioStep)
-           .next(acessoUsuarioStep)
+            	
+            	
+            .next(enviarEmailProvisorioStep)
+            .next(enviarEmailExclusaoStep)
+            	  
+            .next(usuarioAlbanetStep)
+            .next(fotoUsuarioStep)
+            .next(acessoUsuarioStep)
            
-           .next(catracaPessoaStep)
-           .next(catracaCredencialPessoaStep)
+            .next(catracaPessoaStep)
+            .next(catracaCredencialPessoaStep)
            
-           .next(paperlessDepartamentoStep)
-           .next(paperlessUsuarioStep)            
-           .next(paperlessUsuarioPerfilStep)           
+            .next(paperlessDepartamentoStep)
+            .next(paperlessUsuarioStep)            
+            .next(paperlessUsuarioPerfilStep)           
             
-           .next(nopeperCargoStep)     
-   	       .next(nopeperGrupoStep) 
-    	   .next(nopeperCarregarTabelaUnidadeStep) 
-           .next(nopeperCarregarTabelaGrupoStep)
-           .next(nopeperUsuarioStep)  
+            .next(nopeperCargoStep)     
+   	        .next(nopeperGrupoStep) 
+    	    .next(nopeperCarregarTabelaUnidadeStep) 
+            .next(nopeperCarregarTabelaGrupoStep)
+            .next(nopeperUsuarioStep)  
             
-          .end()  
-          .build();
+            .end()  
+            .build();
     }
 	
  

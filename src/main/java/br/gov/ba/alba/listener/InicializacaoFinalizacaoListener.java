@@ -15,9 +15,10 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.alba.form.AutenticacaoForm;
+import br.gov.ba.alba.repository.EmailTemporariaRepository;
 import br.gov.ba.alba.service.ControleSincronizacaoRhService;
-import br.gov.ba.alba.service.ReadRHService;
 import br.gov.ba.alba.service.NopaperRestService;
+import br.gov.ba.alba.service.ReadRHService;
 
 @Component
 public class InicializacaoFinalizacaoListener extends JobExecutionListenerSupport {
@@ -40,12 +41,16 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     @Autowired
     private NopaperRestService writeUsuarioNopaperService;  
     
+    @Autowired
+    private EmailTemporariaRepository emailTemporariaRepository;
+    
 
 	
 	
     @Override
     public void beforeJob(JobExecution jobExecution) {    	
-        if (jobExecution.getStatus() == BatchStatus.STARTED) { 
+        if (jobExecution.getStatus() == BatchStatus.STARTED) {         	
+			emailTemporariaRepository.deletarLinhasTabelaEmail();			
             readRHService.configurarLeitura(AutenticacaoForm.USUARIO, AutenticacaoForm.SENHA, "/lista-servidores?page=", "/lista-lotacoes","POST",""); 
             log.info("##### BeforeJob ##### ------- JOB SpringBatch Iniciado --------!!!");
         } else {

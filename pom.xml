@@ -72,6 +72,72 @@
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
         </dependency>	
+        
+        
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+    <version>3.0.6</version>
+</dependency>
+
+
+
+
+ 
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-registry-prometheus</artifactId>
+</dependency>
+
+ <!-- Dependência do Prometheus -->
+ <dependency>
+ 	<groupId>io.prometheus</groupId>
+ 	<artifactId>simpleclient</artifactId>
+ 	<version>0.10.0</version>
+</dependency>
+
+<!-- https://mvnrepository.com/artifact/io.prometheus/simpleclient_hotspot -->
+<dependency>
+    	<groupId>io.prometheus</groupId>
+    	<artifactId>simpleclient_hotspot</artifactId>
+    	<version>0.16.0</version>
+</dependency>
+
+<!-- Exposition HTTPServer-->
+<dependency>
+ 	<groupId>io.prometheus</groupId>
+ 	<artifactId>simpleclient_httpserver</artifactId>
+ 	<version>LATEST</version>
+</dependency>
+
+<!-- Pushgateway exposition-->
+<dependency>
+	 <groupId>io.prometheus</groupId>
+ 	<artifactId>simpleclient_pushgateway</artifactId>
+ 	<version>LATEST</version>
+</dependency>    
+    
+<dependency>
+        <groupId>io.prometheus</groupId>
+        <artifactId>simpleclient_servlet</artifactId>
+        <version>0.10.0</version>
+</dependency>  
+ 
+
+
+
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-web</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-config</artifactId>
+</dependency>
+
+    
+        
+        
 		
 		<dependency>
             <groupId>org.springframework.boot</groupId>
@@ -95,11 +161,6 @@
             <artifactId>spring-boot-starter-aop</artifactId>
             <scope>runtime</scope>
         </dependency>
-        
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>  
         
         <dependency>
             <groupId>org.springframework.boot</groupId>

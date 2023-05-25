@@ -1,7 +1,6 @@
 package br.gov.ba.alba.step;
 
 import java.net.SocketException;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManagerFactory;
@@ -18,9 +17,11 @@ import org.springframework.web.client.HttpServerErrorException;
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
+import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.Mapper.LotacaoMapper;
 import br.gov.ba.alba.Mapper.ServidorSincronizacaoRhMapper;
 import br.gov.ba.alba.Mapper.UnidadeMapper;
+import br.gov.ba.alba.Mapper.UsuarioAlbanetMapper;
 import br.gov.ba.alba.dto.LotacaoDTO;
 import br.gov.ba.alba.dto.ServidorDTO;
 import br.gov.ba.alba.service.ReadRHService;
@@ -112,5 +113,26 @@ public class SincronizacaoReader {
     	cursorItemReader.setSql(" SELECT uni_codigo, uni_nome FROM [producao].[dbo].[AUT_UNIDADE] "  );
         return cursorItemReader;
     }
+	
+	
+	@Qualifier("usuarioAlbanetReader")
+    @Bean(destroyMethod="")
+    @StepScope
+    public JdbcCursorItemReader<UsuarioAlbanet> readerCursorUsuarioAlbanet( DataSource dataSource, 
+    		@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory)  {		
+    	JdbcCursorItemReader<UsuarioAlbanet> cursorItemReader = new JdbcCursorItemReader<UsuarioAlbanet>();
+    	cursorItemReader.setDataSource(dataSource);
+    	cursorItemReader.setRowMapper(new UsuarioAlbanetMapper());
+    	cursorItemReader.setSql("SELECT uni_codigo,usu_codigo,usu_nome,usu_status,usu_email		                \r\n "
+    							+ "    ,usu_dt_admissao,usu_dt_demissao							 			    \r\n "
+    							+ "  FROM [producao].[dbo].[AUT_USUARIO] 										\r\n "
+    							+ "  WHERE usu_status = 'D'  													\r\n "
+    							+ "    and usu_dt_demissao is not null                                          \r\n "
+    							+ "    and usu_email like '%@alba%'												\r\n "
+    							+ "	   and uni_codigo <> 40														\r\n "
+    							+ "	   and usu_email not in (select u.usu_email from [producao].[dbo].[AUT_USUARIO] u WHERE usu_status = 'A' and u.usu_email like '%@alba%' ) "  );	 
+        return cursorItemReader;
+    } 
+	
 
 }

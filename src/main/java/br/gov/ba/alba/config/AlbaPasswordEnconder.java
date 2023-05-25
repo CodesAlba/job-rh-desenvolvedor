@@ -1,13 +1,13 @@
 package br.gov.ba.alba.config;
 
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.crypto.password.PasswordEncoder;
+//import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
-public class AlbaPasswordEnconder implements PasswordEncoder {
+public class AlbaPasswordEnconder {
+//implements PasswordEncoder {
 	
 
-	@Override
 	public String encode(CharSequence rawPassword) {
 		String textopuro = rawPassword.toString();
 		String textoCriptografado = null;
@@ -35,7 +35,6 @@ public class AlbaPasswordEnconder implements PasswordEncoder {
 	
 	
 
-	@Override
 	public boolean matches(CharSequence rawPassword, String encodedPassword) {
 		return encode(rawPassword).equalsIgnoreCase(encodedPassword);
 	}

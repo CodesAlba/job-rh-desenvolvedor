@@ -87,4 +87,40 @@ public class Mailer {
 
 	}
 	
+	
+	@Async
+	public void enviarEmailParaExclusao(UsuarioAlbanet usuarioAlbanet, String url) {
+
+		try {									
+			StringBuilder textoEmail = new StringBuilder();		
+			
+			textoEmail.append("</br></br>");
+			textoEmail.append("O servidor "+ usuarioAlbanet.getCodigo()+" - "+ usuarioAlbanet.getNome()+ " foi desativado. ");
+			textoEmail.append("</br></br>");
+			textoEmail.append("Favor excluir o e-mail corporativo da ALBA: "+ usuarioAlbanet.getEmail()+" .");
+			textoEmail.append("</br>");	
+			textoEmail.append("         <b> "+ usuarioAlbanet.getEmail()+ " </b> ");
+			textoEmail.append("</br></br>");	
+			textoEmail.append("</br></br>");	
+			textoEmail.append("</br></br>");	
+			textoEmail.append("</br></br>");
+			textoEmail.append("<font size=\"2\"> Esta mensagem não deve ser respondida</font> </br>");			
+			textoEmail.append("<font size=\"2\"> @2020 ALBA - Assembleia Legislativa do Estado da Bahia. Versão 1.0</font>");
+			
+            MimeMessage mimeMessage = mailSender.createMimeMessage();	
+			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
+			
+			helper.setFrom("dirinfo@alba.ba.gov.br");	
+			helper.setTo("milena@alba.ba.gov.br".toLowerCase());	
+			helper.setText(textoEmail.toString(), true);
+				
+			mailSender.send(mimeMessage);	
+			
+		} catch (MessagingException e) {
+			logger.error("Erro enviando e-mail", e);
+		}
+
+	}
+	
+	
 }

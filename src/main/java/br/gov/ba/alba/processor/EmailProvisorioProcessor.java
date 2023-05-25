@@ -13,7 +13,7 @@ import br.gov.ba.alba.dto.EsqueciSenhaDTO;
 import br.gov.ba.alba.mail.Mailer;
 import br.gov.ba.alba.mail.ValidarEmailMail;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
-import br.gov.ba.alba.service.SenhaService;
+import br.gov.ba.alba.service.EmailService;
 
 public class EmailProvisorioProcessor implements ItemProcessor<ServidorSincronizacaoRh, UsuarioAlbanet> {
 	
@@ -23,7 +23,7 @@ public class EmailProvisorioProcessor implements ItemProcessor<ServidorSincroniz
 	private AlbanetUsuarioRepository usuarioAlbanetRepository;
 	
 	@Autowired
-	private SenhaService senhaService;
+	private EmailService senhaService;
 	
     @Autowired
     public Mailer mailer; 
