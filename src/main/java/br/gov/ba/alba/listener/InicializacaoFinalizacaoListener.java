@@ -36,11 +36,8 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     private ReadRHService readRHService;  
     
     @Autowired
-    private ControleSincronizacaoRhService controleSincronizacaoRhService;
-    
-    @Autowired
-    private NopaperRestService writeUsuarioNopaperService;  
-    
+    private ControleSincronizacaoRhService controleSincronizacaoRhService;    
+   
     @Autowired
     private EmailTemporariaRepository emailTemporariaRepository;
     
@@ -50,7 +47,7 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     @Override
     public void beforeJob(JobExecution jobExecution) {    	
         if (jobExecution.getStatus() == BatchStatus.STARTED) {         	
-			emailTemporariaRepository.deletarLinhasTabelaEmail();			
+//			emailTemporariaRepository.deletarLinhasTabelaEmail();			
             readRHService.configurarLeitura(AutenticacaoForm.USUARIO, AutenticacaoForm.SENHA, "/lista-servidores?page=", "/lista-lotacoes","POST",""); 
             log.info("##### BeforeJob ##### ------- JOB SpringBatch Iniciado --------!!!");
         } else {

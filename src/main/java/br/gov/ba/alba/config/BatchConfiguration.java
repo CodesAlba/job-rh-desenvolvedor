@@ -208,34 +208,39 @@ public class BatchConfiguration {
 			@Qualifier("readRHService") ReadRHService readRHService )  throws Exception {	// Leitura: ServidorServiceRH;  desmarcar os indicadores de sincronização
         return jobBuilderFactory.get("job")
            	.incrementer(new RunIdIncrementer())
-            .listener(listener)             
+            .listener(listener)           
+            
+            
+            .start(enviarEmailExclusaoStep)
+            
+            
           
-            .start(servicoRhStep) 
-            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-            	.from(decider(readRHService)).on("STOPPED").end()            	
-            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
-            	
-            .next(enviarEmailProvisorioStep)
-            .next(enviarEmailExclusaoStep)
-            	  
-            .next(usuarioAlbanetStep)
-            .next(fotoUsuarioStep)
-            .next(acessoUsuarioStep)
-           
-            .next(catracaPessoaStep)
-            .next(catracaCredencialPessoaStep)
-           
-            .next(paperlessDepartamentoStep)
-            .next(paperlessUsuarioStep)            
-            .next(paperlessUsuarioPerfilStep)           
-            
-            .next(nopeperCargoStep)     
-   	        .next(nopeperGrupoStep) 
-    	    .next(nopeperCarregarTabelaUnidadeStep) 
-            .next(nopeperCarregarTabelaGrupoStep)
-            .next(nopeperUsuarioStep)  
-            
-            .end()  
+//            .start(servicoRhStep) 
+//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+//            	.from(decider(readRHService)).on("STOPPED").end()            	
+//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
+//            	
+//            .next(enviarEmailProvisorioStep)
+//            .next(enviarEmailExclusaoStep)
+//            	  
+//            .next(usuarioAlbanetStep)
+//            .next(fotoUsuarioStep)
+//            .next(acessoUsuarioStep)
+//           
+//            .next(catracaPessoaStep)
+//            .next(catracaCredencialPessoaStep)
+//           
+//            .next(paperlessDepartamentoStep)
+//            .next(paperlessUsuarioStep)            
+//            .next(paperlessUsuarioPerfilStep)           
+//            
+//            .next(nopeperCargoStep)     
+//   	        .next(nopeperGrupoStep) 
+//    	    .next(nopeperCarregarTabelaUnidadeStep) 
+//            .next(nopeperCarregarTabelaGrupoStep)
+//            .next(nopeperUsuarioStep)  
+//            
+//            .end()  
             .build();
     }
 	
