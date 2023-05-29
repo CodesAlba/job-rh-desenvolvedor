@@ -29,8 +29,8 @@ public class EmailTemporariaRepositoryImpl implements EmailTemporariaRepositoryQ
 
 		StringBuilder select = new StringBuilder();
 		
-		select.append(" CREATE TABLE producao.dbo.TMP_EMAIL " );
-		select.append(" (codigo INT PRIMARY KEY , nome VARCHAR(255), email VARCHAR(150) ) " );		
+		select.append(" CREATE TABLE [producao].[dbo].[TMP_EMAIL_EXCLUIDO] " );
+		select.append(" (tmp_codigo INT PRIMARY KEY , tmp_nome VARCHAR(255), tmp_email VARCHAR(150) ) " );		
 		int query = manager.createNativeQuery(select.toString()).executeUpdate();
 	}
 	
@@ -42,7 +42,7 @@ public class EmailTemporariaRepositoryImpl implements EmailTemporariaRepositoryQ
 		LocalDate dataNow = LocalDate.now();
 		
 		StringBuilder select = new StringBuilder();		
-		select.append(" select max(data_atualizacao) from producao.dbo.TMP_EMAIL " );		
+		select.append(" select max(tmp_data_atualizacao) from [producao].[dbo].[TMP_EMAIL_EXCLUIDO] " );		
 		java.sql.Timestamp ultimaDataAtualizacao = (java.sql.Timestamp) manager.createNativeQuery(select.toString()).getSingleResult();
 		
 		if (ultimaDataAtualizacao != null) {
@@ -52,7 +52,7 @@ public class EmailTemporariaRepositoryImpl implements EmailTemporariaRepositoryQ
 			Long dias = duracao.toDays(); 
 			
 			if (dias > 0) {
-				String delete = " delete from producao.dbo.TMP_EMAIL ";		
+				String delete = " delete from [producao].[dbo].[TMP_EMAIL_EXCLUIDO] ";		
 				int deleteOk = manager.createNativeQuery(delete).executeUpdate();			
 			}
 		}
@@ -66,14 +66,13 @@ public class EmailTemporariaRepositoryImpl implements EmailTemporariaRepositoryQ
 		Boolean enviouEmail = false;
 		
 		StringBuilder select = new StringBuilder();		
-		select.append(" select count(*) from producao.dbo.TMP_EMAIL where codigo = " + usuarioAlbanet.getCodigo() );		
+		select.append(" select count(*) from  [producao].[dbo].[TMP_EMAIL_EXCLUIDO]  where tmp_codigo = " + usuarioAlbanet.getCodigo() );		
 		Object total =  manager.createNativeQuery(select.toString()).getSingleResult();
 		
 		Long totalLong = Long.valueOf((Integer) total);		
 		if (totalLong > 0L) {
 			enviouEmail = true;		
-		}	
-		
+		}			
 		return enviouEmail;
 	}
 	

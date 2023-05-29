@@ -38,9 +38,6 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     @Autowired
     private ControleSincronizacaoRhService controleSincronizacaoRhService;    
    
-    @Autowired
-    private EmailTemporariaRepository emailTemporariaRepository;
-    
 
 	
 	

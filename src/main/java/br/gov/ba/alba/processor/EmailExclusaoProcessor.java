@@ -7,11 +7,9 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
-import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.EmailTemporariaRepository;
 import br.gov.ba.alba.service.EmailService;
 
@@ -21,10 +19,8 @@ public class EmailExclusaoProcessor implements ItemProcessor<UsuarioAlbanet, Ema
 	private EmailService emailService;
 	
 	@Autowired
-	private EmailTemporariaRepository emailTemporariaRepository; 
-	
-	@Autowired
-	private AlbanetUsuarioRepository albanetUsuarioRepository;
+	private EmailTemporariaRepository emailTemporariaRepository; 	
+
 	
 	
 	
@@ -35,7 +31,7 @@ public class EmailExclusaoProcessor implements ItemProcessor<UsuarioAlbanet, Ema
 		Long quantidadeDias = null;		
 		quantidadeDias = calcularQuantidadeDias(usuarioAlbanet); 
 		
-		if (quantidadeDias > 30L) {			
+		if (quantidadeDias > 30L  &&  quantidadeDias > 40L) {			
 			Boolean jaEnviouEmail = emailTemporariaRepository.verificarSeJaEnviouEmail(usuarioAlbanet);
 			if (!jaEnviouEmail) {
 				HttpServletRequest request = null;
