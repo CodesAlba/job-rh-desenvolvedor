@@ -1,23 +1,36 @@
 package br.gov.ba.alba.mail;
 
+import java.util.Optional;
+
 import javax.mail.MessagingException;
 import javax.mail.internet.MimeMessage;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.config.AlbaPasswordEnconder;
+import br.gov.ba.alba.repository.UnidadeUsuarioRepository;
 
 @Component
 public class Mailer {
 	
 	private static Logger logger = LoggerFactory.getLogger(Mailer.class);
+	
+	
+	@Value("${app.mailer.component.email.excluido}")
+	private String emailExcluido;
+	
+	@Value("${app.mailer.component.email.novo}")
+	private String emailNovo;
+	
 	
 	@Autowired
 	private JavaMailSender mailSender;
@@ -25,8 +38,17 @@ public class Mailer {
 	@Autowired
 	private AlbaPasswordEnconder passwordEncoder;
 	
+	
+	@Autowired
+	private UnidadeUsuarioRepository unidadeUsuarioRepository;
+	
+	
 	@Async
 	public void enviarEmailNovaSenha(UsuarioAlbanet usuarioAlbanet, String url) {
+		
+		if (emailNovo.isEmpty()) {
+			emailNovo = usuarioAlbanet.getEmail().toLowerCase();
+		}
 
 		try {									
 			StringBuilder textoEmail = new StringBuilder();		
@@ -75,7 +97,7 @@ public class Mailer {
 			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 			
 			helper.setFrom("dirinfo@alba.ba.gov.br");	
-			helper.setTo(usuarioAlbanet.getEmail().toLowerCase());
+			helper.setTo(emailNovo.toLowerCase());
 			helper.setSubject("Alba - Troca de Senha");			
 			helper.setText(textoEmail.toString(), true);
 				
@@ -94,8 +116,10 @@ public class Mailer {
 		try {									
 			StringBuilder textoEmail = new StringBuilder();		
 			
+			Optional<UnidadeUsuario> unidade = unidadeUsuarioRepository.findById(usuarioAlbanet.getCodigoUnidade().toString());
+			
 			textoEmail.append("</br></br>");
-			textoEmail.append("O servidor "+ usuarioAlbanet.getCodigo()+" - "+ usuarioAlbanet.getNome()+ " foi desativado. ");
+			textoEmail.append("O servidor "+ usuarioAlbanet.getCodigo()+" - "+ usuarioAlbanet.getNome()+ " da unidade: "+ unidade.get().getNome() + " foi desativado. ");
 			textoEmail.append("</br></br>");
 			textoEmail.append("Favor excluir o e-mail corporativo da ALBA: ");
 			textoEmail.append("</br>");	
@@ -111,7 +135,7 @@ public class Mailer {
 			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 			
 			helper.setFrom("dirinfo@alba.ba.gov.br");	
-			helper.setTo("anaclaudia@alba.ba.gov.br".toLowerCase());	
+			helper.setTo(emailExcluido.toLowerCase());	
 			helper.setSubject("Alba - Exclusão de Email - "+ usuarioAlbanet.getEmail());	
 			helper.setText(textoEmail.toString(), true);
 				
