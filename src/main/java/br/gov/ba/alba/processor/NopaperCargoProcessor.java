@@ -1,11 +1,17 @@
 package br.gov.ba.alba.processor;
 
 import org.springframework.batch.item.ItemProcessor;
+import org.springframework.beans.factory.annotation.Autowired;
 
+import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.al.albamodel.producao.UnidadeUsuario;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
+import br.gov.ba.alba.repository.UnidadeNopaperRepository;
 
 public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, NopaperCargoDTO> {
+	
+	@Autowired
+	private UnidadeNopaperRepository unidadeNopaperRepository; 
 	
 	private static final String ID_TIPO_CARGO_DEPUTADO =  "728b7c61-6829-4339-8043-07cc7d3acd3c";  //valor de produção
 	private static final String ID_TIPO_CARGO_SERVIDOR =  "e72b98d5-f748-42fd-abd6-6f93fd9433cd";  //valor de produção
@@ -17,6 +23,20 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 	@Override
 	public NopaperCargoDTO process(UnidadeUsuario unidadeUsuario) throws Exception {
 
+		NopaperCargoDTO nopaperCargoDTO = new NopaperCargoDTO();
+		
+		UnidadeNopaper unidadeNopaper = new UnidadeNopaper();
+		unidadeNopaper = unidadeNopaperRepository.findByExternalId(unidadeUsuario.getCodigo());
+		
+		if (unidadeNopaper == null) {
+			nopaperCargoDTO = setarnopaperCargoDTO(unidadeUsuario);
+		}		
+		return nopaperCargoDTO;
+	}
+	
+
+	public NopaperCargoDTO  setarnopaperCargoDTO(UnidadeUsuario unidadeUsuario) {
+		
 		NopaperCargoDTO nopaperCargoDTO = new NopaperCargoDTO();
 		
 		nopaperCargoDTO.setExternalId(unidadeUsuario.getCodigo());
@@ -36,9 +56,8 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 		
 		System.out.println("POSITIONS (Cargos) = "+nopaperCargoDTO.getExternalId()+ " unidade = "+ nopaperCargoDTO.getName() + " = " + nopaperCargoDTO.getTypeId());
 		
-		return nopaperCargoDTO;
+		return nopaperCargoDTO;		
 	}
 	
-
-
+	
 }

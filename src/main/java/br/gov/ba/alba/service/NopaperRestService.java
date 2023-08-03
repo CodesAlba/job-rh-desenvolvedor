@@ -1,5 +1,6 @@
 package br.gov.ba.alba.service;
 
+import java.net.SocketException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,7 +9,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.NoSuchMessageException;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -74,11 +80,11 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		this.metodo = metodo;
 
 		return gravacaoOk;
-	}
+	} 
 	
 
 	@Qualifier( value = "restTemplate")
-    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) {		
+    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException {		
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
@@ -93,9 +99,12 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 		}
 	}	
 
+
+	
 	
 	@Qualifier( value = "restTemplate")
-	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) {
+    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
 		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
 		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
@@ -110,8 +119,11 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	}
 	
 	
+	
+	
 	@Qualifier( value = "restTemplate")
-	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) {
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
@@ -144,13 +156,15 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	
 	@Qualifier( value = "restTemplate")
-    public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) {			
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+    public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {			
 		NopaperResquestPost nopaperResquestPost = nopaperParserService.nopaperParserCargo(nopaperCargoDTO);					
 		postForEntity(BASE_NOPAPER + "/positions/import", nopaperResquestPost, NopaperResquestPost.class);
 	}	
 
 	@Qualifier( value = "restTemplate")
-    public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) {
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+    public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 //		
 //		ObjectWriter ow1 = new ObjectMapper().writer().withDefaultPrettyPrinter();
 //		try {
@@ -179,7 +193,8 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	}
 		
 	@Qualifier( value = "restTemplate")
-    public Items getUsuarioNopaper(String externalId, String cpf) {		
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+    public Items getUsuarioNopaper(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {		
 		NopaperResquest nopaperRequest = new NopaperResquest();	
 		Items items = new Items();
 		
@@ -196,7 +211,7 @@ public class NopaperRestService extends RestService<NopaperCargoDTO> implements 
 	
 	
 	@Qualifier( value = "restTemplate")
-    public List<ItemsGrupo> getGrupoNopaper(int totalPaginas) {	
+    public List<ItemsGrupo> getGrupoNopaper(int totalPaginas)  {	
 		
 		NopaperResquestGrupo nopaperResquestGrupo = new NopaperResquestGrupo();	
 		

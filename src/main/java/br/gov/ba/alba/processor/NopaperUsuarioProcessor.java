@@ -1,11 +1,14 @@
 package br.gov.ba.alba.processor;
 
 
+import java.net.SocketException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.springframework.batch.item.ItemProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.NoSuchMessageException;
+import org.springframework.web.client.HttpServerErrorException;
 
 import br.gov.ba.al.albamodel.GrupoNopaper;
 import br.gov.ba.al.albamodel.UnidadeNopaper;
@@ -82,7 +85,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	}	
 	
 
-	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) {
+	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) throws HttpServerErrorException, SocketException, NoSuchMessageException {
 		
 		System.out.println("USUARIO = "+ userAlbanet.getCodigo());
 		
@@ -102,13 +105,14 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setName(userAlbanet.getNome());
 		nopaperUsuarioDTO.setEmail(userAlbanet.getEmail());
 		nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail());
-		nopaperUsuarioDTO.setUserStatusId(STATUS_ID);
+		nopaperUsuarioDTO.setUserStatusId(STATUS_ID);		
 		
-		if (userAlbanet.getStatus().equals("A")) {
-			nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
-		}else {
-			nopaperUsuarioDTO.setStatus(STATUS_DISABLED);   	
-		}
+		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
+		if  (userAlbanet.getStatus().equals("D"))   { 
+			if (userAlbanet.getCodigo().toString().equals(items.getUserName()) ) {
+				nopaperUsuarioDTO.setStatus(STATUS_DISABLED); 				
+			} 
+		}		
 		
 		nopaperUsuarioDTO.setLegalType(LEGAL_TYPE);
 		nopaperUsuarioDTO.setIdCard(ID_CARD);

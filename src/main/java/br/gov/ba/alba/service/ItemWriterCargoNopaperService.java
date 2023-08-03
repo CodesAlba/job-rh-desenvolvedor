@@ -18,8 +18,10 @@ public class ItemWriterCargoNopaperService implements ItemWriter<NopaperCargoDTO
 	@Override
 	public void write(List<? extends NopaperCargoDTO> items) throws Exception {	
 		
-		for (NopaperCargoDTO nopaperCargoDTO : items) {		
-			writeNopaperService.postCargoNopaper(nopaperCargoDTO);	
+		for (NopaperCargoDTO nopaperCargoDTO : items) {	
+			if  (nopaperCargoDTO != null) {
+				writeNopaperService.postCargoNopaper(nopaperCargoDTO);	
+			}
 		}		
 	 }
 
