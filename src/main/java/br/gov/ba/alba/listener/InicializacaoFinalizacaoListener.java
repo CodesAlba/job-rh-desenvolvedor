@@ -15,15 +15,18 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import br.gov.ba.alba.form.AutenticacaoForm;
-import br.gov.ba.alba.repository.EmailTemporariaRepository;
 import br.gov.ba.alba.service.ControleSincronizacaoRhService;
-import br.gov.ba.alba.service.NopaperRestService;
 import br.gov.ba.alba.service.ReadRHService;
+import io.micrometer.core.instrument.MeterRegistry;
+
 
 @Component
 public class InicializacaoFinalizacaoListener extends JobExecutionListenerSupport {
 
 	private static final Logger log = LoggerFactory.getLogger(InicializacaoFinalizacaoListener.class);
+	
+    @Autowired
+    private MeterRegistry meterRegistry;
 	
     @Autowired	
 	@Qualifier("entityManagerFactory")
@@ -73,4 +76,9 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
 
 		}
 	}
+	
+    public void afterJobExecution(JobExecution jobExecution) {
+        meterRegistry.counter("batch.job.records.processed").increment();
+    }
+	
 }

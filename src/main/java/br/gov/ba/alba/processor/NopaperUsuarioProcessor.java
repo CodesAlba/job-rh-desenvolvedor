@@ -110,7 +110,8 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
 		if  (userAlbanet.getStatus().equals("D"))   { 
 			if (userAlbanet.getCodigo().toString().equals(items.getUserName()) ) {
-				nopaperUsuarioDTO.setStatus(STATUS_DISABLED); 				
+				nopaperUsuarioDTO.setStatus(STATUS_DISABLED); 	
+				System.out.println("====================INATIVO MESMO CADASTRO=================>"+userAlbanet.getCodigo());
 			} 
 		}		
 		
