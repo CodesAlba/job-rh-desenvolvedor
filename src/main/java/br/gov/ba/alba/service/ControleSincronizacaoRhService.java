@@ -102,7 +102,7 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 			if (!(servidorSincronizacaoRh.getEmail() == null)) {
 				if (userAlbanet.getEmail() == null) {
 					servidorAtualizado = false;
-				} else if (!servidorSincronizacaoRh.getEmail().trim().equals(userAlbanet.getEmail().trim())
+			    } else if (!servidorSincronizacaoRh.getEmail().toLowerCase().trim().equals(userAlbanet.getEmail().trim().toLowerCase())						
 						&& !(userAlbanet.getEmail().trim().contains("@alba.ba.gov.br"))
 						&& !(userAlbanet.getEmail().trim().contains("@ALBA.BA.GOV.BR"))) {
 					servidorAtualizado = false;
