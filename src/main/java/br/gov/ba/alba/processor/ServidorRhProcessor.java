@@ -60,7 +60,7 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 			if (servidor.getEmail() == null) {
 				logService.gerarLog(matricula, servidorDTO.getEmail(), servidor.getEmail() );
 				atualiza = true;
-			} else if (!servidorDTO.getEmail().trim().equals(servidor.getEmail().trim())
+			} else if (!servidorDTO.getEmail().toLowerCase().trim().equals(servidor.getEmail().toLowerCase().trim())
 					&& !(servidor.getEmail().toString().contains("@alba.ba.gov.br"))
 					&& !(servidor.getEmail().toString().contains("@ALBA.BA.GOV.BR"))) {
 				atualiza = true;

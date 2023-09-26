@@ -31,7 +31,7 @@ public class EmailExclusaoProcessor implements ItemProcessor<UsuarioAlbanet, Ema
 		Long quantidadeDias = null;		
 		quantidadeDias = calcularQuantidadeDias(usuarioAlbanet); 
 		
-		if (quantidadeDias > 30L  &&  quantidadeDias > 40L) {			
+		if (quantidadeDias > 30L  &&  quantidadeDias < 41L) {			
 			Boolean jaEnviouEmail = emailTemporariaRepository.verificarSeJaEnviouEmail(usuarioAlbanet);
 			if (!jaEnviouEmail) {
 				HttpServletRequest request = null;

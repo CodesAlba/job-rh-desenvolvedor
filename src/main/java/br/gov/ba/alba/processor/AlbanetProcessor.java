@@ -36,9 +36,7 @@ public class AlbanetProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 		}else if(userAlbanet.isSincronizacao()) {
 			userAlbanet = usuarioAlbanetService.setarDadosDoUsuarioAlbanetUpdate(userAlbanet, servidorSincronizacaoRh);
 		}
-
-		return userAlbanet;
-		
+		return userAlbanet;		
 	}	
 	
 

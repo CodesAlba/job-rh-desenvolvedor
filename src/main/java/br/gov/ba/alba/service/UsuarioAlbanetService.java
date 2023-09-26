@@ -60,7 +60,13 @@ public class UsuarioAlbanetService {
 		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
-		userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());
+		
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());	
+		}else {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
+		}
+		
 		userAlbanet.setSincronizacao(true);
 
 		return userAlbanet;		
@@ -114,7 +120,7 @@ public class UsuarioAlbanetService {
 			}
 		}		
 		
-		if (servidorSincronizacaoRh.getLotacao_id().equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
+		if (lotacao.equals(REDA_REG_ESP_DE_DIREITO_ADMINISTRAT) ) {
 			UsuarioAlbanet usuarioReda = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 			if (usuarioReda != null) {
 				lotacao = usuarioReda.getLotacao();

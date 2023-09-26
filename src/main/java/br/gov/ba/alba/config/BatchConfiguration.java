@@ -236,8 +236,7 @@ public class BatchConfiguration {
             
             .end()  
             .build();
-    }
-	
+    }	
  
     
     @Bean

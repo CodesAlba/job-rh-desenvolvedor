@@ -103,8 +103,15 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setRegistration(userAlbanet.getCodigo().toString());
 		nopaperUsuarioDTO.setDocument(userAlbanet.getCpf());
 		nopaperUsuarioDTO.setName(userAlbanet.getNome());
-		nopaperUsuarioDTO.setEmail(userAlbanet.getEmail());
-		nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail());
+				
+		if (userAlbanet.getEmail() == null ) {
+			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail());
+			nopaperUsuarioDTO.setEmail(userAlbanet.getEmail());
+		}else {
+			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail().toLowerCase());
+			nopaperUsuarioDTO.setEmail(userAlbanet.getEmail().toLowerCase());
+		}	
+		
 		nopaperUsuarioDTO.setUserStatusId(STATUS_ID);		
 		
 		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);

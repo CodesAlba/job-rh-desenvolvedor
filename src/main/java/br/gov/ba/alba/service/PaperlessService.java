@@ -125,7 +125,12 @@ public class PaperlessService {
 		usuarioPaperless.setLoginUsuario(servidorSincronizacaoRh.getCodigo());
 		usuarioPaperless.setNomeUsuario(servidorSincronizacaoRh.getNome());
 		usuarioPaperless.setSituacaoUsuario(situacaoUsuarioAtivo);	
-		usuarioPaperless.setEmailUsuario(servidorSincronizacaoRh.getEmail());
+		
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			usuarioPaperless.setEmailUsuario(servidorSincronizacaoRh.getEmail());
+		}else {
+			usuarioPaperless.setEmailUsuario(servidorSincronizacaoRh.getEmail().toLowerCase());
+		}
 		usuarioPaperless.setRespCriacaoUsuario("Job Batch ALBA");
 		
 		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(servidorSincronizacaoRh.getLotacao_id());
