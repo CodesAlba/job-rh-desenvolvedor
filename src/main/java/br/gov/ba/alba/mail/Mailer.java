@@ -46,8 +46,10 @@ public class Mailer {
 	@Async
 	public void enviarEmailNovaSenha(UsuarioAlbanet usuarioAlbanet, String url) {
 		
+		String emailEnvio = null;
+		
 		if (emailNovo.isEmpty()) {
-			emailNovo = usuarioAlbanet.getEmail().toLowerCase();
+			emailEnvio = usuarioAlbanet.getEmail().toLowerCase();
 		}
 
 		try {									
@@ -97,7 +99,7 @@ public class Mailer {
 			MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
 			
 			helper.setFrom("dirinfo@alba.ba.gov.br");	
-			helper.setTo(emailNovo.toLowerCase());
+			helper.setTo(emailEnvio.toLowerCase());
 			helper.setSubject("Alba - Troca de Senha");			
 			helper.setText(textoEmail.toString(), true);
 				
