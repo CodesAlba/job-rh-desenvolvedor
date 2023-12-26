@@ -210,16 +210,16 @@ public class BatchConfiguration {
            	.incrementer(new RunIdIncrementer())
             .listener(listener)      
           
-            .start(servicoRhStep) 
-            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
-            	.from(decider(readRHService)).on("STOPPED").end()            	
-            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
-            	
-            .next(enviarEmailExclusaoStep)
-            	  
-            .next(usuarioAlbanetStep)
-            .next(fotoUsuarioStep)
-            .next(acessoUsuarioStep)
+//            .start(servicoRhStep) 
+//            	.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)   
+//            	.from(decider(readRHService)).on("STOPPED").end()            	
+//            	.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)             	
+//            	
+//            .next(enviarEmailExclusaoStep)
+//            	  
+//            .next(usuarioAlbanetStep)
+//            .next(fotoUsuarioStep)
+//            .next(acessoUsuarioStep)
            
 //            .next(catracaPessoaStep)
 //            .next(catracaCredencialPessoaStep)
@@ -228,13 +228,18 @@ public class BatchConfiguration {
 //            .next(paperlessUsuarioStep)            
 //            .next(paperlessUsuarioPerfilStep)           
 //            
-//            .next(nopeperCargoStep)     
-//   	        .next(nopeperGrupoStep) 
-//    	    .next(nopeperCarregarTabelaUnidadeStep) 
+
+//            .start(nopeperCargoStep)     
+     	      .start(nopeperGrupoStep) 
+     	      
+//    	      .next(nopeperCarregarTabelaUnidadeStep) 
 //            .next(nopeperCarregarTabelaGrupoStep)
 //            .next(nopeperUsuarioStep)  
             
-            .end()  
+            
+            
+            
+//            .end()  
             .build();
     }	
  

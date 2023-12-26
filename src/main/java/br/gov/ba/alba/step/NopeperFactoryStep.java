@@ -44,7 +44,7 @@ public class NopeperFactoryStep {
 			@Qualifier("unidadeNopaperItemWriter") ItemWriter< List<UnidadeNopaper>>  unidadeNopaperItemWriter )  {   
             return stepBuilderFactory
             	.get("nopeperCarregarTabelaUnidadeStep")
-            	.<UnidadeUsuario,  List<UnidadeNopaper>>chunk(500)
+            	.<UnidadeUsuario,  List<UnidadeNopaper>>chunk(1)
                 .reader(unidadeItemReader)
                 .processor(nopaperCargoGetProcessor)
                 .writer(unidadeNopaperItemWriter)

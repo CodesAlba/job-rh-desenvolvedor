@@ -14,6 +14,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 import br.gov.ba.alba.form.AutenticacaoForm;
 import br.gov.ba.alba.service.ControleSincronizacaoRhService;
 import br.gov.ba.alba.service.ReadRHService;
@@ -48,7 +50,12 @@ public class InicializacaoFinalizacaoListener extends JobExecutionListenerSuppor
     public void beforeJob(JobExecution jobExecution) {    	
         if (jobExecution.getStatus() == BatchStatus.STARTED) {         	
 //			emailTemporariaRepository.deletarLinhasTabelaEmail();			
-            readRHService.configurarLeitura(AutenticacaoForm.USUARIO, AutenticacaoForm.SENHA, "/lista-servidores?page=", "/lista-lotacoes","POST",""); 
+            try {
+				readRHService.configurarLeitura(AutenticacaoForm.USUARIO, AutenticacaoForm.SENHA, "/lista-servidores?page=", "/lista-lotacoes","POST","");
+			} catch (JsonProcessingException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} 
             log.info("##### BeforeJob ##### ------- JOB SpringBatch Iniciado --------!!!");
         } else {
             log.info("##### BeforeJob ##### ------- JOB SpringBatch NÂO Iniciado --------!!!");

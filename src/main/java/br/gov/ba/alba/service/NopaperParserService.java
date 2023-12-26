@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import br.gov.ba.alba.dto.Items;
+import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUserGroupDTO;
@@ -23,17 +23,17 @@ public class NopaperParserService {
 		
 		NopaperResquestPost nopaperRequest = new NopaperResquestPost();
 		
-		List<Items> items = new ArrayList<>();
+		List<ItemsCargo> items = new ArrayList<>();
 		
-		Items item = new Items();
+		ItemsCargo item = new ItemsCargo();
 		
-//		item.setDescription(nopaperCargoDTO.getDescription());
-//		item.setExternalId(nopaperCargoDTO.getExternalId());
-//		item.setName(nopaperCargoDTO.getName());
+		item.setDescription(nopaperCargoDTO.getDescription());
+		item.setExternalId(nopaperCargoDTO.getExternalId());
+		item.setName(nopaperCargoDTO.getName());
 //		item.setOrder(nopaperCargoDTO.getOrder());
-//		item.setTypeId(nopaperCargoDTO.getTypeId());
-//		item.setTypeName(nopaperCargoDTO.getTypeName());
-//		items.add(item);
+		item.setTypeId(nopaperCargoDTO.getTypeId());
+		item.setTypeName(nopaperCargoDTO.getTypeName());
+		items.add(item);
 		
 		nopaperRequest.setItems(items);		
 		

@@ -5,13 +5,13 @@ import java.util.List;
 
 public class NopaperResquestPost  implements Serializable{
 	
-	private List<Items> items;
+	private List<ItemsCargo> items;
 
-	public List<Items> getItems() {
+	public List<ItemsCargo> getItems() {
 		return items;
 	}
 
-	public void setItems(List<Items> items) {
+	public void setItems(List<ItemsCargo> items) {
 		this.items = items;
 	}
 

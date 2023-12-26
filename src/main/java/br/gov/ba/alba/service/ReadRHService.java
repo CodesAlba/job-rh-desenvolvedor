@@ -27,6 +27,7 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 
@@ -51,10 +52,8 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 	@Value("${app.restservice.base.rh}")
 	private String BASE_RH;
 	
-//	@Autowired(required=true)
-//	private RestTemplate restTemplate;	
-	
-
+	@Autowired(required=true)
+	private RestTemplate restTemplate;	
 	
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(ReadRHService.class);
@@ -75,7 +74,7 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 	
 	
 	@Override
-	public boolean configurarLeitura(String usuario, String senha, String url, String urlLotacao, String metodo, String... parmetros) {		
+	public boolean configurarLeitura(String usuario, String senha, String url, String urlLotacao, String metodo, String... parmetros) throws JsonMappingException, JsonProcessingException {		
 		
 		if ( usuario.isEmpty() || senha.isEmpty() ) {
 			retornoConfigurarLeitura = false;
@@ -131,9 +130,7 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 	}
 	
 	
-	private void calculoTotalPaginas() {
-		
-		RestTemplate restTemplate = new RestTemplate();
+	private void calculoTotalPaginas() throws JsonMappingException, JsonProcessingException {
 
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
@@ -150,21 +147,21 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
 		}		
-		ResponseEntity<DadosServidorDTO> response = restTemplate.exchange(
-		        url,
-		        HttpMethod.POST,
-		        requestEnty,
-		        DadosServidorDTO.class);	
 		
-		DadosServidorDTO dadosServidorDTO = response.getBody();
+		String response = restTemplate.exchange(url, HttpMethod.POST, requestEnty, String.class).getBody();
+
+		ObjectMapper objectMapper = new ObjectMapper();
+		DadosServidorDTO dadosServidorDTO = objectMapper.readValue(response, DadosServidorDTO.class);
 		
 		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
 		setTotalPaginas(totalPaginas);
+		
+		System.out.println("=======JOB SINCRONIZAÇÂO - TOTAL DE PAGINAS ======> " + totalPaginas);		
 	}
 	
 
 	@Override
-	public void refreshConfig() {
+	public void refreshConfig() throws JsonMappingException, JsonProcessingException {
 		boolean configurarLeitura = this.configurarLeitura(this.usuario, this.senha, this.url, this.metodo, null);
 		if(!configurarLeitura) {
 			throw new MetodoInvalidoException("Não foi possível reset nas configurações");
@@ -203,12 +200,7 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 	@Override
 	@Qualifier( value = "restTemplate")
     @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException {
-		
-		RestTemplate restTemplate = new RestTemplateBuilder()
-		        .additionalMessageConverters(new MappingJackson2HttpMessageConverter()) 
-		        .additionalMessageConverters(new StringHttpMessageConverter(StandardCharsets.UTF_8)) 
-		        .build();
+	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException, JsonMappingException, JsonProcessingException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
 		
@@ -220,12 +212,10 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		
         String url = BASE_RH + getUrl() + pagina; 
         
-		ResponseEntity<DadosServidorDTO> response = restTemplate.exchange(
-		        url,
-		        HttpMethod.POST,
-		        requestEnty,
-		        DadosServidorDTO.class);        
-        DadosServidorDTO dadosServidorDTO = response.getBody();	   	
+		String response = restTemplate.exchange(url, HttpMethod.POST, requestEnty, String.class).getBody();
+
+		ObjectMapper objectMapper = new ObjectMapper();
+		DadosServidorDTO dadosServidorDTO = objectMapper.readValue(response, DadosServidorDTO.class);   	
 		
 //		DadosServidorDTO dadosServidorDTO = postForEntity(BASE_RH+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
 		
@@ -233,8 +223,9 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
 		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
-			servidorDTO.setPagina(pagina);			
+			servidorDTO.setPagina(pagina);		
 		}	
+		
 		return listaServidorDTO;
 	}
 

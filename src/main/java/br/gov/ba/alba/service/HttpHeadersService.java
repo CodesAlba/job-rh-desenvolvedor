@@ -21,7 +21,7 @@ public class HttpHeadersService {
 		HttpHeaders headers = new HttpHeaders();
 		headers.setAccept(Arrays.asList(MediaType.APPLICATION_JSON));
 		headers.setContentType(MediaType.APPLICATION_JSON);
-		headers.setBearerAuth(bearerAuthNopaper);
+		headers.setBasicAuth(bearerAuthNopaper);
 
 		return headers;
 	}
