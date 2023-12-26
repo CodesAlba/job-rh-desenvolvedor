@@ -6,6 +6,10 @@ import java.util.List;
 public class NopaperResquestGrupo  implements Serializable{
 	
 	private ValueGrupo value;
+	
+	
+	
+	
 
 	public ValueGrupo getValue() {
 		return value;

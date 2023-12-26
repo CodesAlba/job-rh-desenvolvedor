@@ -1,6 +1,7 @@
 package br.gov.ba.alba.service;
 
 import java.net.SocketException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -10,7 +11,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.NoSuchMessageException;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.retry.annotation.Recover;
@@ -18,6 +25,10 @@ import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectWriter;
 
 import br.gov.ba.alba.dto.DadosLotacaoDTO;
 import br.gov.ba.alba.dto.DadosServidorDTO;
@@ -29,16 +40,22 @@ import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
 
+
 @Service
 @EnableRetry
-public class ReadRHService  extends RestService<DadosServidorDTO>
-                            implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
+public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
+	
+	@Autowired
+	public HttpHeadersService httpHeadersService;
 	
 	@Value("${app.restservice.base.rh}")
 	private String BASE_RH;
 	
-	@Autowired(required=true)
-	private RestTemplate restTemplate;	
+//	@Autowired(required=true)
+//	private RestTemplate restTemplate;	
+	
+
+	
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(ReadRHService.class);
 	private String usuario;
@@ -113,12 +130,34 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 		return getTotalPaginas();
 	}
 	
+	
 	private void calculoTotalPaginas() {
+		
+		RestTemplate restTemplate = new RestTemplate();
+
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());		
 		
-		DadosServidorDTO dadosServidorDTO =  postForEntity(BASE_RH + getUrl() +PAGINA_INCIAL, autenticacaoForm, DadosServidorDTO.class);
+        String url = BASE_RH + getUrl() +PAGINA_INCIAL;        
+       
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm, null);		
+	
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}		
+		ResponseEntity<DadosServidorDTO> response = restTemplate.exchange(
+		        url,
+		        HttpMethod.POST,
+		        requestEnty,
+		        DadosServidorDTO.class);	
+		
+		DadosServidorDTO dadosServidorDTO = response.getBody();
+		
 		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
 		setTotalPaginas(totalPaginas);
 	}
@@ -165,19 +204,37 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	@Qualifier( value = "restTemplate")
     @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
 	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException {
+		
+		RestTemplate restTemplate = new RestTemplateBuilder()
+		        .additionalMessageConverters(new MappingJackson2HttpMessageConverter()) 
+		        .additionalMessageConverters(new StringHttpMessageConverter(StandardCharsets.UTF_8)) 
+		        .build();
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
+		
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
-		DadosServidorDTO dadosServidorDTO = postForEntity(BASE_RH+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);	
+		
+        String url = BASE_RH + getUrl() + pagina; 
+        
+		ResponseEntity<DadosServidorDTO> response = restTemplate.exchange(
+		        url,
+		        HttpMethod.POST,
+		        requestEnty,
+		        DadosServidorDTO.class);        
+        DadosServidorDTO dadosServidorDTO = response.getBody();	   	
+		
+//		DadosServidorDTO dadosServidorDTO = postForEntity(BASE_RH+getUrl() + pagina, autenticacaoForm, DadosServidorDTO.class);
+		
         log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina );
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
 		
 		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
 			servidorDTO.setPagina(pagina);			
-		}
-	
+		}	
 		return listaServidorDTO;
 	}
 
@@ -190,11 +247,31 @@ public class ReadRHService  extends RestService<DadosServidorDTO>
 	
 	@Override
 	public 	List<LotacaoDTO> readCollectionLotacao(int pagina) {	
-		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();		
+		
+		RestTemplate restTemplate = new RestTemplateBuilder()
+		        .additionalMessageConverters(new MappingJackson2HttpMessageConverter()) // For JSON conversion
+		        .additionalMessageConverters(new StringHttpMessageConverter(StandardCharsets.UTF_8)) // For HTML conversion
+		        .build();
+		
+		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();	
+		
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());		
-		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(BASE_RH+getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
+		autenticacaoForm.setPassword(getSenha());
+		
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);	
+		
+        String url = BASE_RH+getUrlLotacao(); 
+        
+		ResponseEntity<DadosLotacaoDTO> response = restTemplate.exchange(
+		        url,
+		        HttpMethod.POST,
+		        requestEnty,
+		        DadosLotacaoDTO.class);        
+		DadosLotacaoDTO dadosLotacaoDTO = response.getBody();	   	
+		
+//		DadosLotacaoDTO dadosLotacaoDTO =  postForEntity(BASE_RH+getUrlLotacao(), autenticacaoForm, DadosLotacaoDTO.class);	
+		
 		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
 
 		return listaLotacaoDTO;
