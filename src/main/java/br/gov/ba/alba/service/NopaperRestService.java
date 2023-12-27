@@ -217,6 +217,7 @@ public class NopaperRestService  implements ControlWrite {
 			
 		return nopaperRequestCargo.getValue().getItems();
 	}
+	
 		
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))

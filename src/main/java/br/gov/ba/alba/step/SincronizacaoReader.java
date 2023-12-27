@@ -52,7 +52,7 @@ public class SincronizacaoReader {
 	@Qualifier("lotacaoDTOItemReader")
     @Bean(destroyMethod="")
     @StepScope
-	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService)  {
+	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService) throws JsonMappingException, JsonProcessingException  {
 		List<LotacaoDTO> listaLotacaoDTO = readRHService.readCollectionLotacao(readRHService.obterPaginaCorrente());
 		return new ListItemReader<>(listaLotacaoDTO);
 	}	
