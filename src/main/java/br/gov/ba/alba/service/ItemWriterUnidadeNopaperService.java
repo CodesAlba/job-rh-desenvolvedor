@@ -33,7 +33,7 @@ public class ItemWriterUnidadeNopaperService implements ItemWriter< List<Unidade
 			 writer.afterPropertiesSet();	
 			 
 			 for (UnidadeNopaper list : o) {
-				System.out.println("ITEMS======>"+list.getCodigoUnidade()+" = "+ list.getExternalId()+ " = "+ list.getIdNopaper()+" = "+list.getNomeNopaper());
+				System.out.println("Unidades ======>"+list.getCodigoUnidade()+" = "+ list.getExternalId()+ " = "+ list.getIdNopaper()+" = "+list.getNomeNopaper());
 			}
 			 
 			 if (!o.isEmpty()) {

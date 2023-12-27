@@ -10,9 +10,13 @@ import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.item.database.JdbcCursorItemReader;
 import org.springframework.batch.item.support.ListItemReader;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.NoSuchMessageException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpServerErrorException;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
 
 import br.gov.ba.al.albamodel.producao.Lotacao;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
@@ -39,7 +43,7 @@ public class SincronizacaoReader {
 	@Qualifier("servidorItemReader")
 	@Bean(destroyMethod = "")
 	@StepScope
-	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) throws HttpServerErrorException, SocketException {
+	public ListItemReader<ServidorDTO> simpleReader(@Qualifier("readRHService") ReadRHService readRHService) throws HttpServerErrorException, SocketException, JsonMappingException, JsonProcessingException, NoSuchMessageException {
 			List<ServidorDTO> listaServidorDTO = readRHService.readCollection(readRHService.obterPaginaCorrente());	
 			return new ListItemReader<>(listaServidorDTO);	
 	}	
@@ -48,7 +52,7 @@ public class SincronizacaoReader {
 	@Qualifier("lotacaoDTOItemReader")
     @Bean(destroyMethod="")
     @StepScope
-	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService)  {
+	public ListItemReader<LotacaoDTO> simpleReaderLotacao(@Qualifier("readRHService") ReadRHService readRHService) throws JsonMappingException, JsonProcessingException  {
 		List<LotacaoDTO> listaLotacaoDTO = readRHService.readCollectionLotacao(readRHService.obterPaginaCorrente());
 		return new ListItemReader<>(listaLotacaoDTO);
 	}	

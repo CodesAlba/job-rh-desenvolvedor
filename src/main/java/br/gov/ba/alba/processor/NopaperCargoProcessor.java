@@ -18,14 +18,15 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 	private static final String UNIDADE_DEPUTADO  =  "1";	
 	private Integer order = 0;
 	
+//	private static final String ID_TIPO_CARGO_SERVIDOR =  "75da0016-cfb0-40e8-8449-b115199541ee";  //valor de homologação
 	
 
 	@Override
 	public NopaperCargoDTO process(UnidadeUsuario unidadeUsuario) throws Exception {
 
-		NopaperCargoDTO nopaperCargoDTO = new NopaperCargoDTO();
-		
+		NopaperCargoDTO nopaperCargoDTO = new NopaperCargoDTO();		
 		UnidadeNopaper unidadeNopaper = new UnidadeNopaper();
+		
 		unidadeNopaper = unidadeNopaperRepository.findByExternalId(unidadeUsuario.getCodigo());
 		
 		if (unidadeNopaper == null) {

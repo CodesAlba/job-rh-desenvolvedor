@@ -16,7 +16,7 @@ public class DadosServidorDTO implements Serializable {
 	private ServidorDTO[] data;
 	
 
-	public ServidorDTO[] getData() {
+	public ServidorDTO[] getData() {    
 		return data;
 	}
 
