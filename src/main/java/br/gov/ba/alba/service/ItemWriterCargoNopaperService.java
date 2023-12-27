@@ -20,9 +20,6 @@ public class ItemWriterCargoNopaperService implements ItemWriter<NopaperCargoDTO
 		
 		for (NopaperCargoDTO nopaperCargoDTO : items) {	
 			if  (nopaperCargoDTO.getExternalId() != null) {
-				
-				System.out.println("======WRITE====== EXTERNAL-ID ==========> " + nopaperCargoDTO.getName() + " = " +nopaperCargoDTO.getExternalId() );
-				
 				writeNopaperService.postCargoNopaper(nopaperCargoDTO);	
 			}
 		}		
