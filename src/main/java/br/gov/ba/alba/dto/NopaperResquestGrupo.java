@@ -1,22 +1,21 @@
 package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
-import java.util.List;
+
 
 public class NopaperResquestGrupo  implements Serializable{
 	
-	private ValueGrupo value;
-	
-	
-	
-	
+	private ValueGrupo data;
 
-	public ValueGrupo getValue() {
-		return value;
+	public ValueGrupo getData() {
+		return data;
 	}
 
-	public void setValue(ValueGrupo value) {
-		this.value = value;
-	}	
+	public void setData(ValueGrupo data) {
+		this.data = data;
+	}
+	
+	
+	
 
 }

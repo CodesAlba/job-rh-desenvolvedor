@@ -28,20 +28,20 @@ public class NopaperCargoGetProcessor implements ItemProcessor<UnidadeUsuario, L
 		if (item.getCodigo().contentEquals("1")) {	
 			List<ItemsCargo>  cargos = writeNopaperService.getCargoNopaper();	
 			for (ItemsCargo items : cargos) {		
-				if (items.getExternalId() != null) {						
+//				if (items.getExternalId() != null) {						
 					UnidadeNopaper unidade = new UnidadeNopaper();						
-					unidade = unidadeNopaperRepository.findByExternalId(items.getExternalId());
+//					unidade = unidadeNopaperRepository.findByExternalId(items.getExternalId());
 					if (unidade == null) {
-						unidade.setCodigoUnidade(Long.parseLong(items.getExternalId()));
-						unidade.setExternalId(items.getExternalId());
-						unidade.setIdNopaper(items.getId());
+//						unidade.setCodigoUnidade(Long.parseLong(items.getExternalId()));
+//						unidade.setExternalId(items.getExternalId());
+//						unidade.setIdNopaper(items.getId());
 						unidade.setNomeNopaper(items.getName());
-						unidade.setTypeIdNopaper(items.getTypeId());	
+//						unidade.setTypeIdNopaper(items.getTypeId());	
 						listaUnidades.add(unidade);								
 					}
 				}
 			}			
-		}		
+//		}		
 		return listaUnidades;
 	}
 	

@@ -5,17 +5,17 @@ import java.util.List;
 
 public class NopaperResquestCargo  implements Serializable{
 	
-	private ValueCargo value;
-	
-	
+	private ValueCargo data;
+
+	public ValueCargo getData() {
+		return data;
+	}
+
+	public void setData(ValueCargo data) {
+		this.data = data;
+	}
 	
 
-	public ValueCargo getValue() {
-		return value;
-	}
-	public void setValue(ValueCargo value) {
-		this.value = value;
-	}
 
 	
 

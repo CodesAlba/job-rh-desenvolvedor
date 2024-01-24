@@ -22,13 +22,12 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	private boolean isPreRegistration;
 	private String externalId;	
 	private boolean integrateLinksManually;	
-	private String userAccountTypeName;
-	private String userAccountTypeId;
+//	private String userAccountTypeName;
+//	private String userAccountTypeId;
 	private String email;
 	private String institutionalEmail;
 	private String userStatusId;
-	private String idCardIssuer;
-	
+	private String idCardIssuer;	
 	
 	private String primaryUserGroupId;	
 	private PrimaryUserGroup primaryUserGroup;	
@@ -117,18 +116,6 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	}
 	public void setIntegrateLinksManually(boolean integrateLinksManually) {
 		this.integrateLinksManually = integrateLinksManually;
-	}
-	public String getUserAccountTypeName() {
-		return userAccountTypeName;
-	}
-	public void setUserAccountTypeName(String userAccountTypeName) {
-		this.userAccountTypeName = userAccountTypeName;
-	}
-	public String getUserAccountTypeId() {
-		return userAccountTypeId;
-	}
-	public void setUserAccountTypeId(String userAccountTypeId) {
-		this.userAccountTypeId = userAccountTypeId;
 	}
 	public String getEmail() {
 		return email;

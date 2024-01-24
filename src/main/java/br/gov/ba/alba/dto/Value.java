@@ -9,7 +9,6 @@ public class Value  implements Serializable{
 
 	private List<Items> items;
 	
-	
 
 	public Integer getTotalItems() {
 		return totalItems;

@@ -1,10 +1,9 @@
 package br.gov.ba.alba.dto;
 
-import java.time.LocalDateTime;
 
 public class NopaperGrupoDTO {
 	
-	private String typeName;	
+//	private String typeName;	
 	private String status;	
 	private String name;	
 	private String description;
@@ -15,13 +14,6 @@ public class NopaperGrupoDTO {
 	private String beginDate;
 	private String endDate;
 	
-	
-	public String getTypeName() {
-		return typeName;
-	}
-	public void setTypeName(String typeName) {
-		this.typeName = typeName;
-	}
 	public String getStatus() {
 		return status;
 	}
@@ -63,8 +55,7 @@ public class NopaperGrupoDTO {
 	}
 	public void setExternalId(String externalId) {
 		this.externalId = externalId;
-	}	
-	
+	}
 	public String getBeginDate() {
 		return beginDate;
 	}
@@ -77,31 +68,6 @@ public class NopaperGrupoDTO {
 	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
-	
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + ((externalId == null) ? 0 : externalId.hashCode());
-		return result;
-	}
-	
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		NopaperGrupoDTO other = (NopaperGrupoDTO) obj;
-		if (externalId == null) {
-			if (other.externalId != null)
-				return false;
-		} else if (!externalId.equals(other.externalId))
-			return false;
-		return true;
-	}
-	
+
 
 }

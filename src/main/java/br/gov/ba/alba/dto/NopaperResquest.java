@@ -5,14 +5,16 @@ import java.util.List;
 
 public class NopaperResquest  implements Serializable{
 	
-	private Value value;
+	private Value data;
 
-	public Value getValue() {
-		return value;
+	public Value getData() {
+		return data;
 	}
 
-	public void setValue(Value value) {
-		this.value = value;
-	}	
+	public void setData(Value data) {
+		this.data = data;
+	}
+
+	
 
 }

@@ -17,8 +17,7 @@ public class NopaperCargoDTO implements Serializable {
 	  private String typeName;
 	  
 	  
-    public NopaperCargoDTO() {
-		  
+    public NopaperCargoDTO() {		  
 	}
 	  
 

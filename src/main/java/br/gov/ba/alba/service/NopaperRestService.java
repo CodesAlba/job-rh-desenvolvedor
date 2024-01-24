@@ -24,16 +24,18 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 
+import br.gov.ba.al.albamodel.GrupoNopaper;
+import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.dto.ItemsGrupo;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
+import br.gov.ba.alba.dto.NopaperResponse;
 import br.gov.ba.alba.dto.NopaperResquest;
 import br.gov.ba.alba.dto.NopaperResquestCargo;
 import br.gov.ba.alba.dto.NopaperResquestGrupo;
 import br.gov.ba.alba.dto.NopaperResquestPost;
-import br.gov.ba.alba.dto.NopaperUserGroupDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
@@ -47,6 +49,12 @@ public class NopaperRestService  implements ControlWrite {
 	
 	@Autowired
 	public HttpHeadersService httpHeadersService;
+	
+	@Autowired
+	private UnidadeNopaperService unidadeNopaperService;
+	
+	@Autowired
+	private GrupoNopaperService grupoNopaperService;
 	
 	@Value("${app.restservice.base.nopaper}")
 	private String BASE_NOPAPER;
@@ -116,7 +124,7 @@ public class NopaperRestService  implements ControlWrite {
 		
 		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
 		
-        String url = BASE_NOPAPER + "/users/import";        
+        String url = BASE_NOPAPER + "/users/"+nopaperUsuarioUpdateDTO.getId();        
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
 		
@@ -126,34 +134,20 @@ public class NopaperRestService  implements ControlWrite {
 				System.out.println(json);
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
-		}		
-        restTemplate.postForEntity(url, requestEnty, NopaperUsuarioUpdateDTO.class);		
+		}	        
+        restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
 	}
-	
-	
 	
 	
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
 	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
-		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
 		
         String url = BASE_NOPAPER + "/users/import";        
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioInsertDTO, httpHeadersService.retornaHeaders());
-	
-        restTemplate.postForEntity(url, requestEnty, NopaperUsuarioInsertDTO.class);		
-			
-		Items items = getUsuarioNopaper(nopaperUsuarioDTO.getExternalId(), nopaperUsuarioDTO.getDocument());	
-		nopaperUsuarioDTO.setId(items.getId());
-		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
-		NopaperUserGroupDTO nopaperUserGroupDTO = nopaperParserService.parserUsuarioGrupoUpdate(nopaperUsuarioUpdateDTO);
-		
-		requestEnty = new HttpEntity<>(nopaperUserGroupDTO, httpHeadersService.retornaHeaders());
-		
-		url = BASE_NOPAPER + "/user-groups/import";  
 		
 		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
 		try {
@@ -161,8 +155,9 @@ public class NopaperRestService  implements ControlWrite {
 				System.out.println(json);
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
-		}		
-        restTemplate.postForEntity(url, requestEnty, NopaperUserGroupDTO.class);	
+		}
+	
+        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
 	}
 	
 	
@@ -172,11 +167,32 @@ public class NopaperRestService  implements ControlWrite {
 		
 		NopaperResquestPost nopaperResquestPost = nopaperParserService.nopaperParserCargo(nopaperCargoDTO);	
 		
-		HttpEntity requestEnty = new HttpEntity<>(nopaperResquestPost, httpHeadersService.retornaHeaders());
+		ItemsCargo itemCargo = nopaperParserService.nopaperParserItemsCargo(nopaperCargoDTO);	
 		
-		String url = BASE_NOPAPER + "/positions/import";  
-	
-        restTemplate.postForEntity(url, requestEnty, NopaperResquestPost.class);
+		HttpEntity requestEnty = new HttpEntity<>(itemCargo, httpHeadersService.retornaHeaders());
+		
+		String url = BASE_NOPAPER + "/positions";  
+		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}
+        
+        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
+        
+        if (responseEntity.getStatusCode().is2xxSuccessful()) {
+            String idCargo = responseEntity.getBody().getData();                    
+            UnidadeNopaper unidade = new UnidadeNopaper();						
+    		unidade.setIdNopaper(idCargo);
+    		unidade.setNomeNopaper(nopaperResquestPost.getItems().get(0).getName());
+    		unidade.setExternalId(nopaperCargoDTO.getExternalId());
+    		long longValue = Long.parseLong(nopaperCargoDTO.getExternalId());
+    		unidade.setCodigoUnidade(longValue);
+    		unidadeNopaperService.salvarUnidadeNopaper(unidade);       	
+        }       
 	}	
 	
 
@@ -186,7 +202,7 @@ public class NopaperRestService  implements ControlWrite {
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperGrupoDTO, httpHeadersService.retornaHeaders());
 		
-		String url = BASE_NOPAPER + "/groups/import";  
+		String url = BASE_NOPAPER + "/groups";  
 		
 		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
 		try {
@@ -194,8 +210,20 @@ public class NopaperRestService  implements ControlWrite {
 				System.out.println(json);
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
-		}		
-        restTemplate.postForEntity(url, requestEnty, NopaperGrupoDTO.class);        
+		}
+        
+        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
+ 
+        if (responseEntity.getStatusCode().is2xxSuccessful()) {
+            String idGrupo = responseEntity.getBody().getData(); 
+            GrupoNopaper grupoNopaper = new GrupoNopaper();            
+            grupoNopaper.setCodigoGrupo(nopaperGrupoDTO.getExternalId());
+            grupoNopaper.setExternalId(nopaperGrupoDTO.getExternalId());
+            grupoNopaper.setIdNopaper(idGrupo);
+            grupoNopaper.setNomeNopaper(nopaperGrupoDTO.getName());
+            grupoNopaper.setTypeIdNopaper(nopaperGrupoDTO.getTypeId());
+            grupoNopaperService.salvarGrupoNopaper(grupoNopaper);    	
+        }         
 	}	
 	
 	
@@ -207,6 +235,14 @@ public class NopaperRestService  implements ControlWrite {
 		
 		HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());
 		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}
+	
 		ResponseEntity<NopaperResquestCargo> response = restTemplate.exchange(
 		        url,
 		        HttpMethod.GET,
@@ -215,40 +251,27 @@ public class NopaperRestService  implements ControlWrite {
 		
 		nopaperRequestCargo = response.getBody();
 			
-		return nopaperRequestCargo.getValue().getItems();
+		return nopaperRequestCargo.getData().getItems();
 	}
 	
 		
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-    public Items getUsuarioNopaper(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {		
+    public Items getUsuarioNopaper(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
 		
 		NopaperResquest nopaperRequest = new NopaperResquest();	
 		Items items = new Items();
+			
+        String urlCpf      = BASE_NOPAPER + "/users?Filter=document==" + cpf; 
+        
+		HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());	
 		
-        String urlCadastro = BASE_NOPAPER + "/users?Filter=externalId==" + externalId; 
-        String urlCpf = BASE_NOPAPER + "/users?Filter=document==" + cpf; 
+		ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);			
+		nopaperRequest = response.getBody();
 		
-		HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());
-		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
-		}		
-		
-		ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCadastro, HttpMethod.GET, requestEnty, NopaperResquest.class);			
-		nopaperRequest = response.getBody();	
-		
-		if (nopaperRequest.getValue().getTotalItems().equals(0)) {
-			response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);			
-			nopaperRequest = response.getBody();
-		}
-		
-		if (!nopaperRequest.getValue().getTotalItems().equals(0)) { 
-			items = nopaperRequest.getValue().getItems().get(0);
+		if (!nopaperRequest.getData().getTotalItems().equals(0)) { 
+			items = nopaperRequest.getData().getItems().get(0);
+			System.out.println("usuario===========================> " + items.getName() + " = " + items.getName());
 		}		
 		return items;
 	}
@@ -273,7 +296,7 @@ public class NopaperRestService  implements ControlWrite {
 			ResponseEntity<NopaperResquestGrupo> response = restTemplate.exchange(url, HttpMethod.GET, requestEnty, NopaperResquestGrupo.class);			
 			nopaperResquestGrupo = response.getBody();
 			
-			listaItems = nopaperResquestGrupo.getValue().getItems();
+			listaItems = nopaperResquestGrupo.getData().getItems();
 			listaCompletaItems.addAll(listaItems);
 			pagina++;
 		}	
@@ -292,7 +315,7 @@ public class NopaperRestService  implements ControlWrite {
 		ResponseEntity<NopaperResquestGrupo> response = restTemplate.exchange(url, HttpMethod.GET, requestEnty, NopaperResquestGrupo.class);			
 		nopaperResquestGrupo = response.getBody();
 		
-		int totalPaginas = (nopaperResquestGrupo.getValue().getTotalItems() / 50) + 1;
+		int totalPaginas = (nopaperResquestGrupo.getData().getTotalItems() / 50) + 1;
 		this.pagina = 1;		
 		return totalPaginas;
 	}

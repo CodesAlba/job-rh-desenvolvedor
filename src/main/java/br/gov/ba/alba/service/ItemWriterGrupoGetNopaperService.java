@@ -28,13 +28,11 @@ public class ItemWriterGrupoGetNopaperService implements ItemWriter< List<GrupoN
 		 for(List<GrupoNopaper> o : items)    {
 			 writer.setEntityManagerFactory(factory);
 			 writer.setUsePersist(true);
-			 writer.afterPropertiesSet();	
-			 
-			 for (GrupoNopaper list : o) {
-				System.out.println("GRUPO_NOPAPER======>"+list.getCodigoGrupo()+" = "+ list.getExternalId()+ " = "+ list.getIdNopaper()+" = "+list.getNomeNopaper());
-			}
-			 
+			 writer.afterPropertiesSet();				 
 			 if (!o.isEmpty()) {
+				 for (GrupoNopaper grupo : o) {
+					 System.out.println("==GRUPO==>"+ grupo.getCodigoGrupo() + "==" + grupo.getIdNopaper());
+				 }				
 				writer.write(o);
 			 }
 		 }

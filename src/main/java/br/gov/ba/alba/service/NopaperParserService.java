@@ -2,6 +2,7 @@ package br.gov.ba.alba.service;
 
 
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,8 +28,9 @@ public class NopaperParserService {
 		
 		ItemsCargo item = new ItemsCargo();
 		
+		item.setCreatedAt(LocalDateTime.now().toString());
 		item.setDescription(nopaperCargoDTO.getDescription());
-		item.setExternalId(nopaperCargoDTO.getExternalId());
+//		item.setExternalId(nopaperCargoDTO.getExternalId());
 		item.setName(nopaperCargoDTO.getName());
 //		item.setOrder(nopaperCargoDTO.getOrder());
 		item.setTypeId(nopaperCargoDTO.getTypeId());
@@ -39,6 +41,21 @@ public class NopaperParserService {
 		
 		return nopaperRequest;		
 	}	
+	
+	public ItemsCargo nopaperParserItemsCargo(NopaperCargoDTO  nopaperCargoDTO ) {		
+	
+		ItemsCargo item = new ItemsCargo();
+		
+		item.setCreatedAt(LocalDateTime.now().toString());
+		item.setDescription(nopaperCargoDTO.getDescription());
+//		item.setExternalId(nopaperCargoDTO.getExternalId());
+		item.setName(nopaperCargoDTO.getName());
+//		item.setOrder(nopaperCargoDTO.getOrder());
+		item.setTypeId(nopaperCargoDTO.getTypeId());
+		item.setTypeName(nopaperCargoDTO.getTypeName());
+		
+		return item;		
+	}
 	
 	public NopaperUsuarioUpdateDTO  parserUsuarioUpdate(NopaperUsuarioDTO nopaperUsuarioDTO) {
 		
@@ -56,8 +73,8 @@ public class NopaperParserService {
 			nopaperUsuarioUpdateDTO.setStatus(nopaperUsuarioDTO.getStatus());
 			nopaperUsuarioUpdateDTO.setUserName(nopaperUsuarioDTO.getUserName());
 			nopaperUsuarioUpdateDTO.setUserStatusId(nopaperUsuarioDTO.getUserStatusId());
-			nopaperUsuarioUpdateDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
-			nopaperUsuarioUpdateDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
+//			nopaperUsuarioUpdateDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
+//			nopaperUsuarioUpdateDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
 			nopaperUsuarioUpdateDTO.setPrimaryUserGroupId(nopaperUsuarioDTO.getPrimaryUserGroupId());
 			nopaperUsuarioUpdateDTO.setLegalType(nopaperUsuarioDTO.getLegalType());
 			nopaperUsuarioUpdateDTO.setPhoneNumber(nopaperUsuarioDTO.getPhoneNumber());

@@ -6,20 +6,21 @@ public class ItemsCargo implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
-	private String id;	
+//	private String id;	
 	private String createdAt;
-	private String externalId;	
+//	private String externalId;	
 	private String name;
 	private String description;
 	private String typeId;
 	private String typeName;
+	
 
 	
-	public String getExternalId() {
-		return externalId;
+	public String getCreatedAt() {
+		return createdAt;
 	}
-	public void setExternalId(String externalId) {
-		this.externalId = externalId;
+	public void setCreatedAt(String createdAt) {
+		this.createdAt = createdAt;
 	}
 	public String getName() {
 		return name;
@@ -45,17 +46,6 @@ public class ItemsCargo implements Serializable{
 	public void setTypeName(String typeName) {
 		this.typeName = typeName;
 	}
-	public String getId() {
-		return id;
-	}
-	public void setId(String id) {
-		this.id = id;
-	}
-	public String getCreatedAt() {
-		return createdAt;
-	}
-	public void setCreatedAt(String createdAt) {
-		this.createdAt = createdAt;
-	}
-	
+
+
 }
