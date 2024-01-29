@@ -73,15 +73,16 @@ public class NopaperParserService {
 			nopaperUsuarioUpdateDTO.setStatus(nopaperUsuarioDTO.getStatus());
 			nopaperUsuarioUpdateDTO.setUserName(nopaperUsuarioDTO.getUserName());
 			nopaperUsuarioUpdateDTO.setUserStatusId(nopaperUsuarioDTO.getUserStatusId());
-//			nopaperUsuarioUpdateDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
-//			nopaperUsuarioUpdateDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
-			nopaperUsuarioUpdateDTO.setPrimaryUserGroupId(nopaperUsuarioDTO.getPrimaryUserGroupId());
+			nopaperUsuarioUpdateDTO.setUserAccountTypeId(nopaperUsuarioDTO.getUserAccountTypeId());
+			nopaperUsuarioUpdateDTO.setUserAccountTypeName(nopaperUsuarioDTO.getUserAccountTypeName());
+//			nopaperUsuarioUpdateDTO.setPrimaryUserGroupId(nopaperUsuarioDTO.getPrimaryUserGroupId());
 			nopaperUsuarioUpdateDTO.setLegalType(nopaperUsuarioDTO.getLegalType());
 			nopaperUsuarioUpdateDTO.setPhoneNumber(nopaperUsuarioDTO.getPhoneNumber());
 			nopaperUsuarioUpdateDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
 			nopaperUsuarioUpdateDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioUpdateDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
 			nopaperUsuarioUpdateDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
+			nopaperUsuarioUpdateDTO.setPasswordChangeRequired(false);
 		}			
 		return nopaperUsuarioUpdateDTO;
 	}
@@ -110,7 +111,7 @@ public class NopaperParserService {
 			nopaperUsuarioInsertDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
 			nopaperUsuarioInsertDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioInsertDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
-			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
+			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());			
 		
 		return nopaperUsuarioInsertDTO;		
 	}
@@ -127,7 +128,7 @@ public class NopaperParserService {
 		userAccountGroups.setGroupId(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getGroupId());
 		userAccountGroups.setStatus(nopaperUsuarioUpdateDTO.getStatus());
 		userAccountGroups.setPositionId(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getPositionId());
-		userAccountGroups.setResponsibleGroup(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().isResponsibleGroup());
+//		userAccountGroups.setResponsibleGroup(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().isResponsibleGroup());
 		userAccountGroups.setMainResponsibleGroup(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().isMainResponsibleGroup());
 		userAccountGroups.setIsPrimary(nopaperUsuarioUpdateDTO.getPrimaryUserGroup().getIsPrimary());
 		

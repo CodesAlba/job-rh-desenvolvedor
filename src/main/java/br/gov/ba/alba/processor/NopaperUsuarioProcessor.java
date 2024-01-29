@@ -138,7 +138,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
 //		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
-		nopaperUsuarioDTO.setPrimaryUserGroupId("1463afd9-9c2d-4434-9c70-086ff5c2106f");
+		nopaperUsuarioDTO.setPrimaryUserGroupId("d7d4c176-843e-45bd-0322-08dc18f271e5");
 		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
 		
 		return nopaperUsuarioDTO;
@@ -149,7 +149,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
 		
 		nopaperPrimaryUserGroupDTO.setIsPrimary(true);
-		nopaperPrimaryUserGroupDTO.setResponsibleGroup(false);
+//		nopaperPrimaryUserGroupDTO.setResponsibleGroup(false);
 		nopaperPrimaryUserGroupDTO.setMainResponsibleGroup(false);
 		
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());
@@ -162,13 +162,13 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
 		if (grupo == null) {
 			nopaperPrimaryUserGroupDTO.setGroupId(GROUP_ID_NAO_LOTACAO_IDENTIFICADA);			
-			nopaperPrimaryUserGroupDTO.setExternalId("CP");	
+//			nopaperPrimaryUserGroupDTO.setExternalId("CP");	
 		} else {
 			nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
-			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());	
+//			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());	
 		}
-		nopaperPrimaryUserGroupDTO.setGroupId("1463afd9-9c2d-4434-9c70-086ff5c2106f");		
-		nopaperPrimaryUserGroupDTO.setExternalId("");	
+		nopaperPrimaryUserGroupDTO.setGroupId("d7d4c176-843e-45bd-0322-08dc18f271e5");		
+//		nopaperPrimaryUserGroupDTO.setExternalId(null);	
 		
 		nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);	
 		return nopaperPrimaryUserGroupDTO;

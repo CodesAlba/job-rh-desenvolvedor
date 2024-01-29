@@ -1,15 +1,13 @@
 package br.gov.ba.alba.dto;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class NopaperUsuarioUpdateDTO implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
-	private String id;
-	private String name;
+	private String id;	
+	private String name;	
 	private String userName;
 	private String document;
 	private String status;
@@ -22,16 +20,16 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	private boolean isPreRegistration;
 	private String externalId;	
 	private boolean integrateLinksManually;	
-//	private String userAccountTypeName;
-//	private String userAccountTypeId;
+	private String userAccountTypeName;
+	private String userAccountTypeId;
 	private String email;
 	private String institutionalEmail;
 	private String userStatusId;
 	private String idCardIssuer;	
+	private boolean passwordChangeRequired; 
 	
-	private String primaryUserGroupId;	
-	private PrimaryUserGroup primaryUserGroup;	
-	
+//	private String primaryUserGroupId;	
+	private PrimaryUserGroup primaryUserGroup;
 	
 	public String getId() {
 		return id;
@@ -117,6 +115,18 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	public void setIntegrateLinksManually(boolean integrateLinksManually) {
 		this.integrateLinksManually = integrateLinksManually;
 	}
+	public String getUserAccountTypeName() {
+		return userAccountTypeName;
+	}
+	public void setUserAccountTypeName(String userAccountTypeName) {
+		this.userAccountTypeName = userAccountTypeName;
+	}
+	public String getUserAccountTypeId() {
+		return userAccountTypeId;
+	}
+	public void setUserAccountTypeId(String userAccountTypeId) {
+		this.userAccountTypeId = userAccountTypeId;
+	}
 	public String getEmail() {
 		return email;
 	}
@@ -135,23 +145,29 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	public void setUserStatusId(String userStatusId) {
 		this.userStatusId = userStatusId;
 	}
-	public String getPrimaryUserGroupId() {
-		return primaryUserGroupId;
-	}
-	public void setPrimaryUserGroupId(String primaryUserGroupId) {
-		this.primaryUserGroupId = primaryUserGroupId;
-	}
-	public PrimaryUserGroup getPrimaryUserGroup() {
-		return primaryUserGroup;
-	}
-	public void setPrimaryUserGroup(PrimaryUserGroup primaryUserGroup) {
-		this.primaryUserGroup = primaryUserGroup;
-	}
 	public String getIdCardIssuer() {
 		return idCardIssuer;
 	}
 	public void setIdCardIssuer(String idCardIssuer) {
 		this.idCardIssuer = idCardIssuer;
 	}
-	
+//	public String getPrimaryUserGroupId() {
+//		return primaryUserGroupId;
+//	}
+//	public void setPrimaryUserGroupId(String primaryUserGroupId) {
+//		this.primaryUserGroupId = primaryUserGroupId;
+//	}
+	public PrimaryUserGroup getPrimaryUserGroup() {
+		return primaryUserGroup;
+	}
+	public void setPrimaryUserGroup(PrimaryUserGroup primaryUserGroup) {
+		this.primaryUserGroup = primaryUserGroup;
+	}
+	public boolean isPasswordChangeRequired() {
+		return passwordChangeRequired;
+	}
+	public void setPasswordChangeRequired(boolean passwordChangeRequired) {
+		this.passwordChangeRequired = passwordChangeRequired;
+	}
+
 }

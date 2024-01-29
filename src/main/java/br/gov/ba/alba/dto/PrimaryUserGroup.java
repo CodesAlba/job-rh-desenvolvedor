@@ -11,11 +11,11 @@ public class PrimaryUserGroup implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private String groupId;	
 	private Boolean isPrimary;	
-	private boolean isResponsibleGroup;	
+//	private boolean isResponsibleGroup;	
 	private boolean isMainResponsibleGroup;
 	private String positionId;	
 	private String status;
-	private String externalId;
+//	private String externalId;
 	
 	public String getGroupId() {
 		return groupId;
@@ -29,12 +29,12 @@ public class PrimaryUserGroup implements Serializable {
 	public void setIsPrimary(Boolean isPrimary) {
 		this.isPrimary = isPrimary;
 	}
-	public boolean isResponsibleGroup() {
-		return isResponsibleGroup;
-	}
-	public void setResponsibleGroup(boolean isResponsibleGroup) {
-		this.isResponsibleGroup = isResponsibleGroup;
-	}
+//	public boolean isResponsibleGroup() {
+//		return isResponsibleGroup;
+//	}
+//	public void setResponsibleGroup(boolean isResponsibleGroup) {
+//		this.isResponsibleGroup = isResponsibleGroup;
+//	}
 	public boolean isMainResponsibleGroup() {
 		return isMainResponsibleGroup;
 	}
@@ -53,12 +53,12 @@ public class PrimaryUserGroup implements Serializable {
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	public String getExternalId() {
-		return externalId;
-	}
-	public void setExternalId(String externalId) {
-		this.externalId = externalId;
-	}
+//	public String getExternalId() {
+//		return externalId;
+//	}
+//	public void setExternalId(String externalId) {
+//		this.externalId = externalId;
+//	}
 	
 	@Override
 	public int hashCode() {
