@@ -101,7 +101,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setUserName(userAlbanet.getCodigo().toString());
 		nopaperUsuarioDTO.setRegistration(userAlbanet.getCodigo().toString());
 		nopaperUsuarioDTO.setDocument(userAlbanet.getCpf());
-		nopaperUsuarioDTO.setName(userAlbanet.getNome()+"_TESTE3");
+		nopaperUsuarioDTO.setName(userAlbanet.getNome());
 				
 		if (userAlbanet.getEmail() == null ) {
 			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail());
@@ -137,8 +137,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setIdCardIssuer(ID_CARD_ISSUER_SSP_BA);
 		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
-//		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
-		nopaperUsuarioDTO.setPrimaryUserGroupId("d7d4c176-843e-45bd-0322-08dc18f271e5");
+		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
 		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
 		
 		return nopaperUsuarioDTO;
@@ -162,13 +161,9 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		GrupoNopaper grupo = grupoNopaperRepository.findByExternalId(userAlbanet.getLotacao().getCodigo());
 		if (grupo == null) {
 			nopaperPrimaryUserGroupDTO.setGroupId(GROUP_ID_NAO_LOTACAO_IDENTIFICADA);			
-//			nopaperPrimaryUserGroupDTO.setExternalId("CP");	
 		} else {
 			nopaperPrimaryUserGroupDTO.setGroupId(grupo.getIdNopaper());
-//			nopaperPrimaryUserGroupDTO.setExternalId(grupo.getExternalId());	
 		}
-		nopaperPrimaryUserGroupDTO.setGroupId("d7d4c176-843e-45bd-0322-08dc18f271e5");		
-//		nopaperPrimaryUserGroupDTO.setExternalId(null);	
 		
 		nopaperPrimaryUserGroupDTO.setStatus(STATUS_ENABLED);	
 		return nopaperPrimaryUserGroupDTO;

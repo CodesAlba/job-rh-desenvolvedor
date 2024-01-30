@@ -155,8 +155,7 @@ public class NopaperRestService  implements ControlWrite {
 				System.out.println(json);
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
-		}
-	
+		}	
         ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
 	}
 	
