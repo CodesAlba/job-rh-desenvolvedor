@@ -23,6 +23,7 @@ import br.gov.ba.alba.repository.GrupoNopaperRepository;
 import br.gov.ba.alba.repository.UnidadeNopaperRepository;
 import br.gov.ba.alba.repository.UsuarioRepository;
 import br.gov.ba.alba.service.NopaperRestService;
+import br.gov.ba.alba.service.UsuarioAlbanetService;
 
 
 public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincronizacaoRh, NopaperUsuarioDTO> {
@@ -41,12 +42,13 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 	@Autowired
 	private NopaperRestService nopaperRestService;
+	
+	@Autowired
+	private UsuarioAlbanetService usuarioAlbanetService;
 
-	private static final boolean TRUE =  true;	
-	private static final boolean FALSE =  false;	
 	private static final String LEGAL_TYPE =  "Person";	
 	private static final String STATUS_ENABLED =  "Enabled";	
-	private static final String STATUS_DISABLED =  "Disabled";
+	private static final String STATUS_DISABLE =  "Disabled";	
 	private static final String SERVIDOR =  "Servidor";
 	private static final String ID_CARD =  "9999999999";
 	private static final String PHONE_NUMBER =  "7199999999";
@@ -54,16 +56,18 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
 	
 //  valores de produção	
-//	private static final String STATUS_ID = "cc17374e-9586-4721-561f-08daf00060ac";
-//	private static final String USER_ACCOUNT_TYPE_ID = "0beb4ed2-2251-4d48-84c0-4ddd99e7d5d1";
-//	private static final String POSITION_ID_SEM_UNIDADE = "d4443866-5c66-4e07-ae26-1da1bb349b9e";
-//	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "e7b888bc-c377-467c-b2ae-1d6880bc9e0a";
+	private static final String STATUS_ID_ATIVO    = "633e55cc-1622-4acc-3ba7-08dc33cddb39";
+	private static final String STATUS_ID_DEMITIDO = "9b51c94e-eaa5-4865-3baa-08dc33cddb39";
+	private static final String USER_ACCOUNT_TYPE_ID = "edc1d75e-d514-40e5-6616-08dc33cddbd8";
+	private static final String POSITION_ID_SEM_UNIDADE = "1554c798-da8c-4265-9c9a-08dc33d01fc3";
+	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "e7b888bc-c377-467c-b2ae-1d6880bc9e0a";
 	
 //  valores de homologação	
-	private static final String STATUS_ID = "b2336d97-abf4-4d6d-0fd2-08dc18cbea87";
-	private static final String USER_ACCOUNT_TYPE_ID = "7bf52aff-c2d8-4b2f-4d11-08dc18cbec0d";
-	private static final String POSITION_ID_SEM_UNIDADE = "8804cb76-22df-4966-bda0-065a519ece97";
-	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19";
+//	private static final String STATUS_ID_ATIVO = "b579cca7-3356-4d76-5632-08dc2d77a827";
+//	private static final String STATUS_ID_DEMITIDO = "84d109f0-1674-4fca-5635-08dc2d77a827";
+//	private static final String USER_ACCOUNT_TYPE_ID = "31a6d225-ed21-4c46-bc90-08dc2d77a8d8";
+//	private static final String POSITION_ID_SEM_UNIDADE = "8804cb76-22df-4966-bda0-065a519ece97";
+//	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19";
 	
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
@@ -86,10 +90,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 
 	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) throws HttpServerErrorException, SocketException, NoSuchMessageException {
 		
-		System.out.println("USUARIO = "+ userAlbanet.getCodigo());
-		
-		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
-		
+		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();		
 		Items items = nopaperRestService.getUsuarioNopaper(usuario.getCodigo().toString(), userAlbanet.getCpf());	
 	
 		if (items != null) {
@@ -102,24 +103,17 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setRegistration(userAlbanet.getCodigo().toString());
 		nopaperUsuarioDTO.setDocument(userAlbanet.getCpf());
 		nopaperUsuarioDTO.setName(userAlbanet.getNome());
-				
-		if (userAlbanet.getEmail() == null ) {
-			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail());
-			nopaperUsuarioDTO.setEmail(userAlbanet.getEmail());
-		}else {
-			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail().toLowerCase());
-			nopaperUsuarioDTO.setEmail(userAlbanet.getEmail().toLowerCase());
-		}	
 		
-		nopaperUsuarioDTO.setUserStatusId(STATUS_ID);		
-		
-		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);
-//		if  (userAlbanet.getStatus().equals("D"))   { 
-//			if (userAlbanet.getCodigo().toString().equals(nopaperUsuarioDTO.getUserName()) ) {
-//				nopaperUsuarioDTO.setStatus(STATUS_DISABLED); 	
-//				System.out.println("====================INATIVO MESMO CADASTRO=================>"+userAlbanet.getCodigo());
-//			} 
-//		}		
+		String email = usuarioAlbanetService.tratarEmail(userAlbanet.getEmail());
+		nopaperUsuarioDTO.setInstitutionalEmail(email.toLowerCase());
+		nopaperUsuarioDTO.setEmail(email.toLowerCase());
+
+		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
+		nopaperUsuarioDTO.setUserStatusId(STATUS_ID_ATIVO);
+		if  (userAlbanet.getStatus().equals("D"))   { 
+			nopaperUsuarioDTO.setStatus(STATUS_DISABLE);	
+			nopaperUsuarioDTO.setUserStatusId(STATUS_ID_DEMITIDO);
+		} 
 		
 		nopaperUsuarioDTO.setLegalType(LEGAL_TYPE);
 		nopaperUsuarioDTO.setIdCard(ID_CARD);
@@ -148,7 +142,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();
 		
 		nopaperPrimaryUserGroupDTO.setIsPrimary(true);
-//		nopaperPrimaryUserGroupDTO.setResponsibleGroup(false);
 		nopaperPrimaryUserGroupDTO.setMainResponsibleGroup(false);
 		
 		UnidadeNopaper unidade = unidadeNopaperRepository.findByExternalId(userAlbanet.getCodigoUnidade().toString());

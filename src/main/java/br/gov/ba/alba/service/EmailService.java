@@ -30,6 +30,9 @@ public class EmailService {
     @Autowired
     public ValidarEmailMail validarEmailMail;
     
+    @Autowired
+    private UsuarioAlbanetService usuarioAlbanetService;
+    
 	private static final Logger log = LoggerFactory.getLogger(EmailProvisorioProcessor.class);
     
 
@@ -52,23 +55,24 @@ public class EmailService {
     
     public void enviarEmailUsuarioNovo(UsuarioAlbanet userAlbanet ) {    	
 
-		if (   ( ( userAlbanet.getEmail() != null) )  &&     (!userAlbanet.getEmail().toString().isEmpty()) && 
-			   ( userAlbanet.getStatus().equals("A"))  ) {
-
-			boolean emailValido = validarEmailMail.isValidEmailAddressRegex(userAlbanet.getEmail());
+		if (   ( ( userAlbanet.getEmail() != null) )  &&  (!userAlbanet.getEmail().toString().isEmpty())  &&  ( userAlbanet.getStatus().equals("A")) ) {
 			
-			if (emailValido) {				
-			 	log.debug("-- EmailProvisorioProcessor -------------------->" + userAlbanet.getCodigo()+ " - "+  userAlbanet.getEmail() );
+			boolean emailValido = validarEmailMail.isValidEmailAddressRegex(userAlbanet.getEmail().toLowerCase());
+			
+			if (emailValido) {			
+			 	log.debug("-- EmailProvisorioProcessor2 -------------------->" + userAlbanet.getCodigo()+ " - "+  userAlbanet.getEmail().toLowerCase() );
 				HttpServletRequest request = null;
 				EsqueciSenhaDTO esqueciSenhaDTO = new EsqueciSenhaDTO();
 				esqueciSenhaDTO.setCadastro(userAlbanet.getCodigo().toString());
-				esqueciSenhaDTO.setCpf(userAlbanet.getCpf());
-				esqueciSenhaDTO.setEmail(userAlbanet.getEmail());
+				esqueciSenhaDTO.setCpf(userAlbanet.getCpf());				
+				String email = usuarioAlbanetService.tratarEmail(userAlbanet.getEmail().toLowerCase());
+				esqueciSenhaDTO.setEmail(email.toLowerCase());				
 				userAlbanet = salvarNovaSenha(esqueciSenhaDTO, userAlbanet);
 				enviarEmail(esqueciSenhaDTO, userAlbanet, request);
 			}				
 		}
     }
+    
 	
 	public void enviarEmail(EsqueciSenhaDTO esqueciSenhaDTO, UsuarioAlbanet usuarioAlbanet, HttpServletRequest request) {
 		String url = "";			

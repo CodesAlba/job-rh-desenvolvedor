@@ -3,6 +3,7 @@ package br.gov.ba.alba.service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import javax.persistence.EntityManagerFactory;
 
@@ -61,11 +62,8 @@ public class UsuarioAlbanetService {
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
 		userAlbanet.setRefeitorio("N");
 		
-		if (servidorSincronizacaoRh.getEmail() == null ) {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());	
-		}else {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
-		}
+		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
+		userAlbanet.setEmail(email.toLowerCase());	
 		
 		userAlbanet.setSincronizacao(true);
 
@@ -86,12 +84,9 @@ public class UsuarioAlbanetService {
 		if ((userAlbanet.getDataDemissao() == null) && (servidorSincronizacaoRh.getStatus().contains("D"))) {
 			userAlbanet.setDataDemissao(LocalDate.now());
 		}
-
-		if (servidorSincronizacaoRh.getEmail() == null ) {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail());	
-		}else {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
-		}
+		
+		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
+		userAlbanet.setEmail(email.toLowerCase());	
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());
@@ -128,6 +123,33 @@ public class UsuarioAlbanetService {
 		}
 		
 		return lotacao;
+	}
+	
+	
+	
+	public String    tratarEmail(String email) {
+
+		if (email == null ) {
+			email = gerarEmail();
+		}
+		return email;
+	}
+	
+
+    public String gerarEmail() {
+    	
+    	String email = null;
+    	
+        UUID uuid = UUID.randomUUID();
+
+        String uuidString = uuid.toString();
+        
+		email = uuidString + "@jobrh.ba.gov.br";
+		
+		System.out.println("===== Usuario sem email. Email gerado pelo JOB ====> " + email );
+		
+		return email;
+		
 	}
 	
 	

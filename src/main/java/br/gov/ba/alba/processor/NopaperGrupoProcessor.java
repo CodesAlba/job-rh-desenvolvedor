@@ -15,13 +15,13 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 	@Autowired
 	private GrupoNopaperRepository  grupoNopaperRepository;
 		
-//	private static final String TYPE_ID =  "43a32811-af48-4e31-a64b-2a7c63e55386";  //valor de produção
+	private static final String TYPE_ID = "aba1f7b0-f8cc-4eff-4ce6-08dc33cddb4f";  //valor de produção
 
 	private static final String TEMPORARY =  "Temporary";	
 	private static final String ATIVO =  "S";
 	private static final String STATUS_ENABLED =  "Enabled";	
 	
-	private static final String TYPE_ID =  "6aa6bb87-c71f-4c96-7e4c-08dc18cbeaba";  //valor de homologação
+//	private static final String TYPE_ID =  "edb71ff3-9933-475f-524c-08dc2d77a843";  //valor de homologação
 	
 	
 	@Override
@@ -35,8 +35,8 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 			
 			if (grupoNopaper == null) {
 				nopaperGrupoDTO.setExternalId(lotacao.getCodigo());
-				nopaperGrupoDTO.setName(lotacao.getNome()+"_TESTE2");
-				nopaperGrupoDTO.setDescription(lotacao.getNome()+"_TESTE2");
+				nopaperGrupoDTO.setName(lotacao.getNome());
+				nopaperGrupoDTO.setDescription(lotacao.getNome());
 				nopaperGrupoDTO.setAcronym(lotacao.getSigla());
 				nopaperGrupoDTO.setStatus(STATUS_ENABLED);
 				nopaperGrupoDTO.setTemporality(TEMPORARY);

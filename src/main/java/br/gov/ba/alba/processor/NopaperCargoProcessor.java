@@ -13,13 +13,13 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 	@Autowired
 	private UnidadeNopaperRepository unidadeNopaperRepository; 
 	
-//	private static final String ID_TIPO_CARGO_DEPUTADO =  "728b7c61-6829-4339-8043-07cc7d3acd3c";  //valor de produção
-//	private static final String ID_TIPO_CARGO_SERVIDOR =  "e72b98d5-f748-42fd-abd6-6f93fd9433cd";  //valor de produção
+	private static final String ID_TIPO_CARGO_DEPUTADO =  "dfac6e21-f1c5-4396-b426-08dc33d01e91";  //valor de produção
+	private static final String ID_TIPO_CARGO_SERVIDOR =  "2ec16aac-900d-49b3-b427-08dc33d01e91";  //valor de produção
 	private static final String UNIDADE_DEPUTADO  =  "1";	
 	private Integer order = 0;
 	
-	private static final String ID_TIPO_CARGO_SERVIDOR =  "e9cfe74a-7252-4de0-3fb7-08dc18d7cbab";  //valor de homologação
-	private static final String ID_TIPO_CARGO_DEPUTADO =  "19d465e7-4e4e-4809-3fb6-08dc18d7cbab";  //valor de homologação	
+//	private static final String ID_TIPO_CARGO_SERVIDOR =  "e869c80e-7029-4900-59e9-08dc2d792d29";  //valor de homologação
+//	private static final String ID_TIPO_CARGO_DEPUTADO =  "f143ec03-866e-41d9-59e8-08dc2d792d29";  //valor de homologação	
 
 	@Override
 	public NopaperCargoDTO process(UnidadeUsuario unidadeUsuario) throws Exception {
@@ -49,8 +49,8 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 			nopaperCargoDTO.setTypeId(ID_TIPO_CARGO_SERVIDOR);
 			nopaperCargoDTO.setTypeName("Servidor");
 		}		
-		nopaperCargoDTO.setName(unidadeUsuario.getNome()+"_TESTE");
-		nopaperCargoDTO.setDescription(unidadeUsuario.getNome()+"_TESTE");
+		nopaperCargoDTO.setName(unidadeUsuario.getNome());
+		nopaperCargoDTO.setDescription(unidadeUsuario.getNome());
 		order = 999;
 		nopaperCargoDTO.setOrder(order);			
 		nopaperCargoDTO.setTypeName("");
