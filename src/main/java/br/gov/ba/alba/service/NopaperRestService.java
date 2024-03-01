@@ -105,11 +105,11 @@ public class NopaperRestService  implements ControlWrite {
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
-				System.out.println("===UPDATE=================>" + nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
+	            log.info("##### ===UPDATE=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
 				postUpdateUsuario(nopaperUsuarioDTO);
 				totalGeralUpdate++;
 			} else {
-				System.out.println("===INSERT=================>" + nopaperUsuarioDTO.getName()+ " = " + nopaperUsuarioDTO.getUserName()+ " QT = "+totalGeralInsert);
+				log.info("##### ===INSERT=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
 				postInsertUsuario(nopaperUsuarioDTO);						
 				totalGeralInsert++;
 			}
@@ -124,20 +124,18 @@ public class NopaperRestService  implements ControlWrite {
 		
 		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
 		
-        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();        
+        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();       
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
 		
 		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {
-				String json = ow.writeValueAsString(requestEnty);
+		try {	String json = ow.writeValueAsString(requestEnty);
 				System.out.println(json);
 		} catch (JsonProcessingException e) {
 				e.printStackTrace();  
 		}	        
         restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
-        
-        System.out.println("===== NopaperResponse PUT =====> " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
+		log.info("##### ===NopaperResponse PUT ===> #####  " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
 	}
 	
 	
@@ -159,8 +157,7 @@ public class NopaperRestService  implements ControlWrite {
 				e.printStackTrace();  
 		}	
         ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
-        
-        System.out.println("===== NopaperResponse POST =====> " + responseEntity.getStatusCodeValue() + " == " + responseEntity.getBody().getData().toString());
+        log.info("##### ===NopaperResponse POST===> #####  " + responseEntity.getStatusCodeValue() + " == " + responseEntity.getBody().getData().toString());
 	}
 	
 	
@@ -257,6 +254,7 @@ public class NopaperRestService  implements ControlWrite {
 		return nopaperRequestCargo.getData().getItems();
 	}
 	
+	
 		
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
@@ -269,9 +267,13 @@ public class NopaperRestService  implements ControlWrite {
         
 		HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());	
 		
-		ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);			
-		nopaperRequest = response.getBody();
-		
+		try {
+			ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);
+			nopaperRequest = response.getBody();
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
+
 		if (!nopaperRequest.getData().getTotalItems().equals(0)) { 
 			items = nopaperRequest.getData().getItems().get(0);
 		}		
