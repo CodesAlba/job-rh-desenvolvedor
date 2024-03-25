@@ -32,18 +32,12 @@ import br.gov.ba.alba.service.UsuarioAlbanetService;
 		@Autowired
 		private AlbanetUsuarioRepository usuarioAlbanetRepository;	
 		
-		@Autowired
-		private UsuarioAlbanetService usuarioAlbanetService;
-		
 	    @Autowired
 	    @Qualifier("paperlessEntityManagerFactory")
 	    private EntityManagerFactory paperlessEntityManagerFactory;
 		
 		@Autowired
 		private UsuarioProcessoRepository usuarioProcessoRepository;
-		
-		@Autowired
-		private PaperlessService paperlessService;
 		
 		@Autowired
 		private DepartamentoUsuarioRepository departamentoUsuarioRepository;
