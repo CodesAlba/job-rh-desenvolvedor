@@ -35,6 +35,9 @@ public class UsuarioAlbanetService {
 	
 	@Autowired
 	private AlbanetUsuarioRepository usuarioAlbanetRepository;	
+		
+	@Autowired
+	private UsuarioAlbanetService usuarioAlbanetService;
 	
 	private static final Logger log = LoggerFactory.getLogger(AlbanetProcessor.class);
 	
@@ -60,10 +63,13 @@ public class UsuarioAlbanetService {
 		userAlbanet.setNome(servidorSincronizacaoRh.getNome());
 		userAlbanet.setStatus(servidorSincronizacaoRh.getStatus());
 		userAlbanet.setCodigoUnidade(servidorSincronizacaoRh.getUnidade_id());
-		userAlbanet.setRefeitorio("N");
+		userAlbanet.setRefeitorio("N");		
 		
-		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
-		userAlbanet.setEmail(email.toLowerCase());	
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			userAlbanet.setEmail(usuarioAlbanetService.gerarEmail().toLowerCase());			
+		} else {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());			
+		}
 		
 		userAlbanet.setSincronizacao(true);
 
@@ -85,8 +91,11 @@ public class UsuarioAlbanetService {
 			userAlbanet.setDataDemissao(LocalDate.now());
 		}
 		
-		String email = tratarEmail(servidorSincronizacaoRh.getEmail().toLowerCase());
-		userAlbanet.setEmail(email.toLowerCase());	
+		if (servidorSincronizacaoRh.getEmail() == null ) {
+			userAlbanet.setEmail(usuarioAlbanetService.gerarEmail().toLowerCase());			
+		} else {
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());			
+		}
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
 		userAlbanet.setCpf(servidorSincronizacaoRh.getCpf());

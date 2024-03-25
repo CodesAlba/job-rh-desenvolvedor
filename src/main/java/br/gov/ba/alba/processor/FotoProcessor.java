@@ -1,5 +1,6 @@
 package br.gov.ba.alba.processor;
 
+import java.io.ByteArrayInputStream;
 import java.util.Base64;
 
 import org.slf4j.Logger;
@@ -50,9 +51,18 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 					
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
+				
+		        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(fotoUsuario.getConteudo());
+		        int size = byteArrayInputStream.available();
+		        if (size >= 5600000) {
+		            fotoUsuario.setConteudo(null);
+		        } 
 		 }	
 		 
 		return fotoUsuario;  
-	 } 
+	 }
 
 }
+
+
+
