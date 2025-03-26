@@ -64,9 +64,15 @@ public class UsuarioAlbanetService {
 		userAlbanet.setRefeitorio("N");		
 		
 		if (servidorSincronizacaoRh.getEmail() == null ) {
-			userAlbanet.setEmail(gerarEmail().toLowerCase());			
+			userAlbanet.setEmail(gerarEmail().toLowerCase());
+			userAlbanet.setEmailRh(userAlbanet.getEmail());
+	        log.info("-- email    ------------------>" + userAlbanet.getEmail() );
+	        log.info("-- email RH ------------------>" + userAlbanet.getEmailRh() );
 		} else {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());			
+			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());	
+			userAlbanet.setEmailRh(servidorSincronizacaoRh.getEmail().toLowerCase());	
+	        log.info("-- email    ------------------>" + userAlbanet.getEmail() );
+	        log.info("-- email RH ------------------>" + userAlbanet.getEmailRh() );
 		}
 		
 		userAlbanet.setSincronizacao(true);
@@ -90,9 +96,13 @@ public class UsuarioAlbanetService {
 		}
 		
 		if (servidorSincronizacaoRh.getEmail() == null ) {
-			userAlbanet.setEmail(gerarEmail().toLowerCase());			
+			userAlbanet.setEmailRh(gerarEmail().toLowerCase());		
+	        log.info("-- email    ------------------>" + userAlbanet.getEmail() );
+	        log.info("-- email RH ------------------>" + userAlbanet.getEmailRh() );
 		} else {
-			userAlbanet.setEmail(servidorSincronizacaoRh.getEmail().toLowerCase());			
+			userAlbanet.setEmailRh(servidorSincronizacaoRh.getEmail().toLowerCase());		
+	        log.info("-- email    ------------------>" + userAlbanet.getEmail() );
+	        log.info("-- email RH ------------------>" + userAlbanet.getEmailRh() );
 		}
 		
 		userAlbanet.setCodigo(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
