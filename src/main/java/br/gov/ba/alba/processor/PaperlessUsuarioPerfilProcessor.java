@@ -42,7 +42,6 @@ public class PaperlessUsuarioPerfilProcessor implements ItemProcessor<ServidorSi
 		UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 
 		if (usuarioPaperless == null) {
-	        log.debug("-- PaperlessUsuarioPerfilProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 			listaPerfilUsuarios = paperlessService.incluirUsuarioPaperless(servidorSincronizacaoRh);
 		}	
 		

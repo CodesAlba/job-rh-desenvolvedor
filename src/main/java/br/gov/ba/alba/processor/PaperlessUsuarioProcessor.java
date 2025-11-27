@@ -43,7 +43,6 @@ public class PaperlessUsuarioProcessor implements ItemProcessor<ServidorSincroni
 		if(userAlbanet.isSincronizacao()) {
 			UsuarioProcesso usuarioPaperless = usuarioProcessoRepository.buscarUsuarioPaperlessPorCadastro(servidorSincronizacaoRh.getCodigo());
 			if (usuarioPaperless != null) {		
-		        log.info("-- PaperlessUsuarioProcessor -------------------->" +usuarioPaperless.getLoginUsuario()+" = "+usuarioPaperless.getCodDepartamento());
 		        usuarioProcesso = paperlessService.alterarUsuarioPaperless(servidorSincronizacaoRh, usuarioPaperless);
 			}			
 		}

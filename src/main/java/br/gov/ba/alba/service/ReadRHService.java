@@ -34,133 +34,124 @@ import br.gov.ba.alba.service.exception.AutenticacaoInvalidaException;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
-
-
 @Service
 @EnableRetry
-public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO>   {
-	
+public class ReadRHService implements ControlRead, CollectionRead<ServidorDTO>, CollectionReadLotacao<LotacaoDTO> {
+
 	@Autowired
 	public HttpHeadersService httpHeadersService;
-	
+
 	@Value("${app.restservice.base.rh}")
 	private String BASE_RH;
-	
-	@Autowired(required=true)
-	private RestTemplate restTemplate;	
-	
+
+	@Autowired(required = true)
+	private RestTemplate restTemplate;
+
 	private final int PAGINA_INCIAL = 0;
 	private Logger log = LoggerFactory.getLogger(ReadRHService.class);
 	private String usuario;
-	private String senha;	
-	private String url;		
-	private String urlLotacao;	
-	private String metodo;		
+	private String senha;
+	private String url;
+	private String urlLotacao;
+	private String metodo;
 	private Integer paginaInicial;
-	private int pagina; 	
-	private int contadorPaginasDecider;	
+	private int pagina;
+	private int contadorPaginasDecider;
 	private Integer totalPaginas;
 	private boolean retornoConfigurarLeitura;
-	private boolean retornoContinuarLeitura;	
-	
-	private boolean retornoParadaDoJob;	
-	
-	
-	
+	private boolean retornoContinuarLeitura;
+
+	private boolean retornoParadaDoJob;
+
 	@Override
-	public boolean configurarLeitura(String usuario, String senha, String url, String urlLotacao, String metodo, String... parmetros) throws JsonMappingException, JsonProcessingException {		
-		
-		if ( usuario.isEmpty() || senha.isEmpty() ) {
+	public boolean configurarLeitura(String usuario, String senha, String url, String urlLotacao, String metodo,
+			String... parmetros) throws JsonMappingException, JsonProcessingException {
+
+		if (usuario.isEmpty() || senha.isEmpty()) {
 			retornoConfigurarLeitura = false;
-			throw new AutenticacaoInvalidaException("Usuario/Senha da autenticação inválido");		
+			throw new AutenticacaoInvalidaException("Usuario/Senha da autenticação inválido");
 		}
-			
+
 		if (url.isEmpty()) {
 			retornoConfigurarLeitura = false;
 			throw new UrlInvalidaException("URL inválida");
-		}		
-			
+		}
+
 		if (!metodo.contentEquals("POST")) {
 			retornoConfigurarLeitura = false;
 			throw new MetodoInvalidoException("Método inválido");
 		}
-		
+
 		this.usuario = usuario;
-		this.senha   = senha;
+		this.senha = senha;
 		this.url = url;
 		this.urlLotacao = urlLotacao;
 		this.metodo = metodo;
 		this.paginaInicial = PAGINA_INCIAL;
 
 		calculoTotalPaginas();
-		
-		retornoParadaDoJob = false;	
-		
+
+		retornoParadaDoJob = false;
+
 		this.pagina = 1;
-		retornoConfigurarLeitura = true;			
-	
-		return retornoConfigurarLeitura;		
-		
+		retornoConfigurarLeitura = true;
+
+		return retornoConfigurarLeitura;
+
 	}
-	
 
 	@Override
-	public void obterPaginaInicial(int pagina) {	
-	    	this.paginaInicial = pagina;   
+	public void obterPaginaInicial(int pagina) {
+		this.paginaInicial = pagina;
 	}
-	
 
 	@Override
-	public boolean continuarLeitura(int pagina)  {	
+	public boolean continuarLeitura(int pagina) {
 		this.retornoContinuarLeitura = obterPaginaCorrente() <= getTotalPaginas();
-		return this.retornoContinuarLeitura; 
-	
+		return this.retornoContinuarLeitura;
+
 	}
 
-
 	@Override
-	public int obterTotalPaginas() {		
+	public int obterTotalPaginas() {
 		return getTotalPaginas();
 	}
-	
-	
+
 	private void calculoTotalPaginas() throws JsonMappingException, JsonProcessingException {
 
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
-		autenticacaoForm.setPassword(getSenha());		
-		
-        String url = BASE_RH + getUrl() +PAGINA_INCIAL;        
-       
-		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm, null);	
-		
+		autenticacaoForm.setPassword(getSenha());
+
+		String url = BASE_RH + getUrl() + PAGINA_INCIAL;
+
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm, null);
+
 		String response = restTemplate.exchange(url, HttpMethod.POST, requestEnty, String.class).getBody();
 
 		ObjectMapper objectMapper = new ObjectMapper();
 		DadosServidorDTO dadosServidorDTO = objectMapper.readValue(response, DadosServidorDTO.class);
-		
-		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();		
+
+		int totalPaginas = dadosServidorDTO.getPaginacao()[PAGINA_INCIAL].getUltima_pagina();
 		setTotalPaginas(totalPaginas);
-		
-		System.out.println("=======JOB SINCRONIZAÇÂO - TOTAL DE PAGINAS ======> " + totalPaginas);		
+
+		System.out.println("=======JOB SINCRONIZAÇÂO - TOTAL DE PAGINAS ======> " + totalPaginas);
 	}
-	
 
 	@Override
 	public void refreshConfig() throws JsonMappingException, JsonProcessingException {
 		boolean configurarLeitura = this.configurarLeitura(this.usuario, this.senha, this.url, this.metodo, null);
-		if(!configurarLeitura) {
+		if (!configurarLeitura) {
 			throw new MetodoInvalidoException("Não foi possível reset nas configurações");
 		}
 	}
-	
-	
+
 	@Override
-	public boolean configurarParadadoJob() {			
+	public boolean configurarParadadoJob() {
 		retornoParadaDoJob = true;
 		return retornoParadaDoJob;
 	}
-	
+
 	@Override
 	public int obterPaginaCorrente() {
 		return getPagina();
@@ -171,80 +162,84 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		this.pagina++;
 		return this.pagina;
 	}
-	
+
+	public int obterPaginaAnterior() {
+		this.pagina--;
+		return this.pagina;
+	}
+
 	@Override
 	public int incrementarContadorPaginas() {
 		this.contadorPaginasDecider++;
 		return this.contadorPaginasDecider;
 	}
-	
+
 	@Override
 	public int zerarContadorPaginas() {
 		contadorPaginasDecider = 0;
 		return this.contadorPaginasDecider;
 	}
-	
+
 	@Override
-	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException, NoSuchMessageException, JsonMappingException, JsonProcessingException {
+	@Qualifier(value = "restTemplate")
+	@Retryable(value = { HttpServerErrorException.class,
+			SocketException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public List<ServidorDTO> readCollection(int pagina) throws HttpServerErrorException, SocketException,
+			NoSuchMessageException, JsonMappingException, JsonProcessingException {
 
 		List<ServidorDTO> listaServidorDTO = new ArrayList<ServidorDTO>();
-		
+
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
-		
-		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);	
-		
-        String url = BASE_RH + getUrl() + pagina; 
-        
+
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);
+
+		String url = BASE_RH + getUrl() + pagina;
+
 		String response = restTemplate.exchange(url, HttpMethod.POST, requestEnty, String.class).getBody();
 
 		ObjectMapper objectMapper = new ObjectMapper();
-		DadosServidorDTO dadosServidorDTO = objectMapper.readValue(response, DadosServidorDTO.class);   	
-		
-        log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina );
+		DadosServidorDTO dadosServidorDTO = objectMapper.readValue(response, DadosServidorDTO.class);
+
+		log.info("-- ReadRHService - ControlRead -------------------------------- PAGINA ------------------>" + pagina);
 		listaServidorDTO = Arrays.asList(dadosServidorDTO.getData());
-		
-		for ( ServidorDTO servidorDTO   : listaServidorDTO) {	
-			servidorDTO.setPagina(pagina);		
-		}	
-		
+
+		for (ServidorDTO servidorDTO : listaServidorDTO) {
+			servidorDTO.setPagina(pagina);
+		}
+
 		return listaServidorDTO;
 	}
 
 	@Override
-    @Recover
-    public void recover(HttpServerErrorException e) {
-        log.debug("##### -- ReadRHService --- RECOVER --- #####" );
-    }
-	
-	
+	@Recover
+	public void recover(HttpServerErrorException e) {
+		log.debug("##### -- ReadRHService --- RECOVER --- #####");
+	}
+
 	@Override
-	public 	List<LotacaoDTO> readCollectionLotacao(int pagina) throws JsonMappingException, JsonProcessingException {			
-	
-		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();	
-		
+	public List<LotacaoDTO> readCollectionLotacao(int pagina) throws JsonMappingException, JsonProcessingException {
+
+		List<LotacaoDTO> listaLotacaoDTO = new ArrayList<LotacaoDTO>();
+
 		AutenticacaoForm autenticacaoForm = new AutenticacaoForm();
 		autenticacaoForm.setEmail(getUsuario());
 		autenticacaoForm.setPassword(getSenha());
-		
-		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);	
-		
-        String url = BASE_RH+getUrlLotacao(); 
-        
+
+		HttpEntity requestEnty = new HttpEntity<>(autenticacaoForm);
+
+		String url = BASE_RH + getUrlLotacao();
+
 		String response = restTemplate.exchange(url, HttpMethod.POST, requestEnty, String.class).getBody();
 
 		ObjectMapper objectMapper = new ObjectMapper();
 		DadosLotacaoDTO dadosLotacaoDTO = objectMapper.readValue(response, DadosLotacaoDTO.class);
-		
-		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());		
+
+		listaLotacaoDTO = Arrays.asList(dadosLotacaoDTO.getData());
 
 		return listaLotacaoDTO;
-	}	
-	
-	
+	}
 
 	public Logger getLog() {
 		return log;
@@ -302,7 +297,6 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		this.totalPaginas = totalPaginas;
 	}
 
-
 	public boolean isRetornoConfigurarLeitura() {
 		return retornoConfigurarLeitura;
 	}
@@ -335,7 +329,6 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		this.urlLotacao = urlLotacao;
 	}
 
-
 	public int getContadorPaginasDecider() {
 		return contadorPaginasDecider;
 	}
@@ -344,14 +337,12 @@ public class ReadRHService   implements ControlRead, CollectionRead<ServidorDTO>
 		this.contadorPaginasDecider = contadorPaginasDecider;
 	}
 
-
 	public boolean isRetornoParadaDoJob() {
 		return retornoParadaDoJob;
 	}
 
-
 	public void setRetornoParadaDoJob(boolean retornoParadaDoJob) {
 		this.retornoParadaDoJob = retornoParadaDoJob;
-	}	
+	}
 
 }

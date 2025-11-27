@@ -12,6 +12,7 @@ import org.springframework.batch.core.configuration.annotation.StepBuilderFactor
 import org.springframework.batch.core.job.flow.FlowExecutionStatus;
 import org.springframework.batch.core.job.flow.JobExecutionDecider;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
+import org.springframework.batch.repeat.RepeatStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -175,6 +176,27 @@ public class BatchConfiguration {
 		return new EmailExclusaoProcessor();
 	}
 
+	@Bean
+	public Step configurarPaginacaoReversaStep(ReadRHService readRHService) {
+		return stepBuilderFactory.get("configurarPaginacaoReversaStep")
+				.tasklet((contribution, chunkContext) -> {
+					readRHService.setPagina(readRHService.getTotalPaginas());
+					readRHService.zerarContadorPaginas();
+					return RepeatStatus.FINISHED;
+				})
+				.build();
+	}
+
+	@Bean
+	public Step desmarcarIndicadorStep() {
+		return stepBuilderFactory.get("desmarcarIndicadorStep")
+				.tasklet((contribution, chunkContext) -> {
+					controleSincronizacaoRhService.desmarcarIndicadorDeAtualizacao();
+					return RepeatStatus.FINISHED;
+				})
+				.build();
+	}
+
 	// tag::jobstep[]
 	@Qualifier("sincronizacaoRhJob")
 	@Bean
@@ -214,6 +236,8 @@ public class BatchConfiguration {
 			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep, // carregar tabela
 																								// GRUPO_NOPAPER
 			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, // Grava: método post JSON Nopaper
+			@Qualifier("configurarPaginacaoReversaStep") Step configurarPaginacaoReversaStep,
+			@Qualifier("desmarcarIndicadorStep") Step desmarcarIndicadorStep,
 			@Qualifier("readRHService") ReadRHService readRHService) throws Exception { // Leitura: ServidorServiceRH;
 																						// desmarcar os indicadores de
 																						// sincronização
@@ -221,10 +245,10 @@ public class BatchConfiguration {
 				.incrementer(new RunIdIncrementer())
 				.listener(listener)
 
-				.start(servicoRhStep)
-				.next(decider(readRHService)).on("CONTINUE").to(servicoRhStep)
-				.from(decider(readRHService)).on("STOPPED").end()
-				.from(decider(readRHService)).on("COMPLETED").to(lotacaoStep)
+				.start(configurarPaginacaoReversaStep)
+				.next(servicoRhStep)
+				.next(paginationDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
+				.from(paginationDecider(readRHService)).on("PROCESS_DATA").to(lotacaoStep)
 
 				.next(enviarEmailExclusaoStep)
 				.next(usuarioAlbanetStep)
@@ -244,36 +268,55 @@ public class BatchConfiguration {
 				.next(paperlessUsuarioStep)
 				.next(paperlessUsuarioPerfilStep)
 
+				.next(desmarcarIndicadorStep)
+				.next(mainLoopDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
+				.from(mainLoopDecider(readRHService)).on("COMPLETED").end()
+
 				.end()
 				.build();
 	}
 
 	@Bean
-	public JobExecutionDecider decider(@Qualifier("readRHService") ReadRHService readRHService) {
+	public JobExecutionDecider paginationDecider(@Qualifier("readRHService") ReadRHService readRHService) {
 		return new JobExecutionDecider() {
 
-			int count = readRHService.zerarContadorPaginas();
+			int count = 0;
 
 			@Override
 			public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
 
-				if (readRHService.getPagina() == 1) {
-					boolean temParalelismo = false;
-					temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
+				if (readRHService.getPagina() == readRHService.getTotalPaginas()) {
+					boolean temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
 					if (temParalelismo) {
 						readRHService.configurarParadadoJob();
 						return new FlowExecutionStatus("STOPPED");
 					}
 				}
 
-				readRHService.obterProximaPagina();
+				readRHService.obterPaginaAnterior();
 
 				count = readRHService.incrementarContadorPaginas();
 
-				if (count >= readRHService.getTotalPaginas()) {
-					return new FlowExecutionStatus("COMPLETED");
+				if (count >= 20 || readRHService.getPagina() < 1) {
+					return new FlowExecutionStatus("PROCESS_DATA");
 				} else {
 					return new FlowExecutionStatus("CONTINUE");
+				}
+			}
+		};
+	}
+
+	@Bean
+	public JobExecutionDecider mainLoopDecider(@Qualifier("readRHService") ReadRHService readRHService) {
+		return new JobExecutionDecider() {
+
+			@Override
+			public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
+				if (readRHService.getPagina() >= 1) {
+					readRHService.zerarContadorPaginas();
+					return new FlowExecutionStatus("CONTINUE");
+				} else {
+					return new FlowExecutionStatus("COMPLETED");
 				}
 			}
 		};

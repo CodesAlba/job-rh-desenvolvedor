@@ -71,9 +71,9 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 				if (atualizacaoOk) {
 					servidorSincronizacaoRh.setIndicadorAtualizacao(0);
 			        log.info("-- FinalizacaoSincronizacaoRhService -------------------->" +servidorSincronizacaoRh.getCodigo()+" = "+servidorSincronizacaoRh.getIndicadorAtualizacao()) ;
+			        servidorSincronizacaoRhRepository.saveAndFlush(servidorSincronizacaoRh);
 				}
 			}
-			servidorSincronizacaoRhRepository.saveAll(listaServidoresMarcados);
 		}
 	}
 	
