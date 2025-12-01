@@ -2,6 +2,7 @@ package br.gov.ba.alba.config;
 
 import java.text.SimpleDateFormat;
 
+import org.springframework.batch.core.ExitStatus;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobExecution;
 import org.springframework.batch.core.Step;
@@ -197,107 +198,32 @@ public class BatchConfiguration {
 				.build();
 	}
 
-	// tag::jobstep[]
-	@Qualifier("sincronizacaoRhJob")
 	@Bean
-	public Job job(InicializacaoFinalizacaoListener listener,
-			@Qualifier("servicoRhStep") Step servicoRhStep, // Leitura: JSON serviço servidor RH; Grava: tabela
-															// ServidorServiceRH
-			@Qualifier("lotacaoStep") Step lotacaoStep, // Leitura: JSON serviço lotacao RH; Grava: tabela aut_lotacao
-			@Qualifier("atualizacaoUsuarioAlbanetStep") Step atualizacaoUsuarioAlbanetStep, // Leitura:
-																							// usuariosRhItemReader;
-																							// Grava: tabela aut_usuario
-			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep, // Leitura: ServidorServiceRH; Grava: tabela
-																		// aut_usuario
-			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep, // Leitura: ServidorServiceRH;
-																					// Update senha: tabela aut_usuario
-																					// - envia email
-			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,
-			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep, // Leitura: ServidorServiceRH; Grava: tabela aut_foto
-			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep, // Leitura: ServidorServiceRH; Grava: tabela grupo
-																	// de acesso do controle de acesso
-			@Qualifier("catracaPessoaStep") Step catracaPessoaStep, // Leitura: ServidorServiceRH; Grava: atualiza
-																	// PessoaCatraca (nome do usuario e situação
-																	// catraca)
-			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep, // Leitura: ServidorServiceRH;
-																						// Grava: tabela
-																						// CredencialPessoa
-			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep, // Leitura: aut_lotacao; Grava:
-																					// Departamento Paperless
-			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep, // Leitura: ServidorServiceRH; Grava: Atualiza
-																			// usuario Paperless (em teste)
-			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep, // Leitura: ServidorServiceRH;
-																						// Grava: PerfilUsuario
-																						// Paperless (não testado)
-			@Qualifier("nopeperCargoStep") Step nopeperCargoStep, // Grava: método post JSON Nopaper
-			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep, // carregar tabela
-																									// UNIDADE_NOPAPER
-			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep, // Grava: método post JSON Nopaper
-			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep, // carregar tabela
-																								// GRUPO_NOPAPER
-			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep, // Grava: método post JSON Nopaper
-			@Qualifier("configurarPaginacaoReversaStep") Step configurarPaginacaoReversaStep,
-			@Qualifier("desmarcarIndicadorStep") Step desmarcarIndicadorStep,
-			@Qualifier("readRHService") ReadRHService readRHService) throws Exception { // Leitura: ServidorServiceRH;
-																						// desmarcar os indicadores de
-																						// sincronização
-		return jobBuilderFactory.get("job")
-				.incrementer(new RunIdIncrementer())
-				.listener(listener)
+	public Step parallelismStep() {
+		return stepBuilderFactory.get("parallelismStep").tasklet((contribution, chunkContext) -> {
+			Long jobExecutionId = chunkContext.getStepContext().getStepExecution().getJobExecutionId();
 
-				.start(configurarPaginacaoReversaStep)
-				.next(servicoRhStep)
-				.next(paginationDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
-				.from(paginationDecider(readRHService)).on("PROCESS_DATA").to(lotacaoStep)
-
-				.next(enviarEmailExclusaoStep)
-				.next(usuarioAlbanetStep)
-
-				.next(nopeperCargoStep)
-				.next(nopeperGrupoStep)
-				.next(nopeperUsuarioStep)
-
-				.next(acessoUsuarioStep)
-
-				.next(catracaPessoaStep)
-				.next(catracaCredencialPessoaStep)
-
-				.next(fotoUsuarioStep)
-
-				.next(paperlessDepartamentoStep)
-				.next(paperlessUsuarioStep)
-				.next(paperlessUsuarioPerfilStep)
-
-				.next(desmarcarIndicadorStep)
-				.next(mainLoopDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
-				.from(mainLoopDecider(readRHService)).on("COMPLETED").end()
-
-				.end()
+			if (controleSincronizacaoRhService.verificarJobExecution(jobExecutionId)) {
+				contribution.setExitStatus(new ExitStatus("STOPPED"));
+			} else {
+				contribution.setExitStatus(new ExitStatus("CONTINUE"));
+			}
+			return RepeatStatus.FINISHED;
+		})
 				.build();
 	}
 
 	@Bean
 	public JobExecutionDecider paginationDecider(@Qualifier("readRHService") ReadRHService readRHService) {
 		return new JobExecutionDecider() {
-
 			int count = 0;
 
 			@Override
 			public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
-
-				if (readRHService.getPagina() == readRHService.getTotalPaginas()) {
-					boolean temParalelismo = controleSincronizacaoRhService.verificarJobExecution();
-					if (temParalelismo) {
-						readRHService.configurarParadadoJob();
-						return new FlowExecutionStatus("STOPPED");
-					}
-				}
-
 				readRHService.obterPaginaAnterior();
-
 				count = readRHService.incrementarContadorPaginas();
-
 				if (count >= 20 || readRHService.getPagina() < 1) {
+					count = 0;
 					return new FlowExecutionStatus("PROCESS_DATA");
 				} else {
 					return new FlowExecutionStatus("CONTINUE");
@@ -320,6 +246,105 @@ public class BatchConfiguration {
 				}
 			}
 		};
+	}
+
+	@Bean
+	public Step initializationStep(ReadRHService readRHService) {
+		return stepBuilderFactory.get("initializationStep")
+				.tasklet((contribution, chunkContext) -> {
+					try {
+						readRHService.configurarLeitura(br.gov.ba.alba.form.AutenticacaoForm.USUARIO,
+								br.gov.ba.alba.form.AutenticacaoForm.SENHA,
+								"/lista-servidores?page=", "/lista-lotacoes", "POST", "");
+					} catch (Exception e) {
+						throw new RuntimeException("Erro ao configurar leitura", e);
+					}
+					return RepeatStatus.FINISHED;
+				})
+				.build();
+	}
+
+	// tag::jobstep[]
+	@Qualifier("sincronizacaoRhJob")
+	@Bean
+	public Job job(InicializacaoFinalizacaoListener listener,
+			@Qualifier("servicoRhStep") Step servicoRhStep,
+
+			@Qualifier("lotacaoStep") Step lotacaoStep,
+
+			@Qualifier("atualizacaoUsuarioAlbanetStep") Step atualizacaoUsuarioAlbanetStep,
+
+			@Qualifier("usuarioAlbanetStep") Step usuarioAlbanetStep,
+
+			@Qualifier("enviarEmailProvisorioStep") Step enviarEmailProvisorioStep,
+
+			@Qualifier("enviarEmailExclusaoStep") Step enviarEmailExclusaoStep,
+
+			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep,
+
+			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,
+
+			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,
+
+			@Qualifier("catracaCredencialPessoaStep") Step catracaCredencialPessoaStep,
+
+			@Qualifier("paperlessDepartamentoStep") Step paperlessDepartamentoStep,
+
+			@Qualifier("paperlessUsuarioStep") Step paperlessUsuarioStep,
+
+			@Qualifier("paperlessUsuarioPerfilStep") Step paperlessUsuarioPerfilStep,
+
+			@Qualifier("nopeperCargoStep") Step nopeperCargoStep,
+
+			@Qualifier("nopeperCarregarTabelaUnidadeStep") Step nopeperCarregarTabelaUnidadeStep,
+
+			@Qualifier("nopeperGrupoStep") Step nopeperGrupoStep,
+
+			@Qualifier("nopeperCarregarTabelaGrupoStep") Step nopeperCarregarTabelaGrupoStep,
+
+			@Qualifier("nopeperUsuarioStep") Step nopeperUsuarioStep,
+
+			@Qualifier("configurarPaginacaoReversaStep") Step configurarPaginacaoReversaStep,
+
+			@Qualifier("desmarcarIndicadorStep") Step desmarcarIndicadorStep,
+
+			@Qualifier("parallelismStep") Step parallelismStep,
+
+			@Qualifier("initializationStep") Step initializationStep,
+
+			@Qualifier("readRHService") ReadRHService readRHService) throws Exception {
+
+		return jobBuilderFactory.get("job")
+				.incrementer(new RunIdIncrementer())
+				.listener(listener)
+
+				.start(parallelismStep).on("STOPPED").end()
+				.from(parallelismStep).on("CONTINUE").to(initializationStep)
+				.next(configurarPaginacaoReversaStep)
+
+				.next(servicoRhStep)
+				.next(paginationDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
+				.from(paginationDecider(readRHService)).on("PROCESS_DATA").to(lotacaoStep)
+
+				.next(enviarEmailExclusaoStep) 
+				.next(usuarioAlbanetStep)
+				.next(nopeperCargoStep)
+				.next(nopeperGrupoStep)
+				.next(nopeperUsuarioStep)
+				.next(acessoUsuarioStep)
+				.next(catracaPessoaStep)
+				.next(catracaCredencialPessoaStep)
+				.next(fotoUsuarioStep)
+				.next(paperlessDepartamentoStep)
+				.next(paperlessUsuarioStep)
+				.next(paperlessUsuarioPerfilStep)
+				.next(desmarcarIndicadorStep)
+
+				.next(mainLoopDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
+				.from(mainLoopDecider(readRHService)).on("COMPLETED").end()
+
+				.end()
+				.build();
 	}
 
 	// end::jobstep[]
