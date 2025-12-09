@@ -27,7 +27,7 @@
        <dependency>
 			<groupId>br.gov.ba.al</groupId>
 			<artifactId>alba-model</artifactId>
-			<version>3.3.24.RELEASE</version>	   
+			<version>3.3.32.RELEASE</version>	   
 <!-- 			<scope>compile</scope>        -->
         </dependency>
         
