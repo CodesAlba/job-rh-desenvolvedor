@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Militar;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
@@ -18,6 +19,7 @@ import br.gov.ba.alba.service.ItemWriterEmailUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterFotoWriterService;
 import br.gov.ba.alba.service.ItemWriterGrupoAcessoUsuarioWriterService;
 import br.gov.ba.alba.service.ItemWriterLotacaoService;
+import br.gov.ba.alba.service.ItemWriterMilitarWriterService;
 import br.gov.ba.alba.service.ItemWriterServidorSincronizacaoRhService;
 import br.gov.ba.alba.service.ItemWriterUsuarioAlbanetService;
 import br.gov.ba.alba.service.ItemWriterUsuarioNopaperService;
@@ -78,6 +80,12 @@ public class SincronizacaoWriter {
 		return new ItemWriterGrupoAcessoUsuarioWriterService();
 	}
 	
+	@Qualifier("militarItemWriter")
+	@Bean
+	public ItemWriter<Militar> writerJpaMilitar(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {
+		return new ItemWriterMilitarWriterService();
+	}
+		
 	@Qualifier("envioEmailItemWriter")
 	@Bean
 	public ItemWriter<EmailTemporaria> writerJpaEmailUsuario(@Qualifier(value = "entityManagerFactory") EntityManagerFactory entityManagerFactory) {

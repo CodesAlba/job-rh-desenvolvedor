@@ -17,6 +17,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.stereotype.Component;
 
+import br.gov.ba.al.albamodel.Militar;
 import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.EmailTemporaria;
 import br.gov.ba.al.albamodel.producao.Foto;
@@ -185,6 +186,24 @@ public  class AlbanetFactoryStep  {
                 .build();
     }
     
+    @Bean
+	public Step militarStep(
+			@Qualifier("usuarioMilitarItemReader") ItemReader<? extends ServidorSincronizacaoRh> usuarioMilitarItemReader,
+			@Qualifier("militarProcessor") ItemProcessor<ServidorSincronizacaoRh, Militar> militarProcessor,
+			@Qualifier("militarItemWriter") ItemWriter<Militar> militarItemWriter) {
+            return stepBuilderFactory
+            	.get("militarStep")
+                .<ServidorSincronizacaoRh, Militar>chunk(100)
+                .reader(usuarioMilitarItemReader)
+                .processor(militarProcessor)
+                .writer(militarItemWriter)
+				.faultTolerant()
+				.skipLimit(1000)
+				.skip(DeadlockLoserDataAccessException.class)
+				.skip(SQLIntegrityConstraintViolationException .class)
+				.skip(DataIntegrityViolationException.class)
+                .build();
+    }
 
 
 }

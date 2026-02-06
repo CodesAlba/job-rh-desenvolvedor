@@ -31,6 +31,7 @@ import br.gov.ba.alba.processor.EmailProvisorioProcessor;
 import br.gov.ba.alba.processor.FotoProcessor;
 import br.gov.ba.alba.processor.GrupoAcessoUsuarioProcessor;
 import br.gov.ba.alba.processor.LotacaoProcessor;
+import br.gov.ba.alba.processor.MilitarProcessor;
 import br.gov.ba.alba.processor.NopaperCargoGetProcessor;
 import br.gov.ba.alba.processor.NopaperCargoProcessor;
 import br.gov.ba.alba.processor.NopaperGrupoGetProcessor;
@@ -87,6 +88,12 @@ public class BatchConfiguration {
 		return new AlbanetProcessor();
 	}
 
+	@Qualifier("militarProcessor")
+	@Bean
+	public MilitarProcessor militarProcessor() {
+		return new MilitarProcessor();
+	}
+	
 	@Qualifier("emailProvisorioSProcessor")
 	@Bean
 	public EmailProvisorioProcessor emailProvisorioSProcessor() {
@@ -283,6 +290,8 @@ public class BatchConfiguration {
 			@Qualifier("fotoUsuarioStep") Step fotoUsuarioStep,
 
 			@Qualifier("acessoUsuarioStep") Step acessoUsuarioStep,
+			
+			@Qualifier("militarStep") Step militarStep,
 
 			@Qualifier("catracaPessoaStep") Step catracaPessoaStep,
 
@@ -326,18 +335,20 @@ public class BatchConfiguration {
 				.next(paginationDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
 				.from(paginationDecider(readRHService)).on("PROCESS_DATA").to(lotacaoStep)
 
-				.next(enviarEmailExclusaoStep) 
-				.next(usuarioAlbanetStep)
+//				.next(enviarEmailExclusaoStep) 
+				
+				.next(usuarioAlbanetStep)				
+				.next(acessoUsuarioStep)				
+				.next(militarStep)				
 				.next(nopeperCargoStep)
 				.next(nopeperGrupoStep)
-				.next(nopeperUsuarioStep)
-				.next(acessoUsuarioStep)
+				.next(nopeperUsuarioStep)				
 				.next(catracaPessoaStep)
-				.next(catracaCredencialPessoaStep)
-				.next(fotoUsuarioStep)
+				.next(catracaCredencialPessoaStep)				
+				.next(fotoUsuarioStep)				
 				.next(paperlessDepartamentoStep)
 				.next(paperlessUsuarioStep)
-				.next(paperlessUsuarioPerfilStep)
+				.next(paperlessUsuarioPerfilStep)				
 				.next(desmarcarIndicadorStep)
 
 				.next(mainLoopDecider(readRHService)).on("CONTINUE").to(servicoRhStep)
