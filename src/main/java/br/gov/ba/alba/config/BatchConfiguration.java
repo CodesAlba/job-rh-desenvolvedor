@@ -339,10 +339,12 @@ public class BatchConfiguration {
 				
 				.next(usuarioAlbanetStep)				
 				.next(acessoUsuarioStep)				
-				.next(militarStep)				
-				.next(nopeperCargoStep)
-				.next(nopeperGrupoStep)
-				.next(nopeperUsuarioStep)				
+				.next(militarStep)	
+				
+//				.next(nopeperCargoStep)
+//				.next(nopeperGrupoStep)
+//				.next(nopeperUsuarioStep)	
+				
 				.next(catracaPessoaStep)
 				.next(catracaCredencialPessoaStep)				
 				.next(fotoUsuarioStep)				
