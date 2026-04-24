@@ -7,6 +7,7 @@ public class NopaperUsuarioInsertDTO implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
+	private String id;
 	private String name;
 	private String userName;
 	private String document;
@@ -27,6 +28,7 @@ public class NopaperUsuarioInsertDTO implements Serializable {
 	private String institutionalEmail;
 	private String userStatusId;
 	private String idCardIssuer;
+	private String origin;
 	
 	private String primaryUserGroupId;	
 	private PrimaryUserGroup primaryUserGroup;
@@ -163,5 +165,19 @@ public class NopaperUsuarioInsertDTO implements Serializable {
 	public void setIdCardIssuer(String idCardIssuer) {
 		this.idCardIssuer = idCardIssuer;
 	}	
+	
+	public String getOrigin() {
+		return origin;
+	}
+	public void setOrigin(String origin) {
+		this.origin = origin;
+	}
+
+	public String getId() {
+		return id;
+	}
+	public void setId(String id) {
+		this.id = id;
+	}
 
 }

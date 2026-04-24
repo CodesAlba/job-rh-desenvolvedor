@@ -105,11 +105,11 @@ public class NopaperRestService  implements ControlWrite {
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
-	            log.info("##### ===UPDATE=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
-				postUpdateUsuario(nopaperUsuarioDTO);
+	            log.info("##### ===UPDATE(IMPORT)=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
+				postInsertUsuario(nopaperUsuarioDTO);
 				totalGeralUpdate++;
 			} else {
-				log.info("##### ===INSERT=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
+				log.info("##### ===INSERT(IMPORT)=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
 				postInsertUsuario(nopaperUsuarioDTO);						
 				totalGeralInsert++;
 			}

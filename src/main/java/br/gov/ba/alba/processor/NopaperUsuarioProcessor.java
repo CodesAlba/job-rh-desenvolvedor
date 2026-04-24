@@ -50,6 +50,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String STATUS_ENABLED =  "Enabled";	
 	private static final String STATUS_DISABLE =  "Disabled";	
 	private static final String SERVIDOR =  "Servidor";
+	private static final String ORIGIN_INTERNAL =  "Internal";
 	private static final String ID_CARD =  "9999999999";
 	private static final String PHONE_NUMBER =  "7199999999";
 	private static final String PASSWORD =  "!Alba1234";
@@ -120,6 +121,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		} 
 		
 		nopaperUsuarioDTO.setLegalType(LEGAL_TYPE);
+		nopaperUsuarioDTO.setOrigin(ORIGIN_INTERNAL);
 		nopaperUsuarioDTO.setIdCard(ID_CARD);
 		nopaperUsuarioDTO.setPhoneNumber(ID_CARD);
 		nopaperUsuarioDTO.setPhoneNumber(PHONE_NUMBER);
