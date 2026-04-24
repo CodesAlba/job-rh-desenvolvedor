@@ -107,43 +107,43 @@ public class NopaperRestService  implements ControlWrite {
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
-	            log.info("##### ===UPDATE(IMPORT)=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
-				postInsertUsuario(nopaperUsuarioDTO);
+	            log.info("##### ===UPDATE=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
+				postUsuarioNopaper(nopaperUsuarioDTO);
 				totalGeralUpdate++;
 			} else {
-				log.info("##### ===INSERT(IMPORT)=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
-				postInsertUsuario(nopaperUsuarioDTO);						
+				log.info("##### ===INSERT=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
+				postUsuarioNopaper(nopaperUsuarioDTO);						
 				totalGeralInsert++;
 			}
 		}
 	}	
 	
 	
-	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
-		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
-		
-		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
-		
-        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();       
-		
-		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
-		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {	String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
-		}	        
-        restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
-		log.info("##### ===NopaperResponse PUT ===> #####  " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
-	}
+//	@Qualifier( value = "restTemplate")
+//    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+//	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
+//		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
+//		
+//		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
+//		
+//        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();       
+//		
+//		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
+//		
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {	String json = ow.writeValueAsString(requestEnty);
+//				System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();  
+//		}	        
+//        restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
+//		log.info("##### ===NopaperResponse PUT ===> #####  " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
+//	}
 	
 	
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
+	public void postUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
 		
