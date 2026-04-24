@@ -22,17 +22,18 @@ public class ItemWriterGrupoAcessoUsuarioWriterService implements ItemWriter<Usu
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<Usuario> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends Usuario> items) throws Exception {		
-		 for(Usuario o : items)    {		   
-			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<Usuario> writer =  new JpaItemWriterBuilder<Usuario>()
-		              .entityManagerFactory(factory)
-		              .build();			 
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<Usuario>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }
