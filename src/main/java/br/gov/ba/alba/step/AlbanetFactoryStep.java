@@ -42,7 +42,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("servidorSincronizacaoRhItemWriter") ItemWriter<ServidorSincronizacaoRh>	servidorSincronizacaoRhItemWriter ) {   	
             return stepBuilderFactory
             	.get("servicoRhStep")
-                .<ServidorDTO, ServidorSincronizacaoRh>chunk(1)                
+                .<ServidorDTO, ServidorSincronizacaoRh>chunk(100)                
                 .reader(reader)
                 .processor(servidorRhProcessor)                
                 .writer(servidorSincronizacaoRhItemWriter) 
@@ -62,7 +62,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("lotacaoItemWriter") ItemWriter<Lotacao> writer) {    	
             return stepBuilderFactory
             	.get("lotacaoStep")
-                .<LotacaoDTO, Lotacao>chunk(1)
+                .<LotacaoDTO, Lotacao>chunk(100)
                 .reader(lotacaoDTOItemReader)
                 .processor(lotacaoProcessor)
                 .writer(writer)
@@ -82,7 +82,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
             return stepBuilderFactory
             	.get("usuarioAlbanetStep")
-                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(1)
+                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(100)
                 .reader(sincronizacaoItemReader)
                 .processor(albanetProcessor)
                 .writer(usuarioAlbanetItemWriter)
@@ -101,7 +101,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("usuarioAlbanetItemWriter") ItemWriter<UsuarioAlbanet> usuarioAlbanetItemWriter ) {
             return stepBuilderFactory
             	.get("enviarEmailProvisorioStep")
-                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(1)
+                .<ServidorSincronizacaoRh, UsuarioAlbanet>chunk(100)
                 .reader(sincronizacaoItemReader)
                 .processor(emailProvisorioSProcessor)
                 .writer(usuarioAlbanetItemWriter)
@@ -121,7 +121,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("fotoUsuarioItemWriter") ItemWriter<Foto> fotoUsuarioItemWriter) {   	
             return stepBuilderFactory
             	.get("fotoUsuarioStep")
-                .<ServidorSincronizacaoRh, Foto>chunk(1)
+                .<ServidorSincronizacaoRh, Foto>chunk(100)
                 .reader(sincronizacaoItemReader)
                 .processor(fotoProcessor)
                 .writer(fotoUsuarioItemWriter)
@@ -141,7 +141,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("grupoAcessoUsuarioItemWriter") ItemWriter<Usuario>	grupoAcessoUsuarioItemWriter ) {   	
             return stepBuilderFactory
             	.get("acessoUsuarioStep")
-                .<ServidorSincronizacaoRh, Usuario>chunk(1)
+                .<ServidorSincronizacaoRh, Usuario>chunk(100)
                 .reader(sincronizacaoItemReader)
                 .processor(grupoAcessoUsuarioProcessor)
                 .writer(grupoAcessoUsuarioItemWriter)
@@ -179,7 +179,7 @@ public  class AlbanetFactoryStep  {
 			@Qualifier("envioEmailItemWriter") ItemWriter<EmailTemporaria> envioEmailItemWriter ) {
             return stepBuilderFactory
             	.get("enviarEmailExclusaoStep")
-                .<UsuarioAlbanet, EmailTemporaria>chunk(1)
+                .<UsuarioAlbanet, EmailTemporaria>chunk(100)
                 .reader(usuarioAlbanetReader)
                 .processor(emailExclusaoProcessor)
                 .writer(envioEmailItemWriter)

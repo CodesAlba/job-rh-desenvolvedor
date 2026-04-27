@@ -22,17 +22,18 @@ public class ItemWriterLotacaoService implements ItemWriter<Lotacao> {
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<Lotacao> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends Lotacao> items) throws Exception {		
-		 for(Lotacao o : items)    {		   
-			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<Lotacao> writer =  new JpaItemWriterBuilder<Lotacao>()
-		              .entityManagerFactory(factory)
-		              .build();			 
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<Lotacao>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

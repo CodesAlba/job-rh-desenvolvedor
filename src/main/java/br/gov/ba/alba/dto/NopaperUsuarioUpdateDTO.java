@@ -27,6 +27,7 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	private String userStatusId;
 	private String idCardIssuer;	
 	private boolean passwordChangeRequired; 
+	private String origin;
 	
 //	private String primaryUserGroupId;	
 	private PrimaryUserGroup primaryUserGroup;
@@ -168,6 +169,13 @@ public class NopaperUsuarioUpdateDTO implements Serializable {
 	}
 	public void setPasswordChangeRequired(boolean passwordChangeRequired) {
 		this.passwordChangeRequired = passwordChangeRequired;
+	}
+	
+	public String getOrigin() {
+		return origin;
+	}
+	public void setOrigin(String origin) {
+		this.origin = origin;
 	}
 
 }

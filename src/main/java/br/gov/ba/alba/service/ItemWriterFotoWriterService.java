@@ -22,15 +22,18 @@ public class ItemWriterFotoWriterService implements ItemWriter<Foto> {
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<Foto> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends Foto> items) throws Exception {		
-		 for(Foto o : items)    {		   
-			 if (o.getCodigo() != null ) {				 
-				JpaItemWriter<Foto> writer =  new JpaItemWriterBuilder<Foto>().entityManagerFactory(factory).build();			 
-			    writer.write(items);	
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<Foto>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

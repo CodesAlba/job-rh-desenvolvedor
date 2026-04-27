@@ -16,12 +16,14 @@ import br.gov.ba.al.albamodel.Usuario;
 import br.gov.ba.al.albamodel.producao.ServidorSincronizacaoRh;
 import br.gov.ba.al.albamodel.producao.UsuarioAlbanet;
 import br.gov.ba.alba.dto.Items;
+import br.gov.ba.alba.dto.ItensUsuario;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.PrimaryUserGroup;
 import br.gov.ba.alba.repository.AlbanetUsuarioRepository;
 import br.gov.ba.alba.repository.GrupoNopaperRepository;
 import br.gov.ba.alba.repository.UnidadeNopaperRepository;
 import br.gov.ba.alba.repository.UsuarioRepository;
+import br.gov.ba.alba.service.NopaperParserService;
 import br.gov.ba.alba.service.NopaperRestService;
 import br.gov.ba.alba.service.UsuarioAlbanetService;
 
@@ -45,6 +47,9 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 	@Autowired
 	private UsuarioAlbanetService usuarioAlbanetService;
+
+	@Autowired
+	private NopaperParserService nopaperParserService;
 
 	private static final String LEGAL_TYPE =  "Person";	
 	private static final String STATUS_ENABLED =  "Enabled";	
@@ -72,31 +77,57 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
-		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
-
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()).longValue());  
 		
 		if  (userAlbanet != null) {
 			if	((userAlbanet.getLotacao().getCodigo() != null )  &&  (!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  userAlbanet.getCodigoUnidade() != null    ) {
 				Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 				if (usuario.isPresent()) {
-					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet);
+					return setarDadosUsuario(usuario.get() , userAlbanet);
 				}
 			}
 		}		
-		return nopaperUsuarioDTO;		
+		return null;		
 	}	
 	
 
 	public NopaperUsuarioDTO  setarDadosUsuario(Usuario usuario , UsuarioAlbanet userAlbanet ) throws HttpServerErrorException, SocketException, NoSuchMessageException {
 		
 		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();		
-		Items items = nopaperRestService.getUsuarioNopaper(usuario.getCodigo().toString(), userAlbanet.getCpf());	
-	
-		if (items != null) {
-			nopaperUsuarioDTO.setId(items.getId());
-		} 
+		
+		Items items = nopaperRestService.getUsuarioNopaperPorCPF(usuario.getCodigo().toString(), userAlbanet.getCpf());	
 
+		// Desativação
+		if ( userAlbanet.getStatus().equals("D") ) {	
+			if (items != null && items.getId() != null) {
+			   ItensUsuario itensUsuario = nopaperRestService.getItensUsuarioNopaperById(items.getId());	
+			   if (itensUsuario != null && itensUsuario.getUserName().contentEquals(usuario.getLogin())) {
+					nopaperUsuarioDTO = setarUsuarioNopaper(items, usuario, userAlbanet);
+					nopaperUsuarioDTO.setId(items.getId());	
+					nopaperUsuarioDTO.setStatus(STATUS_DISABLE);	
+					nopaperUsuarioDTO.setUserStatusId(STATUS_ID_DEMITIDO);	
+					System.out.print("========= Usuario D Desativado =========> " + nopaperUsuarioDTO.getDocument() + " == " + nopaperUsuarioDTO.getUserName() );
+			   }
+			}			
+		}
+
+		// Ativação  
+		if ( userAlbanet.getStatus().equals("A") ) {
+			nopaperUsuarioDTO = setarUsuarioNopaper(items, usuario, userAlbanet);
+			if (items != null && items.getId() != null) {
+			   nopaperUsuarioDTO.setId(items.getId());
+			}
+			nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
+			nopaperUsuarioDTO.setUserStatusId(STATUS_ID_ATIVO);
+			System.out.print("========= Usuario A =========> " + nopaperUsuarioDTO.getDocument() + " == " + nopaperUsuarioDTO.getUserName() );
+		}
+		return nopaperUsuarioDTO;
+	}
+	
+		
+	public NopaperUsuarioDTO  setarUsuarioNopaper(Items items, Usuario usuario, UsuarioAlbanet userAlbanet) {
+	
+		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();	
 		nopaperUsuarioDTO.setPassword(PASSWORD);
 		nopaperUsuarioDTO.setExternalId(usuario.getCodigo().toString());
 		nopaperUsuarioDTO.setUserName(userAlbanet.getCodigo().toString());
@@ -111,13 +142,6 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 			nopaperUsuarioDTO.setInstitutionalEmail(userAlbanet.getEmail().toLowerCase());
 			nopaperUsuarioDTO.setEmail(userAlbanet.getEmail().toLowerCase());		
 		}
-
-		nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
-		nopaperUsuarioDTO.setUserStatusId(STATUS_ID_ATIVO);
-		if  (userAlbanet.getStatus().equals("D"))   { 
-			nopaperUsuarioDTO.setStatus(STATUS_DISABLE);	
-			nopaperUsuarioDTO.setUserStatusId(STATUS_ID_DEMITIDO);
-		} 
 		
 		nopaperUsuarioDTO.setLegalType(LEGAL_TYPE);
 		nopaperUsuarioDTO.setIdCard(ID_CARD);
@@ -136,11 +160,11 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
 		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
-		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);
+		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);		
 		
 		return nopaperUsuarioDTO;
 	}
-		
+	
 	
 	public PrimaryUserGroup  setarnopaperPrimaryUserGroupDTO(UsuarioAlbanet userAlbanet) {
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = new PrimaryUserGroup();

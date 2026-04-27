@@ -29,6 +29,7 @@ import br.gov.ba.al.albamodel.UnidadeNopaper;
 import br.gov.ba.alba.dto.Items;
 import br.gov.ba.alba.dto.ItemsCargo;
 import br.gov.ba.alba.dto.ItemsGrupo;
+import br.gov.ba.alba.dto.ItensUsuario;
 import br.gov.ba.alba.dto.NopaperCargoDTO;
 import br.gov.ba.alba.dto.NopaperGrupoDTO;
 import br.gov.ba.alba.dto.NopaperResponse;
@@ -39,6 +40,7 @@ import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
+import br.gov.ba.alba.dto.ResponseItensUsuario;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;
 
@@ -105,43 +107,43 @@ public class NopaperRestService  implements ControlWrite {
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
-	            log.info("##### ===UPDATE=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
-				postUpdateUsuario(nopaperUsuarioDTO);
+	            log.info("##### ===UPDATE=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
+				postUsuarioNopaper(nopaperUsuarioDTO);
 				totalGeralUpdate++;
 			} else {
-				log.info("##### ===INSERT=================> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
-				postInsertUsuario(nopaperUsuarioDTO);						
+				log.info("##### ===INSERT=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
+				postUsuarioNopaper(nopaperUsuarioDTO);						
 				totalGeralInsert++;
 			}
 		}
 	}	
 	
-	
-	@Qualifier( value = "restTemplate")
-    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
-		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
-		
-		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
-		
-        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();       
-		
-		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
-		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
-		try {	String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
-		}	        
-        restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
-		log.info("##### ===NopaperResponse PUT ===> #####  " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
-	}
+// PUT de USERS Desativado	
+//	@Qualifier( value = "restTemplate")
+//    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+//	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
+//		NopaperUsuarioUpdateDTO nopaperUsuarioUpdateDTO  = new NopaperUsuarioUpdateDTO();
+//		
+//		nopaperUsuarioUpdateDTO = nopaperParserService.parserUsuarioUpdate(nopaperUsuarioDTO);	
+//		
+//        String url = BASE_NOPAPER + "/users/"+ nopaperUsuarioUpdateDTO.getId();       
+//		
+//		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioUpdateDTO, httpHeadersService.retornaHeaders());
+//		
+//		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+//		try {	String json = ow.writeValueAsString(requestEnty);
+//				System.out.println(json);
+//		} catch (JsonProcessingException e) {
+//				e.printStackTrace();  
+//		}	        
+//        restTemplate.put(url, requestEnty, NopaperUsuarioUpdateDTO.class);
+//		log.info("##### ===NopaperResponse PUT ===> #####  " + requestEnty.hashCode() + " == " + requestEnty.getBody().toString());
+//	}
 	
 	
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public void postInsertUsuario(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
+	public void postUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
 		
@@ -253,8 +255,7 @@ public class NopaperRestService  implements ControlWrite {
 			
 		return nopaperRequestCargo.getData().getItems();
 	}
-	
-	
+		
 		
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
@@ -279,6 +280,76 @@ public class NopaperRestService  implements ControlWrite {
 		}		
 		return items;
 	}
+		
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public Items getUsuarioNopaperPorCPF(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+			
+			NopaperResquest nopaperRequest = new NopaperResquest();	
+			Items items = new Items();
+				
+	        String urlCpf      = BASE_NOPAPER + "/users?Filter=document==" + cpf; 
+	        
+			HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());	
+			
+			try {
+				ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);
+				nopaperRequest = response.getBody();
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
+
+			if (!nopaperRequest.getData().getTotalItems().equals(0)) { 
+				items = nopaperRequest.getData().getItems().get(0);
+			}		
+			return items;
+		}
+
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public ItensUsuario getItensUsuarioNopaper(String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+			
+			ResponseItensUsuario responseDto = new ResponseItensUsuario();
+				
+	        String urlCpf = BASE_NOPAPER + "/users?Filter=document==" + cpf; 
+	        
+			HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());	
+			
+			try {
+				ResponseEntity<ResponseItensUsuario> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, ResponseItensUsuario.class);
+				responseDto = response.getBody();
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
+
+			if (responseDto != null && responseDto.getData() != null) { 
+				return responseDto.getData();
+			}		
+			return null;
+		}
+
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public ItensUsuario getItensUsuarioNopaperById(String id) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+			
+			ResponseItensUsuario responseDto = new ResponseItensUsuario();
+				
+	        String url = BASE_NOPAPER + "/users/" + id; 
+	        
+			HttpEntity requestEnty = new HttpEntity<>(httpHeadersService.retornaHeaders());	
+			
+			try {
+				ResponseEntity<ResponseItensUsuario> response = restTemplate.exchange(url, HttpMethod.GET, requestEnty, ResponseItensUsuario.class);
+				responseDto = response.getBody();
+			} catch(Exception e) {
+				e.printStackTrace();
+			}
+
+			if (responseDto != null && responseDto.getData() != null) { 
+				return responseDto.getData();
+			}		
+			return null;
+		}
 	
 	
 	@Qualifier( value = "restTemplate")

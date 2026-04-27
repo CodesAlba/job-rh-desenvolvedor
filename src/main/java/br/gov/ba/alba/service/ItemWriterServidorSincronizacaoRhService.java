@@ -23,17 +23,18 @@ public class ItemWriterServidorSincronizacaoRhService implements ItemWriter<Serv
 	private EntityManagerFactory factory;	
 
 
+	private JpaItemWriter<ServidorSincronizacaoRh> writer;
+	
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends ServidorSincronizacaoRh> items) throws Exception {		
-		 for(ServidorSincronizacaoRh o : items)    {		   
-			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<ServidorSincronizacaoRh> writer =  new JpaItemWriterBuilder<ServidorSincronizacaoRh>()
-		              .entityManagerFactory(factory)
-		              .build();			 
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<ServidorSincronizacaoRh>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

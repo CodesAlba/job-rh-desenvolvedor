@@ -82,6 +82,7 @@ public class NopaperParserService {
 			nopaperUsuarioUpdateDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioUpdateDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
 			nopaperUsuarioUpdateDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
+			nopaperUsuarioUpdateDTO.setOrigin(nopaperUsuarioDTO.getOrigin());
 			nopaperUsuarioUpdateDTO.setPasswordChangeRequired(false);
 		}			
 		return nopaperUsuarioUpdateDTO;
@@ -92,6 +93,7 @@ public class NopaperParserService {
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = new NopaperUsuarioInsertDTO();
 		
+			nopaperUsuarioInsertDTO.setId(nopaperUsuarioDTO.getId());
 			nopaperUsuarioInsertDTO.setName(nopaperUsuarioDTO.getName());
 			nopaperUsuarioInsertDTO.setRegistration(nopaperUsuarioDTO.getRegistration());
 			nopaperUsuarioInsertDTO.setPassword(nopaperUsuarioDTO.getPassword());
@@ -111,7 +113,8 @@ public class NopaperParserService {
 			nopaperUsuarioInsertDTO.setPrimaryUserGroup(nopaperUsuarioDTO.getPrimaryUserGroup());
 			nopaperUsuarioInsertDTO.setDate(nopaperUsuarioDTO.getDate());
 			nopaperUsuarioInsertDTO.setDateIdCard(nopaperUsuarioDTO.getDateIdCard());
-			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());			
+			nopaperUsuarioInsertDTO.setIdCardIssuer(nopaperUsuarioDTO.getIdCardIssuer());
+			nopaperUsuarioInsertDTO.setOrigin(nopaperUsuarioDTO.getOrigin());			
 		
 		return nopaperUsuarioInsertDTO;		
 	}

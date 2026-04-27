@@ -29,6 +29,7 @@ public class NopaperUsuarioDTO implements Serializable {
 	private String institutionalEmail;
 	private String userStatusId;
 	private String idCardIssuer;
+	private String origin;
 	
 	private String primaryUserGroupId;	
 	private PrimaryUserGroup primaryUserGroup;
@@ -182,6 +183,14 @@ public class NopaperUsuarioDTO implements Serializable {
 	}
 	public void setIdCardIssuer(String idCardIssuer) {
 		this.idCardIssuer = idCardIssuer;
+	}
+
+	public String getOrigin() {
+		return origin;
+	}
+
+	public void setOrigin(String origin) {
+		this.origin = origin;
 	}
 		
 }

@@ -25,12 +25,11 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 	 @Override
 	 public Foto process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception { 
 
-		 Foto fotoUsuario = new Foto();
-		 
 		 if (servidorSincronizacaoRh.getFoto() != null) {
 			 
 			 	log.info("-- FotoProcessor -------------------->" + servidorSincronizacaoRh.getCodigo());
 			 		
+				Foto fotoUsuario = new Foto();
 				fotoUsuario.setCodigo(Long.parseLong(servidorSincronizacaoRh.getCodigo()));	
 				
 				UsuarioAlbanet usuarioAlbanet = albanetUsuarioRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()));
@@ -52,14 +51,18 @@ public class FotoProcessor implements ItemProcessor<ServidorSincronizacaoRh, Fot
 				fotoUsuario.setConteudo(decodeFoto);
 				fotoUsuario.setTipo("W");
 				
-		        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(fotoUsuario.getConteudo());
-		        int size = byteArrayInputStream.available();
-		        if (size >= 5600000) {
-		            fotoUsuario.setConteudo(null);
-		        } 
+				if (fotoUsuario.getConteudo() != null) {
+					ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(fotoUsuario.getConteudo());
+					int size = byteArrayInputStream.available();
+					if (size >= 5600000) {
+						fotoUsuario.setConteudo(null);
+					} 
+				}
+				
+				return fotoUsuario;
 		 }	
 		 
-		return fotoUsuario;  
+		return null;  
 	 }
 
 }

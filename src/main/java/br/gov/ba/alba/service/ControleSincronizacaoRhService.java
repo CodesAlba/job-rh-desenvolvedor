@@ -57,11 +57,18 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 	@Transactional(transactionManager = "transactionManager")
 	public void desmarcarIndicadorDeAtualizacao() {
 
-		List<ServidorSincronizacaoRh> listaServidoresMarcados = new ArrayList<ServidorSincronizacaoRh>();
+		int batchSize = 100;
+		boolean continuar = true;
 
-		listaServidoresMarcados = servidorSincronizacaoRhRepository.buscarServidoresMarcadosParaAtualizacao();
+		while (continuar) {
+			List<ServidorSincronizacaoRh> listaServidoresMarcados = servidorSincronizacaoRhRepository
+					.buscarServidoresMarcadosParaAtualizacaoPaginado(batchSize);
 
-		if (!listaServidoresMarcados.isEmpty()) {
+			if (listaServidoresMarcados == null || listaServidoresMarcados.isEmpty()) {
+				continuar = false;
+				break;
+			}
+
 			for (ServidorSincronizacaoRh servidorSincronizacaoRh : listaServidoresMarcados) {
 				Boolean atualizacaoOk = verificarSeUsuarioJaFoiAtualizado(servidorSincronizacaoRh);
 				if (atualizacaoOk) {
@@ -69,10 +76,24 @@ public class ControleSincronizacaoRhService implements ControlUpdate {
 					log.info("-- FinalizacaoSincronizacaoRhService -------------------->"
 							+ servidorSincronizacaoRh.getCodigo() + " = "
 							+ servidorSincronizacaoRh.getIndicadorAtualizacao());
-					servidorSincronizacaoRhRepository.saveAndFlush(servidorSincronizacaoRh);
+				} else {
+					// Marca temporariamente com status 2 para não ser buscado novamente neste loop
+					// caso a verificação de consistência falhe.
+					servidorSincronizacaoRh.setIndicadorAtualizacao(2);
+					log.warn("-- FinalizacaoSincronizacaoRhService (Falha Consistência) ->"
+							+ servidorSincronizacaoRh.getCodigo());
 				}
+				servidorSincronizacaoRhRepository.save(servidorSincronizacaoRh);
 			}
+
+			servidorSincronizacaoRhRepository.flush();
+			manager.clear();
 		}
+
+		// Ao final, volta os servidores com status 2 (falha na consistência) para status 1 
+		// para que possam ser processados novamente em outra execução do Job.
+		manager.createQuery("update ServidorSincronizacaoRh s set s.indicadorAtualizacao = 1 where s.indicadorAtualizacao = 2")
+				.executeUpdate();
 	}
 
 	public Boolean verificarSeUsuarioJaFoiAtualizado(ServidorSincronizacaoRh servidorSincronizacaoRh) {

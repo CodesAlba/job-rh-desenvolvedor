@@ -23,17 +23,18 @@ public class ItemWriterUsuarioAlbanetService implements ItemWriter<UsuarioAlbane
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<UsuarioAlbanet> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends UsuarioAlbanet> items) throws Exception {		
-		 for(UsuarioAlbanet o : items)    {		   
-			 if (o.getCodigo() != null ) {
-				 JpaItemWriter<UsuarioAlbanet> writer =  new JpaItemWriterBuilder<UsuarioAlbanet>()
-		              .entityManagerFactory(factory)
-		              .build();	
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<UsuarioAlbanet>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

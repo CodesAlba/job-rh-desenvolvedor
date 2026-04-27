@@ -341,14 +341,14 @@ public class BatchConfiguration {
 				.next(acessoUsuarioStep)				
 //				.next(militarStep)	
 				
-//				.next(nopeperCargoStep)
-//				.next(nopeperGrupoStep)
-//				.next(nopeperUsuarioStep)	
+				.next(nopeperCargoStep)
+				.next(nopeperGrupoStep)
+				.next(nopeperUsuarioStep)	
 				
 				.next(catracaPessoaStep)
 				.next(catracaCredencialPessoaStep)	
 				
-//				.next(fotoUsuarioStep)		
+				.next(fotoUsuarioStep)		
 				
 //				.next(paperlessDepartamentoStep)
 				.next(paperlessUsuarioStep)

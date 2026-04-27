@@ -70,7 +70,7 @@ public class SincronizacaoReader {
 	    		+ "  srh_lotacao_id,srh_refeitorio,srh_status												\r\n"
 	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina					\r\n"
 	    		+ "  FROM [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]										\r\n"
-	    		+ "  WHERE srh_indicador_atualizacao = 1     ORDER BY srh_status   "  );	 
+	    		+ "  WHERE srh_indicador_atualizacao = 1     "  );	 
         return cursorItemReader;
     } 
 	
@@ -85,7 +85,7 @@ public class SincronizacaoReader {
     	cursorItemReader.setRowMapper(new ServidorSincronizacaoRhMapper());
     	cursorItemReader.setSql("SELECT srh_matricula,srh_nome,srh_foto,srh_unidade_id,srh_unidade,srh_lotacao,   \r\n"
 	    	  	+ "  srh_lotacao_id,srh_refeitorio,srh_status												      \r\n"
-	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM  [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]   where srh_indicador_atualizacao = 1    ORDER BY srh_status  " ); 
+	    		+ "  ,srh_cpf,srh_email,srh_vacinado,srh_indicador_atualizacao,srh_pagina FROM  [producao].[dbo].[SERVICO_SINCRONIZACAO_RH]   where srh_indicador_atualizacao = 1    " ); 
         return cursorItemReader;
 	} 
 	

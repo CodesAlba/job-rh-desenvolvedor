@@ -20,17 +20,18 @@ public class ItemWriterEmailUsuarioAlbanetService implements ItemWriter<EmailTem
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<EmailTemporaria> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends EmailTemporaria> items) throws Exception {		
-		 for(EmailTemporaria o : items)    {		   
-			 if (o.getId() != null ) {				 				 
-				 JpaItemWriter<EmailTemporaria> writer =  new JpaItemWriterBuilder<EmailTemporaria>()
-		              .entityManagerFactory(factory)
-		              .build();	
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<EmailTemporaria>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

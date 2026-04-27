@@ -26,20 +26,17 @@ public class EmailExclusaoProcessor implements ItemProcessor<UsuarioAlbanet, Ema
 	
  public EmailTemporaria process(final UsuarioAlbanet usuarioAlbanet) throws Exception {   		
 		
-	 	EmailTemporaria emailTemporaria = new EmailTemporaria();
-		
-		Long quantidadeDias = null;		
-		quantidadeDias = calcularQuantidadeDias(usuarioAlbanet); 
+		Long quantidadeDias = calcularQuantidadeDias(usuarioAlbanet); 
 		
 		if (quantidadeDias > 30L  &&  quantidadeDias < 41L) {			
 			Boolean jaEnviouEmail = emailTemporariaRepository.verificarSeJaEnviouEmail(usuarioAlbanet);
 			if (!jaEnviouEmail) {
 				HttpServletRequest request = null;
 				emailService.enviarEmailExonerado(usuarioAlbanet, request);		
-				emailTemporaria = setarEmailTemporaria(usuarioAlbanet);	
+				return setarEmailTemporaria(usuarioAlbanet);	
 			}
 		}
-		return emailTemporaria;		
+		return null;		
 	}	
 
 

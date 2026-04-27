@@ -23,17 +23,18 @@ public class ItemWriterMilitarWriterService implements ItemWriter<Militar> {
 	private EntityManagerFactory factory;	
 	
 	
+	private JpaItemWriter<Militar> writer;
+
 	@Override
 	@Transactional(transactionManager = "transactionManager")
 	public void write(List<? extends Militar> items) throws Exception {		
-		 for(Militar o : items)    {		   
-			 if (o.getPessoaFisica() != null ) {
-				 JpaItemWriter<Militar> writer =  new JpaItemWriterBuilder<Militar>()
-		              .entityManagerFactory(factory)
-		              .build();			 
-				 writer.write(items);	 
-			 }
+		 if (writer == null) {
+			 writer = new JpaItemWriterBuilder<Militar>()
+	              .entityManagerFactory(factory)
+	              .build();
+			 writer.afterPropertiesSet();
 		 }
+		 writer.write(items);
 	}
 
 }

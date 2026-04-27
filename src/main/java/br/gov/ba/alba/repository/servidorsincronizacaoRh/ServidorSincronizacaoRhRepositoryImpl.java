@@ -32,6 +32,21 @@ public class ServidorSincronizacaoRhRepositoryImpl implements ServidorSincroniza
 	}
 
 	@Override
+	public List<ServidorSincronizacaoRh> buscarServidoresMarcadosParaAtualizacaoPaginado(int limit) {
+		try {
+			StringBuilder sql = new StringBuilder();
+			sql.append("select servidor from ServidorSincronizacaoRh servidor where servidor.indicadorAtualizacao = 1");
+			List<ServidorSincronizacaoRh> listaServidores = manager
+					.createQuery(sql.toString(), ServidorSincronizacaoRh.class)
+					.setMaxResults(limit)
+					.getResultList();
+			return listaServidores;
+		} catch (NoResultException e) {
+			return null;
+		}
+	}
+
+	@Override
 	public String buscarJobIdExecution() {
 		StringBuilder select = new StringBuilder();
 		select.append(" SELECT MAX(JOB_EXECUTION_ID) FROM [producao].[dbo].[BATCH_JOB_EXECUTION]   ");
