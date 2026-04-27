@@ -39,7 +39,6 @@ import br.gov.ba.alba.dto.NopaperResquestGrupo;
 import br.gov.ba.alba.dto.NopaperResquestPost;
 import br.gov.ba.alba.dto.NopaperUsuarioDTO;
 import br.gov.ba.alba.dto.NopaperUsuarioInsertDTO;
-import br.gov.ba.alba.dto.NopaperUsuarioUpdateDTO;
 import br.gov.ba.alba.dto.ResponseItensUsuario;
 import br.gov.ba.alba.service.exception.MetodoInvalidoException;
 import br.gov.ba.alba.service.exception.UrlInvalidaException;

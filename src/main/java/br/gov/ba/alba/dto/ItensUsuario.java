@@ -1,0 +1,228 @@
+package br.gov.ba.alba.dto;
+
+import java.io.Serializable;
+
+public class ItensUsuario implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	private String id;
+	private String avatarBlobPath;
+	private String createdAt;
+	private String userAccountTypeName;
+	private String origin;
+	private String userAccountTypeId;
+	private String name;
+	private String userName;
+	private String document;
+	private String email;
+	private String date;
+	private String status;
+	private String mobileNumber;
+	private String phoneNumber;
+	private String idCard;
+	private String idCardIssuer;
+	private String dateIdCard;
+	private String registration;
+	private String institutionalEmail;
+	private String userStatusId;
+	private boolean isPreRegistration;
+	private String externalId;
+	private boolean integrateLinksManually;
+	private boolean passwordChangeRequired;
+	
+	
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getAvatarBlobPath() {
+		return avatarBlobPath;
+	}
+
+	public void setAvatarBlobPath(String avatarBlobPath) {
+		this.avatarBlobPath = avatarBlobPath;
+	}
+
+	public String getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(String createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public String getUserAccountTypeName() {
+		return userAccountTypeName;
+	}
+
+	public void setUserAccountTypeName(String userAccountTypeName) {
+		this.userAccountTypeName = userAccountTypeName;
+	}
+
+	public String getOrigin() {
+		return origin;
+	}
+
+	public void setOrigin(String origin) {
+		this.origin = origin;
+	}
+
+	public String getUserAccountTypeId() {
+		return userAccountTypeId;
+	}
+
+	public void setUserAccountTypeId(String userAccountTypeId) {
+		this.userAccountTypeId = userAccountTypeId;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	public String getDocument() {
+		return document;
+	}
+
+	public void setDocument(String document) {
+		this.document = document;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getDate() {
+		return date;
+	}
+
+	public void setDate(String date) {
+		this.date = date;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getMobileNumber() {
+		return mobileNumber;
+	}
+
+	public void setMobileNumber(String mobileNumber) {
+		this.mobileNumber = mobileNumber;
+	}
+
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
+
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
+	}
+
+	public String getIdCard() {
+		return idCard;
+	}
+
+	public void setIdCard(String idCard) {
+		this.idCard = idCard;
+	}
+
+	public String getIdCardIssuer() {
+		return idCardIssuer;
+	}
+
+	public void setIdCardIssuer(String idCardIssuer) {
+		this.idCardIssuer = idCardIssuer;
+	}
+
+	public String getDateIdCard() {
+		return dateIdCard;
+	}
+
+	public void setDateIdCard(String dateIdCard) {
+		this.dateIdCard = dateIdCard;
+	}
+
+	public String getRegistration() {
+		return registration;
+	}
+
+	public void setRegistration(String registration) {
+		this.registration = registration;
+	}
+
+	public String getInstitutionalEmail() {
+		return institutionalEmail;
+	}
+
+	public void setInstitutionalEmail(String institutionalEmail) {
+		this.institutionalEmail = institutionalEmail;
+	}
+
+	public String getUserStatusId() {
+		return userStatusId;
+	}
+
+	public void setUserStatusId(String userStatusId) {
+		this.userStatusId = userStatusId;
+	}
+
+	public boolean isPreRegistration() {
+		return isPreRegistration;
+	}
+
+	public void setPreRegistration(boolean isPreRegistration) {
+		this.isPreRegistration = isPreRegistration;
+	}
+
+	public String getExternalId() {
+		return externalId;
+	}
+
+	public void setExternalId(String externalId) {
+		this.externalId = externalId;
+	}
+
+	public boolean isIntegrateLinksManually() {
+		return integrateLinksManually;
+	}
+
+	public void setIntegrateLinksManually(boolean integrateLinksManually) {
+		this.integrateLinksManually = integrateLinksManually;
+	}
+
+	public boolean isPasswordChangeRequired() {
+		return passwordChangeRequired;
+	}
+
+	public void setPasswordChangeRequired(boolean passwordChangeRequired) {
+		this.passwordChangeRequired = passwordChangeRequired;
+	}
+
+}
