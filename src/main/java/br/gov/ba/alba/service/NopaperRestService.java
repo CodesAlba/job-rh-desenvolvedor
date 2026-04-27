@@ -118,7 +118,7 @@ public class NopaperRestService  implements ControlWrite {
 		}
 	}	
 	
-	
+// PUT de USERS Desativado	
 //	@Qualifier( value = "restTemplate")
 //    @Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
 //	public void postUpdateUsuario(NopaperUsuarioDTO nopaperUsuarioDTO)   throws HttpServerErrorException, SocketException, NoSuchMessageException {
@@ -255,8 +255,7 @@ public class NopaperRestService  implements ControlWrite {
 			
 		return nopaperRequestCargo.getData().getItems();
 	}
-	
-	
+		
 		
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
@@ -282,9 +281,9 @@ public class NopaperRestService  implements ControlWrite {
 		return items;
 	}
 		
-	   @Qualifier( value = "restTemplate")
-		@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	    public Items getUsuarioNopaperPorCPF(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public Items getUsuarioNopaperPorCPF(String externalId, String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
 			
 			NopaperResquest nopaperRequest = new NopaperResquest();	
 			Items items = new Items();
@@ -306,9 +305,9 @@ public class NopaperRestService  implements ControlWrite {
 			return items;
 		}
 
-		@Qualifier( value = "restTemplate")
-		@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	    public ItensUsuario getItensUsuarioNopaper(String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public ItensUsuario getItensUsuarioNopaper(String cpf) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
 			
 			ResponseItensUsuario responseDto = new ResponseItensUsuario();
 				
@@ -329,9 +328,9 @@ public class NopaperRestService  implements ControlWrite {
 			return null;
 		}
 
-		@Qualifier( value = "restTemplate")
-		@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	    public ItensUsuario getItensUsuarioNopaperById(String id) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
+	@Qualifier( value = "restTemplate")
+	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
+	public ItensUsuario getItensUsuarioNopaperById(String id) throws HttpServerErrorException, SocketException, NoSuchMessageException  {	
 			
 			ResponseItensUsuario responseDto = new ResponseItensUsuario();
 				

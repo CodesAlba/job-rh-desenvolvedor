@@ -21,22 +21,19 @@ public class MilitarProcessor implements ItemProcessor<ServidorSincronizacaoRh, 
 
 	public Militar process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {
 
-		Militar militar = new Militar();
-
 		if (servidorSincronizacaoRh.getUnidade_id().equals(MILITAR)) {
 			Usuario usuarioMilitar = usuarioRepository.buscarUsuarioMilitar(servidorSincronizacaoRh.getCodigo());
 			if (usuarioMilitar != null) {
 				Militar militarBanco = militarRepository.buscarPessoaFisicaMilitar(usuarioMilitar.getPessoaFisica());
-				if (militarBanco != null) {
-					return null;
-				}
-				if (militar.getCodigo() == null) {
+				if (militarBanco == null) {
+					Militar militar = new Militar();
 					militar.setPessoaFisica(usuarioMilitar.getPessoaFisica());
 					System.out.print("======INCLUSÃO DE MILITAR==========>  " + servidorSincronizacaoRh.getCodigo());
+					return militar;
 				}
 			}
 		}
-		return militar;
+		return null;
 	}
 
 }

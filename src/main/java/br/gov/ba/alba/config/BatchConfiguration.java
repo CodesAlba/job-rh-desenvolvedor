@@ -229,7 +229,7 @@ public class BatchConfiguration {
 			public FlowExecutionStatus decide(JobExecution jobExecution, StepExecution stepExecution) {
 				readRHService.obterPaginaAnterior();
 				count = readRHService.incrementarContadorPaginas();
-				if (count >= 100 || readRHService.getPagina() < 1) {
+				if (count >= 50 || readRHService.getPagina() < 1) {
 					count = 0;
 					return new FlowExecutionStatus("PROCESS_DATA");
 				} else {
@@ -339,16 +339,16 @@ public class BatchConfiguration {
 				
 				.next(usuarioAlbanetStep)				
 				.next(acessoUsuarioStep)				
-				.next(militarStep)	
+//				.next(militarStep)	
 				
-//				.next(nopeperCargoStep)
-//				.next(nopeperGrupoStep)
-//				.next(nopeperUsuarioStep)	
+				.next(nopeperCargoStep)
+				.next(nopeperGrupoStep)
+				.next(nopeperUsuarioStep)	
 				
 				.next(catracaPessoaStep)
 				.next(catracaCredencialPessoaStep)	
 				
-//				.next(fotoUsuarioStep)		
+				.next(fotoUsuarioStep)		
 				
 //				.next(paperlessDepartamentoStep)
 				.next(paperlessUsuarioStep)

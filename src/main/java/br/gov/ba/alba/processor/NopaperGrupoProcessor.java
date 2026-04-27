@@ -27,13 +27,11 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 	@Override
 	public NopaperGrupoDTO process(Lotacao lotacao) throws Exception {
 
-		NopaperGrupoDTO nopaperGrupoDTO = new NopaperGrupoDTO();
-		GrupoNopaper grupoNopaper = new GrupoNopaper();
-
 		if   ( lotacao.getAtivo() != null  &&  (lotacao.getAtivo().equals(ATIVO) ) )  {		
-			 grupoNopaper = grupoNopaperRepository.findByExternalId(lotacao.getCodigo());
+			 GrupoNopaper grupoNopaper = grupoNopaperRepository.findByExternalId(lotacao.getCodigo());
 			
 			if (grupoNopaper == null) {
+				NopaperGrupoDTO nopaperGrupoDTO = new NopaperGrupoDTO();
 				nopaperGrupoDTO.setExternalId(lotacao.getCodigo());
 				nopaperGrupoDTO.setName(lotacao.getNome());
 				nopaperGrupoDTO.setDescription(lotacao.getNome());
@@ -44,10 +42,11 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 				nopaperGrupoDTO.setBeginDate(LocalDateTime.now().toString());
 				nopaperGrupoDTO.setEndDate(LocalDateTime.now().toString());
 				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
+				return nopaperGrupoDTO;
 			}
 		}
 		
-		return nopaperGrupoDTO;
+		return null;
 	}
 
 }

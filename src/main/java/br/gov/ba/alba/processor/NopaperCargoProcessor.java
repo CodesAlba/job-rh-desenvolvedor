@@ -24,15 +24,12 @@ public class NopaperCargoProcessor implements ItemProcessor<UnidadeUsuario, Nopa
 	@Override
 	public NopaperCargoDTO process(UnidadeUsuario unidadeUsuario) throws Exception {
 
-		NopaperCargoDTO nopaperCargoDTO = new NopaperCargoDTO();		
-		UnidadeNopaper unidadeNopaper = new UnidadeNopaper();
-		
-		unidadeNopaper = unidadeNopaperRepository.findByExternalId(unidadeUsuario.getCodigo());
+		UnidadeNopaper unidadeNopaper = unidadeNopaperRepository.findByExternalId(unidadeUsuario.getCodigo());
 		
 		if (unidadeNopaper == null) {
-			nopaperCargoDTO = setarnopaperCargoDTO(unidadeUsuario);
+			return setarnopaperCargoDTO(unidadeUsuario);
 		}		
-		return nopaperCargoDTO;
+		return null;
 	}
 	
 

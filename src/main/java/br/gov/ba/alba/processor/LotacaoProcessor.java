@@ -22,10 +22,10 @@ public class LotacaoProcessor implements ItemProcessor<LotacaoDTO, Lotacao> {
 	 @Override
 	 public Lotacao process(final LotacaoDTO lotacaoDTO) throws Exception {   
 	     	    	
-    	Lotacao lotacao = new Lotacao();    	
   		List<Lotacao> listaDTOLotacao  = lotacaoRepository.findBylotacaoCodigoRH(lotacaoDTO.getId());
   		
   		if(listaDTOLotacao.isEmpty()) {	
+    		Lotacao lotacao = new Lotacao();    	
 		 	log.info("-- LotacaoProcessor -------------------->" +lotacaoDTO.getId()+" = "+lotacaoDTO.getNome()+ " sigla "+ lotacaoDTO.getSigla());
 		 	
 		 	if (lotacaoDTO.getSigla() == null  ||  lotacaoDTO.getSigla().isEmpty() ) {
@@ -45,9 +45,10 @@ public class LotacaoProcessor implements ItemProcessor<LotacaoDTO, Lotacao> {
   				lotacao.setGabinete("1");
   			}else {
   				lotacao.setGabinete("0");
-  			}	  		
+  			}
+            return lotacao;	  		
 		}
-  		return lotacao;	       
+  		return null;	       
 	 } 
 	 
 		

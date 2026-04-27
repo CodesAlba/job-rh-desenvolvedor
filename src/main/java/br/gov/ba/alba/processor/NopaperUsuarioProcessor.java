@@ -77,19 +77,17 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
-		NopaperUsuarioDTO nopaperUsuarioDTO = new NopaperUsuarioDTO();
-
 		UsuarioAlbanet userAlbanet = usuarioAlbanetRepository.buscarUsuarioComLotacao(Long.valueOf(servidorSincronizacaoRh.getCodigo()).longValue());  
 		
 		if  (userAlbanet != null) {
 			if	((userAlbanet.getLotacao().getCodigo() != null )  &&  (!userAlbanet.getLotacao().getCodigo().isEmpty())  &&  userAlbanet.getCodigoUnidade() != null    ) {
 				Optional<Usuario> usuario = usuarioRepository.findByLogin(userAlbanet.getCodigo().toString());
 				if (usuario.isPresent()) {
-					nopaperUsuarioDTO = setarDadosUsuario(usuario.get() , userAlbanet);
+					return setarDadosUsuario(usuario.get() , userAlbanet);
 				}
 			}
 		}		
-		return nopaperUsuarioDTO;		
+		return null;		
 	}	
 	
 
@@ -102,12 +100,13 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		// Desativação
 		if ( userAlbanet.getStatus().equals("D") ) {	
 			if (items != null && items.getId() != null) {
-			   ItensUsuario itensUsuario = nopaperRestService.getItensUsuarioNopaperById(items.getId());
+			   ItensUsuario itensUsuario = nopaperRestService.getItensUsuarioNopaperById(items.getId());	
 			   if (itensUsuario != null && itensUsuario.getUserName().contentEquals(usuario.getLogin())) {
 					nopaperUsuarioDTO = setarUsuarioNopaper(items, usuario, userAlbanet);
 					nopaperUsuarioDTO.setId(items.getId());	
 					nopaperUsuarioDTO.setStatus(STATUS_DISABLE);	
 					nopaperUsuarioDTO.setUserStatusId(STATUS_ID_DEMITIDO);	
+					System.out.print("========= Usuario D Desativado =========> " + nopaperUsuarioDTO.getDocument() + " == " + nopaperUsuarioDTO.getUserName() );
 			   }
 			}			
 		}
@@ -120,6 +119,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 			}
 			nopaperUsuarioDTO.setStatus(STATUS_ENABLED);		
 			nopaperUsuarioDTO.setUserStatusId(STATUS_ID_ATIVO);
+			System.out.print("========= Usuario A =========> " + nopaperUsuarioDTO.getDocument() + " == " + nopaperUsuarioDTO.getUserName() );
 		}
 		return nopaperUsuarioDTO;
 	}
