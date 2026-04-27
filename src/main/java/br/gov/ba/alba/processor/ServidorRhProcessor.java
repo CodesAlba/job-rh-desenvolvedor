@@ -96,15 +96,15 @@ public class ServidorRhProcessor implements ItemProcessor<ServidorDTO, ServidorS
 			logService.gerarLog(matricula, servidorDTO.getLotacao_id().toString(), servidor.getLotacao_id().toString());
 			atualiza = true;
 		}
-//		if (!(servidorDTO.getRefeitorio() == null)  &&  !servidorDTO.getRefeitorio().trim().equals(servidor.getRefeitorio().trim())) {
+//		if (servidorDTO.getRefeitorio() != null && !java.util.Objects.equals(servidorDTO.getRefeitorio().trim(), (servidor.getRefeitorio() != null ? servidor.getRefeitorio().trim() : null))) {
 //			logService.gerarLog(matricula, servidorDTO.getRefeitorio(), servidor.getRefeitorio());
 //			atualiza = true;
 //		}
-//		if (!(servidorDTO.getVacinado() == null)  &&  !servidorDTO.getVacinado().equals(servidor.getVacinado())) {
+//		if (servidorDTO.getVacinado() != null && !java.util.Objects.equals(servidorDTO.getVacinado(), servidor.getVacinado())) {
 //			logService.gerarLog(matricula, servidorDTO.getVacinado(), servidor.getVacinado());
 //			atualiza = true;
 //		}
-		if ( !servidorDTO.getFoto().equals(servidor.getFoto())) {
+		if (!java.util.Objects.equals(servidorDTO.getFoto(), servidor.getFoto())) {
 			atualiza = true;
 		}
 		
