@@ -41,7 +41,6 @@ public class NopaperGrupoProcessor implements ItemProcessor<Lotacao, NopaperGrup
 				nopaperGrupoDTO.setTypeId(TYPE_ID);
 				nopaperGrupoDTO.setBeginDate(LocalDateTime.now().toString());
 				nopaperGrupoDTO.setEndDate(LocalDateTime.now().toString());
-				System.out.println("===POST GRUPO NOPAPER=======>" + nopaperGrupoDTO.getName() + " = " + nopaperGrupoDTO.getDescription());
 				return nopaperGrupoDTO;
 			}
 		}

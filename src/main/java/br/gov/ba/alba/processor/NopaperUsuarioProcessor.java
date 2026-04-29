@@ -59,6 +59,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 	private static final String PHONE_NUMBER =  "7199999999";
 	private static final String PASSWORD =  "!Alba1234";
 	private static final String ID_CARD_ISSUER_SSP_BA = "SSP - Secretaria de Segurança Pública";
+	private static final String ORIGIN_INTERNAL = "Internal";
 	
 //  valores de produção	
 	private static final String STATUS_ID_ATIVO    = "633e55cc-1622-4acc-3ba7-08dc33cddb39";
@@ -73,7 +74,7 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 //	private static final String USER_ACCOUNT_TYPE_ID = "31a6d225-ed21-4c46-bc90-08dc2d77a8d8";
 //	private static final String POSITION_ID_SEM_UNIDADE = "8804cb76-22df-4966-bda0-065a519ece97";
 //	private static final String GROUP_ID_NAO_LOTACAO_IDENTIFICADA = "c89c400f-ff2c-4cca-a38f-8d8d8fa2dd19";
-	
+//	
 	
 	public NopaperUsuarioDTO process(final ServidorSincronizacaoRh servidorSincronizacaoRh) throws Exception {   
 		
@@ -158,8 +159,10 @@ public class NopaperUsuarioProcessor implements ItemProcessor<ServidorSincroniza
 		nopaperUsuarioDTO.setIntegrateLinksManually(false);
 		nopaperUsuarioDTO.setIdCardIssuer(ID_CARD_ISSUER_SSP_BA);
 		
+		nopaperUsuarioDTO.setOrigin(ORIGIN_INTERNAL);
+		
 		PrimaryUserGroup nopaperPrimaryUserGroupDTO = setarnopaperPrimaryUserGroupDTO(userAlbanet);
-		nopaperUsuarioDTO.setPrimaryUserGroupId(nopaperPrimaryUserGroupDTO.getGroupId());
+		nopaperUsuarioDTO.setPrimaryUserGroupId(null);
 		nopaperUsuarioDTO.setPrimaryUserGroup(nopaperPrimaryUserGroupDTO);		
 		
 		return nopaperUsuarioDTO;

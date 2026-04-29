@@ -16,7 +16,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
@@ -102,19 +104,22 @@ public class NopaperRestService  implements ControlWrite {
 	
 
 	@Qualifier( value = "restTemplate")
-    public void writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException {		
+    public NopaperResponse writeUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException {		
 		
 		if  (nopaperUsuarioDTO.isUsuarioDTOPreenchido()) {				
 			if (nopaperUsuarioDTO.getId() != null) {   
 	            log.info("##### ===UPDATE=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralUpdate);
-				postUsuarioNopaper(nopaperUsuarioDTO);
+				NopaperResponse response = postUsuarioNopaper(nopaperUsuarioDTO);
 				totalGeralUpdate++;
+				return response;
 			} else {
 				log.info("##### ===INSERT=========> #####  "+ nopaperUsuarioDTO.getName() + " - " + nopaperUsuarioDTO.getUserName() + " QT = " + totalGeralInsert);
-				postUsuarioNopaper(nopaperUsuarioDTO);						
+				NopaperResponse response = postUsuarioNopaper(nopaperUsuarioDTO);						
 				totalGeralInsert++;
+				return response;
 			}
 		}
+		return null;
 	}	
 	
 // PUT de USERS Desativado	
@@ -142,7 +147,7 @@ public class NopaperRestService  implements ControlWrite {
 	
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-	public void postUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
+	public NopaperResponse postUsuarioNopaper(NopaperUsuarioDTO nopaperUsuarioDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 		
 		NopaperUsuarioInsertDTO nopaperUsuarioInsertDTO = nopaperParserService.parserUsuarioInsert(nopaperUsuarioDTO);
 		
@@ -150,21 +155,20 @@ public class NopaperRestService  implements ControlWrite {
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioInsertDTO, httpHeadersService.retornaHeaders());
 		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
 		try {
-				String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
-		}	
-        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
-        log.info("##### ===NopaperResponse POST===> #####  " + responseEntity.getStatusCodeValue() + " == " + responseEntity.getBody().getData().toString());
+			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
+			log.info("##### ===NopaperResponse POST===> #####  " + responseEntity.getStatusCodeValue() + " == " + responseEntity.getBody().getData().toString());
+			return responseEntity.getBody();
+		} catch (HttpStatusCodeException e) {
+			log.error("##### Erro POST Usuário Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+			throw e;
+		}
 	}
 	
 	
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-    public void postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {			
+    public NopaperResponse postCargoNopaper(NopaperCargoDTO nopaperCargoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {			
 		
 		NopaperResquestPost nopaperResquestPost = nopaperParserService.nopaperParserCargo(nopaperCargoDTO);	
 		
@@ -174,57 +178,53 @@ public class NopaperRestService  implements ControlWrite {
 		
 		String url = BASE_NOPAPER + "/positions";  
 		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
 		try {
-				String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
+			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
+			
+			if (responseEntity.getStatusCode().is2xxSuccessful()) {
+				String idCargo = responseEntity.getBody().getData();                    
+				UnidadeNopaper unidade = new UnidadeNopaper();						
+				unidade.setIdNopaper(idCargo);
+				unidade.setNomeNopaper(nopaperResquestPost.getItems().get(0).getName());
+				unidade.setExternalId(nopaperCargoDTO.getExternalId());
+				long longValue = Long.parseLong(nopaperCargoDTO.getExternalId());
+				unidade.setCodigoUnidade(longValue);
+				unidadeNopaperService.salvarUnidadeNopaper(unidade);       	
+			}       
+			return responseEntity.getBody();
+		} catch (HttpStatusCodeException e) {
+			log.error("##### Erro POST Cargo Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+			throw e;
 		}
-        
-        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
-        
-        if (responseEntity.getStatusCode().is2xxSuccessful()) {
-            String idCargo = responseEntity.getBody().getData();                    
-            UnidadeNopaper unidade = new UnidadeNopaper();						
-    		unidade.setIdNopaper(idCargo);
-    		unidade.setNomeNopaper(nopaperResquestPost.getItems().get(0).getName());
-    		unidade.setExternalId(nopaperCargoDTO.getExternalId());
-    		long longValue = Long.parseLong(nopaperCargoDTO.getExternalId());
-    		unidade.setCodigoUnidade(longValue);
-    		unidadeNopaperService.salvarUnidadeNopaper(unidade);       	
-        }       
 	}	
 	
 
 	@Qualifier( value = "restTemplate")
 	@Retryable( value = {HttpServerErrorException.class, SocketException.class, ResourceAccessException.class }, maxAttempts = 5000, backoff = @Backoff(delay = 800000))
-    public void postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
+    public NopaperResponse postGrupoNopaper(NopaperGrupoDTO nopaperGrupoDTO) throws HttpServerErrorException, SocketException, NoSuchMessageException  {
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperGrupoDTO, httpHeadersService.retornaHeaders());
 		
 		String url = BASE_NOPAPER + "/groups";  
 		
-		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
 		try {
-				String json = ow.writeValueAsString(requestEnty);
-				System.out.println(json);
-		} catch (JsonProcessingException e) {
-				e.printStackTrace();  
+			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
+	 
+			if (responseEntity.getStatusCode().is2xxSuccessful()) {
+				String idGrupo = responseEntity.getBody().getData(); 
+				GrupoNopaper grupoNopaper = new GrupoNopaper();            
+				grupoNopaper.setCodigoGrupo(nopaperGrupoDTO.getExternalId());
+				grupoNopaper.setExternalId(nopaperGrupoDTO.getExternalId());
+				grupoNopaper.setIdNopaper(idGrupo);
+				grupoNopaper.setNomeNopaper(nopaperGrupoDTO.getName());
+				grupoNopaper.setTypeIdNopaper(nopaperGrupoDTO.getTypeId());
+				grupoNopaperService.salvarGrupoNopaper(grupoNopaper);    	
+			}         
+			return responseEntity.getBody();
+		} catch (HttpStatusCodeException e) {
+			log.error("##### Erro POST Grupo Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+			throw e;
 		}
-        
-        ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
- 
-        if (responseEntity.getStatusCode().is2xxSuccessful()) {
-            String idGrupo = responseEntity.getBody().getData(); 
-            GrupoNopaper grupoNopaper = new GrupoNopaper();            
-            grupoNopaper.setCodigoGrupo(nopaperGrupoDTO.getExternalId());
-            grupoNopaper.setExternalId(nopaperGrupoDTO.getExternalId());
-            grupoNopaper.setIdNopaper(idGrupo);
-            grupoNopaper.setNomeNopaper(nopaperGrupoDTO.getName());
-            grupoNopaper.setTypeIdNopaper(nopaperGrupoDTO.getTypeId());
-            grupoNopaperService.salvarGrupoNopaper(grupoNopaper);    	
-        }         
 	}	
 	
 	
@@ -270,11 +270,18 @@ public class NopaperRestService  implements ControlWrite {
 		try {
 			ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);
 			nopaperRequest = response.getBody();
-		} catch(Exception e) {
-			e.printStackTrace();
+		} catch (HttpClientErrorException.NotFound e) {
+			log.warn("##### Usuário não encontrado no Nopaper (404) CPF: " + cpf);
+			return items;
+		} catch (HttpStatusCodeException e) {
+			log.error("##### Erro ao buscar usuário no Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+			throw e;
+		} catch (Exception e) {
+			log.error("##### Erro inesperado ao buscar usuário no Nopaper: " + e.getMessage());
+			throw e;
 		}
 
-		if (!nopaperRequest.getData().getTotalItems().equals(0)) { 
+		if (nopaperRequest != null && nopaperRequest.getData() != null && nopaperRequest.getData().getTotalItems() != null && !nopaperRequest.getData().getTotalItems().equals(0)) { 
 			items = nopaperRequest.getData().getItems().get(0);
 		}		
 		return items;
@@ -294,11 +301,18 @@ public class NopaperRestService  implements ControlWrite {
 			try {
 				ResponseEntity<NopaperResquest> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, NopaperResquest.class);
 				nopaperRequest = response.getBody();
-			} catch(Exception e) {
-				e.printStackTrace();
+			} catch (HttpClientErrorException.NotFound e) {
+				log.warn("##### Usuário não encontrado no Nopaper (404) CPF: " + cpf);
+				return items;
+			} catch (HttpStatusCodeException e) {
+				log.error("##### Erro ao buscar usuário no Nopaper (Por CPF) - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+				throw e;
+			} catch (Exception e) {
+				log.error("##### Erro inesperado ao buscar usuário no Nopaper (Por CPF): " + e.getMessage());
+				throw e;
 			}
 
-			if (!nopaperRequest.getData().getTotalItems().equals(0)) { 
+			if (nopaperRequest != null && nopaperRequest.getData() != null && nopaperRequest.getData().getTotalItems() != null && !nopaperRequest.getData().getTotalItems().equals(0)) { 
 				items = nopaperRequest.getData().getItems().get(0);
 			}		
 			return items;
@@ -317,8 +331,15 @@ public class NopaperRestService  implements ControlWrite {
 			try {
 				ResponseEntity<ResponseItensUsuario> response = restTemplate.exchange(urlCpf, HttpMethod.GET, requestEnty, ResponseItensUsuario.class);
 				responseDto = response.getBody();
-			} catch(Exception e) {
-				e.printStackTrace();
+			} catch (HttpClientErrorException.NotFound e) {
+				log.warn("##### Itens de usuário não encontrados no Nopaper (404) CPF: " + cpf);
+				return null;
+			} catch (HttpStatusCodeException e) {
+				log.error("##### Erro ao buscar itens de usuário no Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+				throw e;
+			} catch (Exception e) {
+				log.error("##### Erro inesperado ao buscar itens de usuário no Nopaper: " + e.getMessage());
+				throw e;
 			}
 
 			if (responseDto != null && responseDto.getData() != null) { 
@@ -340,8 +361,15 @@ public class NopaperRestService  implements ControlWrite {
 			try {
 				ResponseEntity<ResponseItensUsuario> response = restTemplate.exchange(url, HttpMethod.GET, requestEnty, ResponseItensUsuario.class);
 				responseDto = response.getBody();
-			} catch(Exception e) {
-				e.printStackTrace();
+			} catch (HttpClientErrorException.NotFound e) {
+				log.warn("##### Usuário não encontrado por ID no Nopaper (404) ID: " + id);
+				return null;
+			} catch (HttpStatusCodeException e) {
+				log.error("##### Erro ao buscar usuário por ID no Nopaper - Código: " + e.getRawStatusCode() + " - Mensagem: " + e.getResponseBodyAsString());
+				throw e;
+			} catch (Exception e) {
+				log.error("##### Erro inesperado ao buscar usuário por ID no Nopaper: " + e.getMessage());
+				throw e;
 			}
 
 			if (responseDto != null && responseDto.getData() != null) { 
