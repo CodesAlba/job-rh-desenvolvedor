@@ -155,6 +155,14 @@ public class NopaperRestService  implements ControlWrite {
 		
 		HttpEntity requestEnty = new HttpEntity<>(nopaperUsuarioInsertDTO, httpHeadersService.retornaHeaders());
 		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}
+
 		try {
 			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
 			log.info("##### ===NopaperResponse POST===> #####  " + responseEntity.getStatusCodeValue() + " == " + responseEntity.getBody().getData().toString());
@@ -178,6 +186,14 @@ public class NopaperRestService  implements ControlWrite {
 		
 		String url = BASE_NOPAPER + "/positions";  
 		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}
+
 		try {
 			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
 			
@@ -207,6 +223,14 @@ public class NopaperRestService  implements ControlWrite {
 		
 		String url = BASE_NOPAPER + "/groups";  
 		
+		ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+		try {
+				String json = ow.writeValueAsString(requestEnty);
+				System.out.println(json);
+		} catch (JsonProcessingException e) {
+				e.printStackTrace();  
+		}
+
 		try {
 			ResponseEntity<NopaperResponse> responseEntity = restTemplate.postForEntity(url, requestEnty, NopaperResponse.class);
 	 
